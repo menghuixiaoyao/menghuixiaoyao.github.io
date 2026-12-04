@@ -1719,7 +1719,8 @@ function render() {
     }
   } catch(_e) {}
 try { if (typeof C !== 'undefined' && typeof C.afkHourly === 'function' && typeof S !== 'undefined' && S) C.afkHourly(S); } catch(_) {} // v1161 经 C 调 afkHourly（原裸引用解析不到，凝气每小时结算一直被跳过；出关全算不丢收益，但关内引气入体不涨）
-try { if (typeof S !== 'undefined' && S && S.afk && (S.afk.type === 'fenshen' || S.afk.fenshen) && (S.realm|0) < 5) { try { afkExit(S, 'realm'); } catch(_){} S.afk = null; try { log('warn', '🌀 境界跌破化神，分神自动收回。'); } catch(_){} } } catch(_) {} // v1616 跌破化神自动收回分神
+try { if (typeof S !== 'undefined' && S && S.afk && (S.afk.type === 'fenshen' || S.afk.fenshen) && (S.realm|0) < 5) { try { afkExit(S, 'realm'); } catch(_){} S.afk = null; try { log('warn', '🌀 境界跌破化神，分神自动收回。'); } catch(_){} } } catch(_) {}
+try { if (typeof S !== 'undefined' && S && S.afk && (S.afk.type === 'fenshen' || S.afk.fenshen)) { const _atVein1653 = !!(S.worldMap && S.worldMap.px === 0 && S.worldMap.py === 3); if (!_atVein1653) window._fsAway1653 = true; else if (window._fsAway1653) { window._fsAway1653 = false; let _g1653 = 0; try { _g1653 = afkExit(S, 'manual'); } catch(_){} S.afk = null; try { log('good', _g1653 > 0 ? '🌀 本体与分神重合，自动出关获得 ' + C.resLbl(S) + ' +' + _g1653 : '🌀 本体与分神重合，已自动出关'); } catch(_){} try { save(); } catch(_){} } } else window._fsAway1653 = false; } catch(_) {} // v1616 跌破化神自动收回分神
 try { if (typeof C !== 'undefined' && typeof C.afkTick === 'function' && typeof S !== 'undefined' && S) { const _tg = C.afkTick(S); if (_tg > 0) window.__afkLocalTotal = (window.__afkLocalTotal | 0) + _tg; } } catch(_) {} // v1215 定期入账本地端（服务端 tick 对账）
   if (typeof S === 'undefined' || !S) { try { load(); } catch(_) {} }
   if (typeof S === 'undefined' || !S) return;
