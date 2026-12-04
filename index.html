@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#16131f">
+<title>逍遥修仙 · 文字修仙</title>
+<style>
+:root{
+  --bg:#16131f; --panel:#221d2e; --panel2:#2b2539; --line:#3a3350;
+  --text:#ece6d8; --dim:#a39cb3; --gold:#e8c26a; --red:#e8685a; --green:#6fd08c;
+  --blue:#6aa8e8; --purple:#b48cf0; --orange:#f0a35a;
+  --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  font-size:15px;line-height:1.55;overscroll-behavior:none}
+body{display:flex;flex-direction:column;height:100vh;height:100dvh;max-width:640px;margin:0 auto}
+@media (min-width:768px){html{zoom:1.12}body{max-width:960px}}
+@media (min-width:1200px){html{zoom:1.25}body{max-width:1240px}}
+button{font:inherit;color:inherit;border:none;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.4;cursor:default}
+header{padding:calc(8px + var(--safe-t)) 12px 8px;background:linear-gradient(180deg,#2a2238,#1d1828);border-bottom:1px solid var(--line);flex:none}
+.top{display:flex;align-items:center;gap:8px}
+.top h1{font-size:18px;margin:0;color:var(--gold);letter-spacing:2px;flex:1;user-select:none}
+.lvl{font-weight:700;color:var(--gold)}
+.icon-btn{background:var(--panel2);border-radius:8px;padding:4px 10px;font-size:14px;color:var(--dim)}
+.bars{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;margin-top:6px}
+.bar{position:relative;height:16px;background:#130f1b;border-radius:8px;overflow:hidden;font-size:11px}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:8px;transition:width .3s}
+.bar span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-shadow:0 1px 2px #000;white-space:nowrap}
+.bar.hp i{background:linear-gradient(90deg,#2a8a3a,#4ac05a)}
+.bar.mp i{background:linear-gradient(90deg,#3c6fb0,#6aa8e8)}
+.bar.mp.xian i{background:linear-gradient(90deg,#7b2ff7,#b388ff)}
+@keyframes pkshake{0%,100%{transform:translate(0,0)}20%{transform:translate(-6px,3px)}40%{transform:translate(5px,-4px)}60%{transform:translate(-4px,-3px)}80%{transform:translate(4px,3px)}}
+#combat.shake{animation:pkshake .3s}
+@keyframes hithurt{0%{filter:brightness(2)}100%{filter:brightness(1)}}
+.bar.hp.hurt i{animation:hithurt .4s}
+.bl .critdmg{font-size:16px;font-weight:bold;color:#ff5252}
+.bar.hp{position:relative;overflow:visible}
+.bar.hp .ghost{position:absolute;top:0;left:0;height:100%;background:rgba(255,80,80,.65);transition:width .8s ease-out;pointer-events:none}
+@keyframes dmgup{0%{opacity:0;transform:translateY(4px) scale(.7)}12%{opacity:1;transform:translateY(0) scale(1.2)}25%{transform:translateY(-4px) scale(1);opacity:1}65%{opacity:1;transform:translateY(-26px)}100%{opacity:0;transform:translateY(-46px) scale(.92)}}
+.dmgnum{position:absolute;right:8px;top:0;font-size:16px;font-weight:bold;color:#ff5252;text-shadow:0 1px 3px rgba(0,0,0,.6);animation:dmgup 1.8s ease-out forwards;pointer-events:none;z-index:2}
+.floatxt{position:absolute;left:50%;top:-2px;transform:translateX(-50%);font-size:15px;font-weight:bold;pointer-events:none;z-index:3;white-space:nowrap}
+@keyframes dodgeSlide{0%{opacity:0;transform:translateX(-50%) translateX(0)}15%{opacity:1}60%{opacity:1;transform:translateX(-50%) translateX(22px)}100%{opacity:0;transform:translateX(-50%) translateX(36px)}}
+.floatxt.dodge{color:#7ec8ff;text-shadow:0 1px 3px rgba(0,0,0,.6);animation:dodgeSlide 1.6s ease-out forwards}
+@keyframes dodgeMove{0%{transform:translateX(0)}25%{transform:translateX(28px)}55%{transform:translateX(28px)}100%{transform:translateX(0)}}
+.turnbanner{text-align:center;padding:8px;margin:6px 0;border-radius:8px;font-weight:bold;font-size:16px}.turnbanner.me{background:#1a3a6a;color:#9ed0ff;border:2px solid #4287f5}.turnbanner.foe{background:#6a1a1a;color:#ffb3b3;border:2px solid #f54242}
+.dodging{animation:dodgeMove .95s ease-out}
+@keyframes lungeUp{0%{transform:translateY(0)}35%{transform:translateY(-24px)}100%{transform:translateY(0)}}
+@keyframes lungeDown{0%{transform:translateY(0)}35%{transform:translateY(24px)}100%{transform:translateY(0)}}
+.cf.lunge-up{animation:lungeUp .5s ease-out}
+.cf.lunge-down{animation:lungeDown .5s ease-out}
+@keyframes critPop{0%{opacity:0;transform:translateX(-50%) scale(.4)}16%{opacity:1;transform:translateX(-50%) scale(1.45)}32%{transform:translateX(-50%) scale(1);opacity:1}68%{opacity:1;transform:translateX(-50%) translateY(-16px)}100%{opacity:0;transform:translateX(-50%) translateY(-30px) scale(1.05)}}
+.floatxt.crit{color:#ff9800;font-size:19px;text-shadow:0 2px 5px rgba(0,0,0,.7);animation:critPop 1.8s ease-out forwards}
+@keyframes blockShake{0%{opacity:0;transform:translateX(-50%)}12%{opacity:1;transform:translateX(calc(-50% - 5px))}24%{transform:translateX(calc(-50% + 5px))}36%{transform:translateX(calc(-50% - 3px))}48%{transform:translateX(-50%);opacity:1}72%{opacity:1;transform:translateX(-50%) translateY(-8px)}100%{opacity:0;transform:translateX(-50%) translateY(-18px)}}
+.floatxt.block{color:#ffd700;text-shadow:0 1px 3px rgba(0,0,0,.6);animation:blockShake 1.7s ease-out forwards}
+.bar.mp.over i{background:linear-gradient(90deg,#1a3a6c,#2a6ab0)}
+.bar.mp.xian.over i{background:linear-gradient(90deg,#8a1a1a,#e04040)}
+.bar.vig i{background:linear-gradient(90deg,#a67c52,#d4a574)}
+.bar.xp i{background:linear-gradient(90deg,#b8860b,#ffd700)}
+#manaNeedWrap.xp i,.bar.xp i{background:linear-gradient(90deg,#b8860b,#ffd700)}
+.bar.xp i{background:linear-gradient(90deg,#a8862e,#e8c26a)}
+.bar.alc i{background:linear-gradient(90deg,#6d4fb0,#b48cf0)}
+.rk1{color:#d6d3dc}.rk2{color:#4f9dff;font-weight:600}.rk3{color:#5fe07a;font-weight:700}.rk4{color:#ff9a2e;font-weight:700}.rk5{color:#ff4d4d;font-weight:800;text-shadow:0 0 6px rgba(255,80,80,.5)}
+.scene{background:#1a1424;border:1px solid #3a2d52;border-radius:10px;padding:10px 12px;line-height:1.7;margin:6px 0 10px;font-size:14px}
+.bar.mana i{background:linear-gradient(90deg,#2a8f9a,#5fd8e0)}
+.attrs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:7px}
+.attr{background:var(--panel2);border-radius:8px;text-align:center;padding:3px 0 2px}
+.attr small{display:block;font-size:11px;color:var(--dim);line-height:1.2}
+.attr b{font-size:16px}
+.meta{display:flex;justify-content:space-between;margin-top:6px;font-size:13px;color:var(--dim)}
+.meta b{color:var(--text)}
+.stam b{color:var(--green);font-size:15px}
+#log{flex:1;overflow-y:auto;padding:10px 12px 16px;-webkit-overflow-scrolling:touch}
+.e{margin:0 0 8px;padding:8px 10px;background:var(--panel);border-radius:10px;border-left:3px solid var(--line);animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.e.sys{border-left-color:var(--dim);color:var(--dim);font-size:13px}
+.e.good{border-left-color:var(--green)} .e.bad{border-left-color:var(--red)}
+.e.gold{border-left-color:var(--gold)} .e.alc{border-left-color:var(--purple)} .e.pk{border-left-color:var(--orange)}
+.e .ts{float:right;font-size:11px;color:#6d6680;margin-left:6px}
+.e details{margin-top:4px;font-size:12.5px;color:#cfc8dc}
+.e summary{color:var(--dim);cursor:pointer}
+.bl{padding:1px 0}
+.bl.rd{color:#7d7592;font-size:11px;margin-top:3px}
+b.p{color:var(--blue)} b.x{color:var(--red)} .g{color:var(--green)} .r{color:var(--red)} .y{color:var(--gold)} .pu{color:var(--purple)}
+.q3{color:#f0a35a;font-weight:700}.q2{color:#6aa8e8}.q1{color:#a39cb3}.gq1{color:#e6e3ea}.gq2{color:#4fd06a}.gq3{color:#4f9dff;font-weight:600}.gq4{color:#b77cff;font-weight:700}.gq5{color:#ff9a2e;font-weight:700}.toolRainbow{background:linear-gradient(90deg,#ff5f57,#ff9f43,#ffd93d,#6bcb77,#4d96ff,#9b5de5);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
+#bcBanner{display:none;position:fixed;top:0;left:0;right:0;z-index:99;background:linear-gradient(90deg,#3a2410,#6b4210,#3a2410);border-bottom:2px solid #ff9a2e;color:#ffe9c4;text-align:center;font-size:13px;font-weight:700;padding:8px 10px;animation:bcIn .3s ease-out}
+@keyframes bcIn{from{transform:translateY(-100%)}to{transform:translateY(0)}}
+#combat{flex:none;background:var(--panel);border-top:1px solid var(--line);padding:8px 12px;display:none}
+#combat.on{display:block}
+body.combating .bars{display:none} /* v837 战斗时隐藏顶部血条法条 */
+.cf{display:grid;grid-template-columns:64px 1fr 1fr;gap:4px 8px;align-items:center;font-size:12px;margin-bottom:4px;position:relative}
+.cf .bar span{font-size:10px}
+.cf .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+.cf .shield{color:var(--gold);font-size:11px}
+nav#actions{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 12px 6px;background:#1d1828;border-top:1px solid var(--line);margin-top:auto} /* v489 主界面也贴底 */
+.act{background:var(--panel2);border-radius:12px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:1px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)}
+.act:active:not(:disabled){transform:scale(.97);background:#342d45}
+.act .t{font-size:16px;font-weight:700}
+.act .s{font-size:11px;color:var(--dim)}
+.act.primary{background:linear-gradient(180deg,#5a4520,#3d2f18);color:var(--gold)}
+.act.white{background:linear-gradient(180deg,#f0f0f0,#c8c8c8);color:#222}
+.act.gold{background:linear-gradient(180deg,#a8842a,#6b5518);color:#ffe9a8}
+/* 战斗界面紧凑化：大幅减小占屏 */
+nav#actions:not(.main){gap:2px;padding:2px 4px 2px;margin-top:auto} /* v476 再缩小贴底；v826 还原v822/v825的遮挡，日志可见 */
+nav#actions:not(.main) .act{padding:2px 1px;border-radius:6px}
+nav#actions:not(.main) .act .t{font-size:11px}
+nav#actions:not(.main) .act .s{font-size:8px}
+#combat .cf{padding:2px 0}
+#combat{font-size:12px}
+.act.danger{background:linear-gradient(180deg,#5a2620,#3d1a16)}
+.act.skill{background:linear-gradient(180deg,#2c3a5c,#1f2940)}
+/* 主界面 7 个按钮：上排 4 个、下排 3 个（12 栅格） */
+nav#actions.main{grid-template-columns:repeat(12,1fr);gap:7px}
+nav#actions.main .act{grid-column:span 3;padding:8px 2px}
+#mainMenuDrop2 .act,#mainMenuDrop .act{grid-column:auto !important}
+nav#actions.main .act:nth-child(n+5){grid-column:span 4}
+nav#actions.main .act .t{font-size:15px}
+.meta .gold b{color:var(--gold)}
+#sheet h3{margin:12px 0 2px;font-size:13px;color:var(--dim);font-weight:600;border-bottom:1px solid var(--line);padding-bottom:4px}
+.btn.on{background:#2f5a3a;color:#bff0c8}
+.tag{font-size:11px;padding:1px 6px;border-radius:6px;background:var(--panel2);color:var(--dim);margin-left:4px}
+.warn{background:#3d1a16;color:#ffb3aa;border-radius:8px;padding:6px 10px;font-size:12.5px;margin-bottom:8px}
+/* sheet */
+#mask{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:10;align-items:flex-end;justify-content:center;overscroll-behavior:contain}
+#mask.on{display:flex}
+#sheet{width:100%;max-width:640px;max-height:82vh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;background:rgba(34,29,46,.92);border-radius:18px 18px 0 0;padding:14px 14px calc(16px + var(--safe-b));animation:up .2s ease}
+#sheet.full{max-width:100%;max-height:100vh;height:100vh;border-radius:0;animation:none;display:flex;flex-direction:column;padding:12px}
+@keyframes up{from{transform:translateY(40px);opacity:.5}to{transform:none;opacity:1}}
+#sheet h2{margin:0 0 4px;font-size:17px;color:var(--gold)}
+#sheet .hint{font-size:12.5px;color:var(--dim);margin-bottom:10px}
+.row{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
+.bagc .row{padding:4px 0;gap:6px}.bagc .btn{padding:4px 10px;font-size:12.5px;border-radius:7px}.bagc h3{margin:7px 0 1px;padding-bottom:2px}.bagc .hint{margin-bottom:5px}.bagc .lab small{font-size:11px}#sheet.bagopen{max-height:calc(100dvh - 64px);background:rgba(34,29,46,.98)} /* v1629 Ye 定：背包把游戏名字留出来 */
+.row:last-child{border-bottom:none}
+.row .lab{flex:1}
+.row .lab small{color:var(--dim);display:block;font-size:12px}
+.btn{background:var(--panel2);border-radius:10px;padding:8px 14px;font-size:14px}
+.btn.gold{background:#5a4520;color:var(--gold)} .btn.red{background:#5a2620;color:#ffb3aa}
+.btn.full{width:100%;margin-top:10px;padding:11px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.empty{color:var(--dim);text-align:center;padding:20px 0}
+/* leave room for host badge (aired.sh) if injected */
+body:has(#__aired-bar) nav#actions{padding-bottom:6px}
+body:has(#__aired-bar) #sheet{padding-bottom:calc(50px + var(--safe-b))}
+nav#actions{margin-bottom:56px} /* v1636 Ye 定：地图与发送栏上移一格避开 aired 角标（无条件，aired 不在 DOM 里） */
+.chat-msg{padding:4px 2px;font-size:14px;line-height:1.4}
+.chat-msg b{color:#ffd700}
+.chat-sys{padding:4px 2px;font-size:13px;color:#ff9f43;text-align:center}
+.agrid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;max-width:320px;margin:8px auto}
+.acell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:22px;background:#16161e;border:1px solid #333;border-radius:8px}
+.acell.me{background:#3a2f10;border-color:#ffd700;box-shadow:0 0 6px #ffd70066}
+.acell.exit{background:#0e2f1a;border-color:#22c55e}
+.dpad{display:flex;flex-direction:column;align-items:center;gap:6px;margin:10px 0}
+.dpad>div{display:flex;gap:6px}
+.dpad .btn{min-width:60px;min-height:46px;font-size:20px}
+.chat-announce{padding:8px 6px;font-size:14px;font-weight:bold;color:#ffd700;text-align:center;background:linear-gradient(90deg,transparent,#4a3200,transparent);border-top:1px solid #8a6d00;border-bottom:1px solid #8a6d00;margin:4px 0}
+/* v446 日记已并入聊天窗tab，移除独立悬浮窗样式 */
+#chatFloat{position:fixed;left:8px;right:8px;bottom:calc(88px + var(--safe-b));z-index:41;pointer-events:none;font-size:10px;display:none} /* v502 底部固定；v506 取中 */
+#chatFloat.on{display:block;pointer-events:auto}
+#chatFloat .cfbox{background:rgba(20,16,32,var(--cfbg,0));border:none;border-radius:0;overflow:hidden} /* v515 全透明去框；v1612 背景透明度玩家可调 */
+#chatFloat .cfbox{position:relative;display:flex;flex-direction:column;min-height:0;height:122px} /* v502 默认高220；v1165 Ye 定固定8行：行高11.5x8=92+拉手14+内边距16=122 */
+#chatFloat .cfresize{position:absolute;right:2px;bottom:2px;width:22px;height:22px;cursor:nwse-resize;touch-action:none;z-index:5}
+#chatFloat .cftop{height:14px;cursor:ns-resize;touch-action:none;display:flex;align-items:center;justify-content:center;flex:none;position:relative} /* v502 顶部拉手 */
+#chatFloat .cfclose{position:absolute;right:2px;top:50%;transform:translateY(-50%);background:none;border:none;color:#aaa;font-size:20px;cursor:pointer;padding:6px 10px} /* v516 放大 */
+#chatFloat .cftop::after{content:'';width:40px;height:4px;border-radius:2px;background:#666}
+#chatFloat .cfresize::after{content:'';position:absolute;right:4px;bottom:4px;width:10px;height:10px;border-right:3px solid #888;border-bottom:3px solid #888;border-bottom-right-radius:4px}
+#chatFloat .cftabs{display:flex;border-bottom:1px solid #444}
+#chatFloat .cftabs button{flex:1;padding:6px 4px;background:none;border:none;color:#888;font-size:11px;cursor:pointer} /* v496 */
+#chatFloat .cftabs button.cur{color:#ffd700;border-bottom:2px solid #ffd700;font-weight:bold}
+#chatFloat .cficons{display:flex;gap:2px;padding:4px 6px;border-top:1px solid #333} /* v500 左下角小图标 */
+#chatFloat .cficons button{background:none;border:none;font-size:16px;padding:2px 6px;cursor:pointer;opacity:.45;border-radius:6px}
+#chatFloat .cficons button.cur{opacity:1;background:#2a2a3a}
+#chatFloat .cfmsgs{flex:1;overflow-y:auto;padding:8px;min-height:60px;background:transparent}
+#chatFloat .cfmsgs .chat-msg{border-left:3px solid #7ec8ff;padding:0 6px;margin:0;font-size:10px;line-height:1.15;color:#d8d8e8} /* v514 紧贴不空行 */
+#chatFloat .cfmsgs .de{border-left:3px solid var(--dim);padding:0 6px;margin:0;font-size:10px;line-height:1.15;color:#d8d8e8} /* v514 */
+#chatFloat .cfmsgs .de.good{border-left-color:var(--green)} #chatFloat .cfmsgs .de.bad{border-left-color:var(--red)} #chatFloat .cfmsgs .de.warn{border-left-color:var(--gold)}
+#chatFloat .cfinput{display:flex;gap:6px;padding:8px;border-top:1px solid #444}
+#chatFloat .cfinput input{flex:1;padding:6px 8px;border-radius:6px;border:1px solid #555;background:#222;color:#fff;font-size:12px}
+#chatFloat .cfinput button{padding:6px 12px;border-radius:6px;border:none;background:#b8860b;color:#fff;font-size:12px;cursor:pointer}
+@media (min-width:768px){
+  #mask{align-items:center}
+  #sheet{max-width:880px;max-height:88vh;border-radius:18px}
+  #chatFloat{max-width:900px;margin:0 auto}
+  nav#actions.main{grid-template-columns:repeat(7,1fr)}
+  nav#actions.main .act{grid-column:auto}
+  nav#actions.main .act:nth-child(n+5){grid-column:auto}
+  .act:hover,.btn:hover{filter:brightness(1.15)}
+}
+@media (min-width:1200px){
+  #sheet{max-width:980px}
+  #chatFloat{left:auto;right:16px;width:520px;max-width:520px;margin:0}
+  #log{padding:14px 20px 20px}
+  nav#actions:not(.main){grid-template-columns:repeat(6,1fr);gap:6px;padding:8px 12px calc(8px + var(--safe-b))}
+  nav#actions:not(.main) .act{padding:6px 2px}
+  nav#actions:not(.main) .act .t{font-size:13px}
+  nav#actions:not(.main) .act .s{font-size:10px}
+}
+button,.btn,[data-a],[data-mx],.tab,.chip{transition:transform .06s ease,filter .06s ease;-webkit-tap-highlight-color:transparent}button:active:not(:disabled),.btn:active,[data-a]:active,[data-mx]:active,.tab:active,.chip:active{transform:scale(.88);filter:brightness(1.45);box-shadow:inset 0 2px 8px rgba(0,0,0,.45)}
+</style>
+<script>
+(function(){
+  function baseScale(){ var w = window.innerWidth || 0; return w >= 1200 ? 1.25 : (w >= 768 ? 1.12 : 1); }
+  function curScale(){ var v = parseFloat(localStorage.getItem('mhxy_uiscale') || '1'); return [0.9, 1, 1.15, 1.3].indexOf(v) >= 0 ? v : 1; }
+  window.applyUiScale = function(){ try { document.documentElement.style.zoom = String(baseScale() * curScale()); } catch(_){} };
+  window.setUiScale = function(v){ try { localStorage.setItem('mhxy_uiscale', String(v)); } catch(_){} window.applyUiScale(); };
+  window.uiScaleHtml = function(){
+    var c = curScale();
+    var opts = [[0.9, '小'], [1, '标准'], [1.15, '大'], [1.3, '特大']];
+    var h = '';
+    for (var i = 0; i < opts.length; i++) h += '<button class="btn' + (c === opts[i][0] ? ' gold' : '') + '" style="padding:4px 8px;font-size:13px" data-uiscale="' + opts[i][0] + '">' + opts[i][1] + '</button>';
+    return h;
+  };
+  window.applyUiScale();
+  window.addEventListener('resize', window.applyUiScale);
+})();
+</script>
+
+
+  <!-- aired OG tags -->
+  <meta property="og:title" content="逍遥修仙 · 文字修仙" />
+  <meta property="og:description" content="Shared via aired.sh — publish HTML artifacts instantly." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://aired.sh/og/OkTUNjS697" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://aired.sh/og/OkTUNjS697" />
+</head>
+<body>
+<div id="bcBanner"></div>
+<button id="encBanner" data-encopen="1" style="display:none;width:calc(100% - 20px);margin:6px 10px;padding:9px 12px;border:1px solid #b8860b;border-radius:8px;background:rgba(184,134,11,.15);color:#ffd75e;font-size:13px;text-align:center;cursor:pointer">🌀 奇遇降临 · 点我处理</button>
+  <button id="dreamBanner" data-dreamopen="1" style="display:none;width:calc(100% - 20px);margin:6px 10px;padding:9px 12px;border:1px solid #6a5acd;border-radius:8px;background:rgba(106,90,205,.15);color:#c9bfff;font-size:13px;text-align:center;cursor:pointer">🌙 昨夜有梦 · 点我入梦</button>
+  <button id="guestUpBanner" data-guestup="1" style="display:none;width:calc(100% - 20px);margin:6px 10px;padding:9px 12px;border:1px solid #b8860b;border-radius:8px;background:rgba(184,134,11,.15);color:#ffd75e;font-size:13px;text-align:center;cursor:pointer">🔑 游客号容易丢进度 · 点此转正式号防丢</button>
+<div id="skyLine" style="display:none;margin:2px 10px 4px;padding:5px 10px;border-radius:6px;background:rgba(90,110,200,.12);color:#a9c3ff;font-size:12px;text-align:center"></div>
+<div id="meritLine" style="display:none;margin:2px 10px 4px;padding:5px 10px;border-radius:6px;background:rgba(200,80,80,.13);color:#ffb3b3;font-size:12px;text-align:center"></div>
+<header>
+  <div class="top">
+    <h1 id="title">逍遥修仙 <a href="novel.html" style="text-decoration:none"><small style="font-size:10px;color:#666">v1639</small></a><span id="skyTitle" style="display:none;font-size:11px;font-weight:normal;color:#a9c3ff;margin-left:6px"></span></h1>
+    <span class="lvl"><span id="lv">凡人 Lv.1</span></span>
+    <button class="icon-btn" id="menuBtn">☰</button>
+  </div>
+  <div class="bars">
+    <div class="bar hp"><i id="hpBar"></i><span id="hpTxt"></span></div><div class="bar" id="hpOverWrap" style="height:6px;margin-top:2px;display:none"><i id="hpOverBar" style="background:#eab308"></i></div>
+    <div class="bar mp"><i id="mpBar"></i><span id="mpTxt"></span></div>
+    <div class="bar xp"><i id="xpBar"></i><span id="xpTxt"></span></div>
+    <div id="lvRow" style="grid-column:span 2;display:none;gap:6px;align-items:center;margin-top:4px">
+      <button class="act primary" id="lvUpBtn" data-a="lvup" style="flex:none"><span class="t">⬆️ 升级</span></button>
+      <div class="bar" id="manaNeedWrap" style="margin:0;flex:1;min-width:0"><i id="manaNeedBar"></i><span id="manaNeedTxt"></span></div>
+      <button class="act" id="reincBtn" data-a="reinc" style="display:none;flex:none;margin-left:auto;max-width:90px;width:auto;padding:4px 8px;font-size:11px"><span class="t">🔄 轮回</span></button>
+    </div>
+    <button class="act gold" id="btBtn" data-a="breakthrough" style="display:none;grid-column:span 2;margin-top:4px"><span class="t">⚡ 突破</span></button>
+    <div class="bar alc"><i id="alcBar"></i><span id="alcTxt"></span></div>
+    <div class="bar mana" id="manaBarWrap" style="grid-column:span 2"><i id="manaBar"></i><span id="manaTxt"></span></div>
+  </div>
+  <div class="attrs" id="attrs"></div>
+  <div class="meta" style="display:none">
+    <span class="stam">体力 <b id="stam">0</b></span>
+    <span class="vig">活力 <b id="vig" style="color:#7fd6ff">0</b></span>
+    <span class="gold">金元 <b id="gold">0</b></span>
+    <span>丹药 <b id="invCnt">0</b></span>
+    <span id="ciState"></span>
+  </div>
+  <div id="deathBanner" style="display:none;margin-top:8px;padding:8px 10px;border-radius:10px;background:linear-gradient(180deg,#5a1f1f,#3a1414);border:1px solid #a33;color:#ffd2d2;font-size:13px;line-height:1.5"></div>
+  <div id="realmBanner" style="display:none;margin-top:8px;padding:8px 10px;border-radius:10px;background:linear-gradient(180deg,#2a3a5a,#1a2a4a);border:1px solid #5a7;color:#d2e2ff;font-size:13px;line-height:1.6"></div>
+  <div id="afkBanner" style="display:none;margin-top:8px;padding:10px;border-radius:10px;background:linear-gradient(180deg,#2a3a4a,#1a2a3a);border:1px solid #5ad;color:#d2f2ff;font-size:13px;line-height:1.6"></div>
+  <div class="meta" id="meta2" style="display:none"><span id="hgState"></span><span id="stState"></span><span id="petState"></span></div>
+</header>
+<div id="worldMapSec" style="padding:8px;border-bottom:1px solid var(--line)">
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+    <span style="font-size:13px;color:var(--dim);flex:none"><u id="swordNameLink" style="cursor:pointer" onclick="var d=document.getElementById('swordIntroPop');if(d)d.style.display='block';">🗺️ 残陨之剑</u></span>
+    <div id="swordIntroPop" style="display:none;position:fixed;top:20%;left:10%;right:10%;z-index:999;background:#1a1a2e;border:1px solid #444;border-radius:12px;padding:16px;box-shadow:0 4px 20px rgba(0,0,0,0.8)"><h2>🗡️ 残陨之剑</h2><div class="hint" style="line-height:1.8;margin:12px 0">在此地四周是时空乱流。一把残剑之上，不知多久孕育万物，但此地除了传送阵能用无法与外界取得联系。据推测应该是上古大能损毁的残剑，一直不停的穿梭在时空乱流之中！在这片时空错乱之中充满机遇和变数，无数的bug玩法等你开采发现利用。抓住自己的机缘冲破界混沌。</div><button class="btn full" onclick="document.getElementById('swordIntroPop').style.display='none'">关闭</button></div>
+    <div id="cellInfo" style="flex:1;padding:5px 9px;background:#1a1a2e;border-radius:6px;font-size:15px;line-height:1.55;color:var(--dim);min-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></div> <!-- v1615 Ye 定：洞府/道友两行字放大 -->
+    <span style="flex:none"><button class="icon-btn" id="shenshiBtn" style="font-size:16px;display:none" title="神识（练气探查/化神外放）" onclick="window.shenshiGo()">👁️</button><button class="icon-btn" id="chatToggleBtn" style="font-size:16px" title="悬浮聊天开/关">💬</button><button class="icon-btn" id="msgFilterBtn" style="font-size:16px" title="消息过滤设置">⚙️</button></span>
+    <div id="msgFilterPop" style="display:none;position:absolute;right:8px;top:120px;z-index:60;background:#1a1a2e;border:1px solid #444;border-radius:8px;padding:8px;box-shadow:0 2px 12px rgba(0,0,0,0.5)"></div>
+  </div>
+  <div style="display:flex;gap:6px;margin-bottom:6px;align-items:center"><span id="rpMainBtns" style="display:inline-flex;gap:6px;flex-wrap:wrap"></span><button class="icon-btn" data-a="mail" style="font-size:16px;margin-left:auto" title="邮箱">📬<span id="mailMainCount"></span></button></div>
+  <div id="fenshenRow" style="display:none;justify-content:flex-end;margin-bottom:6px"><button class="icon-btn" id="fenshenBtn" style="font-size:16px" title="元神出窍" onclick="window._fenshenBtn()">👥</button></div> <!-- v1615 Ye 定：邮箱移到齿轮下方 -->
+  <div id="mapGrid" style="display:grid;grid-template-columns:repeat(6,1fr);gap:1px;max-width:96px;margin:48px 0 0"> <!-- v505 再缩小 --></div>
+</div>
+<main id="log" style="display:none"></main> <!-- v313 隐藏小日志条，只留地图+📜 -->
+<div id="fullLogStore" style="display:none"></div>
+<div id="combat"></div>
+<div id="devourTip" style="position:fixed;top:12%;left:50%;transform:translateX(-50%);z-index:99;display:none;max-width:92%;background:transparent;border:none;border-radius:0;padding:8px;font-size:14px;line-height:1.5;text-align:center;pointer-events:none;text-shadow:0 1px 3px #000"></div> <!-- v521 透明横幅 -->
+<div id="gatherProg" style="display:none;position:fixed;left:50%;top:40%;transform:translateX(-50%);z-index:999;background:#1a1a2e;border:1px solid #444;border-radius:10px;padding:12px 16px;box-shadow:0 4px 20px rgba(0,0,0,0.6)"><div style="font-size:13px;color:#aaa;margin-bottom:6px" id="gatherProgTxt">采集中……</div><div style="width:220px;height:10px;background:#222;border-radius:5px;overflow:hidden"><div id="gatherProgBar" style="width:0%;height:100%;background:linear-gradient(90deg,#4caf50,#8bc34a);border-radius:5px;transition:width 0.1s"></div></div></div><div id="chatFloat"></div> <!-- v445 悬浮聊天窗；v446 日记并入为tab -->
+<nav id="actions"></nav>
+<div id="mask"><div id="sheet"></div></div>
+
+<!-- ===================== 核心逻辑（无 DOM 依赖，可在 Node 中测试） ===================== -->
+<script src="i18n-dict.js?v=1639" charset="utf-8"></script>
+<script src="i18n-dict-ja.js?v=1639" charset="utf-8"></script>
+<script src="i18n-dict-jaw.js?v=1639" charset="utf-8"></script>
+<script src="i18n-dict-ko.js?v=1639" charset="utf-8"></script>
+<script src="i18n-dict-kow.js?v=1639" charset="utf-8"></script>
+<script src="i18n-dict-es.js?v=1639" charset="utf-8"></script>
+<script src="i18n.js?v=1639" charset="utf-8"></script>
+<script id="core" src="core.js?v=1639" charset="utf-8" onerror="window.__loadErr=1"></script>
+
+<!-- ===================== 界面 ===================== -->
+<script src="main.js?v=1639" charset="utf-8" onerror="window.__loadErr=1"></script>
+
+<!-- aired bar -->
+<style>
+  #__aired-bar {
+    position: fixed;
+    bottom: 14px;
+    right: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px 5px 8px;
+    background: rgba(10, 10, 11, 0.72);
+    backdrop-filter: saturate(160%) blur(14px);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 999px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: rgba(237,237,239,0.55);
+    z-index: 2147483647;
+    white-space: nowrap;
+    pointer-events: auto;
+    line-height: 1;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.25), 0 4px 16px rgba(0,0,0,0.18);
+    transition: color 180ms ease, background 180ms ease,
+                border-color 180ms ease, box-shadow 220ms ease,
+                transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  #__aired-bar:hover,
+  #__aired-bar:focus-within,
+  #__aired-bar.is-open {
+    color: rgba(237,237,239,0.92);
+    background: rgba(10, 10, 11, 0.88);
+    border-color: rgba(124, 106, 239, 0.28);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.3),
+                0 6px 24px rgba(0,0,0,0.22),
+                0 0 0 3px rgba(124, 106, 239, 0.08);
+    transform: translateY(-1px);
+  }
+  #__aired-bar a {
+    color: inherit;
+    text-decoration: none;
+  }
+  #__aired-bar a:focus-visible {
+    outline: 1px solid rgba(124, 106, 239, 0.6);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+  #__aired-bar .__aired-mark {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    color: #7c6aef;
+    transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  #__aired-bar:hover .__aired-mark,
+  #__aired-bar:focus-within .__aired-mark,
+  #__aired-bar.is-open .__aired-mark {
+    transform: rotate(-8deg) scale(1.05);
+  }
+  #__aired-bar .__aired-wordmark {
+    color: rgba(237,237,239,0.85);
+    font-weight: 600;
+  }
+  #__aired-bar .__aired-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-width 280ms cubic-bezier(0.2, 0.8, 0.2, 1),
+                opacity 200ms ease,
+                margin 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    margin-left: 0;
+  }
+  #__aired-bar:hover .__aired-meta,
+  #__aired-bar:focus-within .__aired-meta,
+  #__aired-bar.is-open .__aired-meta {
+    max-width: 220px;
+    opacity: 1;
+    margin-left: 4px;
+  }
+  #__aired-bar .__aired-sep {
+    width: 1px;
+    height: 9px;
+    background: rgba(255,255,255,0.12);
+    flex-shrink: 0;
+  }
+  #__aired-bar .__aired-views {
+    color: rgba(237,237,239,0.55);
+    font-variant-numeric: tabular-nums;
+  }
+  #__aired-bar .__aired-report {
+    color: rgba(237,237,239,0.45);
+    transition: color 140ms ease;
+  }
+  #__aired-bar .__aired-report:hover {
+    color: rgba(237,237,239,0.9);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #__aired-bar,
+    #__aired-bar .__aired-mark,
+    #__aired-bar .__aired-meta {
+      transition: none;
+    }
+  }
+</style>
+<div id="__aired-bar" role="complementary" aria-label="Published with aired">
+  <a href="https://aired.sh" target="_blank" rel="noopener" class="__aired-brand" aria-label="aired.sh">
+    <svg class="__aired-mark" viewBox="0 0 32 32" aria-hidden="true">
+      <circle cx="9" cy="23" r="3.5" fill="currentColor"/>
+      <path d="M9 13 A10 10 0 0 1 19 23" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <path d="M9 6 A17 17 0 0 1 26 23" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+  </a>
+  <a href="https://aired.sh" target="_blank" rel="noopener" class="__aired-wordmark">aired</a>
+  <span class="__aired-meta">
+    <span class="__aired-sep"></span>
+    <span class="__aired-views">702 views</span>
+    <span class="__aired-sep"></span>
+    <a href="#" class="__aired-report" data-aired-report="OkTUNjS697">report</a>
+  </span>
+</div>
+<script src="aired.js?v=1639" charset="utf-8"></script>
+<script src="tail.js?v=1639" charset="utf-8" onerror="window.__loadErr=1"></script>
+<div id="loadRetry" style="display:none;position:fixed;inset:0;background:rgba(10,10,20,.93);z-index:99999;align-items:center;justify-content:center;flex-direction:column;color:#eee;font-size:16px;padding:24px;text-align:center">
+<div>游戏加载不完整，可能网络波动截断了文件。</div>
+<button onclick="location.reload()" style="margin-top:16px;font-size:17px;padding:10px 28px;border-radius:8px;border:0;background:#c9a227;color:#111">点此重新加载</button>
+</div>
+<script>
+(function(){
+  function chk(){
+    if (window.__loadErr || !window.__ok_core || !window.__ok_main || !window.__ok_tail) {
+      var d = document.getElementById('loadRetry');
+      if (d) d.style.display = 'flex';
+    }
+  }
+  window.addEventListener('load', function(){ setTimeout(chk, 1500); });
+  setTimeout(chk, 6000);
+})();
+</script>
+</body>
+</html>
