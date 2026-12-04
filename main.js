@@ -1266,7 +1266,7 @@ function cityMoveThunder() {
             try { showTip(S.forceReincWhy === 'life' ? '⌛ 寿元耗尽，不能移动<br><small>只能解除牵绊、聊天，然后轮回</small>' : '☠️ 你已身死，不能移动<br><small>只能解除牵绊、聊天，然后轮回</small>'); } catch(_){}
             return;
           }
-          try { const _me1650 = (function(){ try { return localStorage.getItem('mhxy_aid') || ''; } catch(_) { return ''; } })(); const _pl1650 = (window._worldPlayers || []).filter(function(p){ return p && p.online && (p.x|0) === x && (p.y|0) === y && (String(p.accountId || '') !== _me1650 || p.body); }); if (_pl1650.length && typeof window.showPlayersAt === 'function') { window.showPlayersAt(x, y); return; } } catch(_) {}
+          try { const _me1650 = (function(){ try { return localStorage.getItem('mhxy_aid') || ''; } catch(_) { return ''; } })(); const _pl1650 = (window._worldPlayers || []).filter(function(p){ return p && p.online && (p.x|0) === x && (p.y|0) === y && (String(p.accountId || '') !== _me1650 || p.body); }); if (_pl1650.length && x === w.px && y === w.py && typeof window.showPlayersAt === 'function') { window.showPlayersAt(x, y); return; } } catch(_) {}
           // v1159 移动新规（Ye 定）：闭关期间不能移动、冒险未脱离不能回主城；化神及以上例外
           if (S.afk && S.afk.type !== 'fenshen' && !S.afk.fenshen) { // v1617 Ye 定：闭关都不能动，化神灵脉闭关点了元神出窍分神才能动
             try { if (typeof toastLog === 'function') toastLog('sys', '🧘 闭关期间不能移动' + ((S.realm|0) >= 5 && (S.afk.type === 'vein' || S.afk.type === 'cave') ? '，化神点👥元神出窍后可以移动' : '，先出关')); } catch(_){} try { showTip('🧘 闭关期间不能移动<br><small>' + ((S.realm|0) >= 5 && (S.afk.type === 'vein' || S.afk.type === 'cave') ? '化神点👥元神出窍后可以移动' : '先出关再走') + '</small>'); } catch(_){}
