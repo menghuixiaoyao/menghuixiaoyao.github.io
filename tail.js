@@ -1019,7 +1019,7 @@ async function ensurePresence(){
         if (typeof window.teamRefresh === 'function') { try { window.teamRefresh(); } catch(_) {} }
       }
       if (r.json.myTb && typeof window.tbNoteMyTb === 'function') { try { window.tbNoteMyTb(r.json.myTb); } catch(_) {} } // v1189 组队战重入：被拉入/断线重连后自动接入战斗面板
-      var ps = (r.json.players || []).filter(function(p){ return p.online && p.accountId !== me && typeof p.x === 'number' && typeof p.y === 'number'; });
+      var ps = (r.json.players || []).filter(function(p){ return p.online && (p.accountId !== me || p.body) && typeof p.x === 'number' && typeof p.y === 'number'; });
       var sig = ps.map(function(p){ return p.accountId + ':' + p.x + ',' + p.y; }).join('|');
       if (sig !== M._plSig) { M._plSig = sig; window._worldPlayers = ps; try { if (typeof renderWorldMap === 'function') renderWorldMap(); } catch(_) {} }
       try {
