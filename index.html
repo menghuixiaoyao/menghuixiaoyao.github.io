@@ -245,7 +245,7 @@ button,.btn,[data-a],[data-mx],.tab,.chip{transition:transform .06s ease,filter 
 <div id="meritLine" style="display:none;margin:2px 10px 4px;padding:5px 10px;border-radius:6px;background:rgba(200,80,80,.13);color:#ffb3b3;font-size:12px;text-align:center"></div>
 <header>
   <div class="top">
-    <h1 id="title">逍遥修仙 <a href="novel.html" style="text-decoration:none"><small style="font-size:10px;color:#666">v1713</small></a><span id="skyTitle" style="display:none;font-size:11px;font-weight:normal;color:#a9c3ff;margin-left:6px"></span></h1>
+    <h1 id="title">逍遥修仙 <a href="novel.html" style="text-decoration:none"><small style="font-size:10px;color:#666">v1714</small></a><span id="skyTitle" style="display:none;font-size:11px;font-weight:normal;color:#a9c3ff;margin-left:6px"></span></h1>
     <span class="lvl"><span id="lv">凡人 Lv.1</span></span>
     <button class="icon-btn" id="menuBtn">☰</button>
   </div>
@@ -296,145 +296,19 @@ button,.btn,[data-a],[data-mx],.tab,.chip{transition:transform .06s ease,filter 
 <div id="mask"><div id="sheet"></div></div>
 
 <!-- ===================== 核心逻辑（无 DOM 依赖，可在 Node 中测试） ===================== -->
-<script src="i18n-dict.js?v=1713" charset="utf-8"></script>
-<script src="i18n-dict-ja.js?v=1713" charset="utf-8"></script>
-<script src="i18n-dict-jaw.js?v=1713" charset="utf-8"></script>
-<script src="i18n-dict-ko.js?v=1713" charset="utf-8"></script>
-<script src="i18n-dict-kow.js?v=1713" charset="utf-8"></script>
-<script src="i18n-dict-es.js?v=1713" charset="utf-8"></script>
-<script src="i18n.js?v=1713" charset="utf-8"></script>
-<script id="core" src="core.js?v=1713" charset="utf-8" onerror="window.__loadErr=1"></script>
+<script src="i18n-dict.js?v=1714" charset="utf-8"></script>
+<script src="i18n-dict-ja.js?v=1714" charset="utf-8"></script>
+<script src="i18n-dict-jaw.js?v=1714" charset="utf-8"></script>
+<script src="i18n-dict-ko.js?v=1714" charset="utf-8"></script>
+<script src="i18n-dict-kow.js?v=1714" charset="utf-8"></script>
+<script src="i18n-dict-es.js?v=1714" charset="utf-8"></script>
+<script src="i18n.js?v=1714" charset="utf-8"></script>
+<script id="core" src="core.js?v=1714" charset="utf-8" onerror="window.__loadErr=1"></script>
 
 <!-- ===================== 界面 ===================== -->
-<script src="main.js?v=1713" charset="utf-8" onerror="window.__loadErr=1"></script>
+<script src="main.js?v=1714" charset="utf-8" onerror="window.__loadErr=1"></script>
 
-<!-- aired bar -->
-<style>
-  #__aired-bar {
-    position: fixed;
-    bottom: 14px;
-    right: 14px;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 5px 10px 5px 8px;
-    background: rgba(10, 10, 11, 0.72);
-    backdrop-filter: saturate(160%) blur(14px);
-    -webkit-backdrop-filter: saturate(160%) blur(14px);
-    border: 1px solid rgba(255,255,255,0.07);
-    border-radius: 999px;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.01em;
-    color: rgba(237,237,239,0.55);
-    z-index: 2147483647;
-    white-space: nowrap;
-    pointer-events: auto;
-    line-height: 1;
-    box-shadow: 0 1px 2px rgba(0,0,0,0.25), 0 4px 16px rgba(0,0,0,0.18);
-    transition: color 180ms ease, background 180ms ease,
-                border-color 180ms ease, box-shadow 220ms ease,
-                transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  #__aired-bar:hover,
-  #__aired-bar:focus-within,
-  #__aired-bar.is-open {
-    color: rgba(237,237,239,0.92);
-    background: rgba(10, 10, 11, 0.88);
-    border-color: rgba(124, 106, 239, 0.28);
-    box-shadow: 0 1px 2px rgba(0,0,0,0.3),
-                0 6px 24px rgba(0,0,0,0.22),
-                0 0 0 3px rgba(124, 106, 239, 0.08);
-    transform: translateY(-1px);
-  }
-  #__aired-bar a {
-    color: inherit;
-    text-decoration: none;
-  }
-  #__aired-bar a:focus-visible {
-    outline: 1px solid rgba(124, 106, 239, 0.6);
-    outline-offset: 2px;
-    border-radius: 3px;
-  }
-  #__aired-bar .__aired-mark {
-    width: 12px;
-    height: 12px;
-    flex-shrink: 0;
-    color: #7c6aef;
-    transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  #__aired-bar:hover .__aired-mark,
-  #__aired-bar:focus-within .__aired-mark,
-  #__aired-bar.is-open .__aired-mark {
-    transform: rotate(-8deg) scale(1.05);
-  }
-  #__aired-bar .__aired-wordmark {
-    color: rgba(237,237,239,0.85);
-    font-weight: 600;
-  }
-  #__aired-bar .__aired-meta {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    max-width: 0;
-    overflow: hidden;
-    opacity: 0;
-    transition: max-width 280ms cubic-bezier(0.2, 0.8, 0.2, 1),
-                opacity 200ms ease,
-                margin 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
-    margin-left: 0;
-  }
-  #__aired-bar:hover .__aired-meta,
-  #__aired-bar:focus-within .__aired-meta,
-  #__aired-bar.is-open .__aired-meta {
-    max-width: 220px;
-    opacity: 1;
-    margin-left: 4px;
-  }
-  #__aired-bar .__aired-sep {
-    width: 1px;
-    height: 9px;
-    background: rgba(255,255,255,0.12);
-    flex-shrink: 0;
-  }
-  #__aired-bar .__aired-views {
-    color: rgba(237,237,239,0.55);
-    font-variant-numeric: tabular-nums;
-  }
-  #__aired-bar .__aired-report {
-    color: rgba(237,237,239,0.45);
-    transition: color 140ms ease;
-  }
-  #__aired-bar .__aired-report:hover {
-    color: rgba(237,237,239,0.9);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    #__aired-bar,
-    #__aired-bar .__aired-mark,
-    #__aired-bar .__aired-meta {
-      transition: none;
-    }
-  }
-</style>
-<div id="__aired-bar" role="complementary" aria-label="Published with aired">
-  <a href="https://aired.sh" target="_blank" rel="noopener" class="__aired-brand" aria-label="aired.sh">
-    <svg class="__aired-mark" viewBox="0 0 32 32" aria-hidden="true">
-      <circle cx="9" cy="23" r="3.5" fill="currentColor"/>
-      <path d="M9 13 A10 10 0 0 1 19 23" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-      <path d="M9 6 A17 17 0 0 1 26 23" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-    </svg>
-  </a>
-  <a href="https://aired.sh" target="_blank" rel="noopener" class="__aired-wordmark">aired</a>
-  <span class="__aired-meta">
-    <span class="__aired-sep"></span>
-    <span class="__aired-views">702 views</span>
-    <span class="__aired-sep"></span>
-    <a href="#" class="__aired-report" data-aired-report="OkTUNjS697">report</a>
-  </span>
-</div>
-<script src="aired.js?v=1713" charset="utf-8"></script>
-<script src="tail.js?v=1713" charset="utf-8" onerror="window.__loadErr=1"></script>
+<script src="tail.js?v=1714" charset="utf-8" onerror="window.__loadErr=1"></script>
 <div id="loadRetry" style="display:none;position:fixed;inset:0;background:rgba(10,10,20,.93);z-index:99999;align-items:center;justify-content:center;flex-direction:column;color:#eee;font-size:16px;padding:24px;text-align:center">
 <div>游戏加载不完整，可能网络波动截断了文件。</div>
 <button onclick="location.reload()" style="margin-top:16px;font-size:17px;padding:10px 28px;border-radius:8px;border:0;background:#c9a227;color:#111">点此重新加载</button>
