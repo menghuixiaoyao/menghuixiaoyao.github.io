@@ -7910,7 +7910,7 @@ function rpCountdownText(exp) {
   return '剩' + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(ss).padStart(2, '0');
 }
 function rpCdSuffix(pp) { const t = rpCountdownText(pp && pp.expires_at); return t ? ' · ' + t : ''; }
-function alignSpecBtn() { try { var c = document.getElementById('rpMainBtns'); var sp = document.getElementById('specMainBtn'); if (!c || !sp) return; c.style.marginLeft = '0px'; sp.style.marginLeft = '6px'; var target = null; c.querySelectorAll('button[data-redpacket]').forEach(function(b) { if (!target && b.textContent.indexOf('玩家红包') >= 0) target = b; }); if (!target) return; var diff = target.getBoundingClientRect().left - sp.getBoundingClientRect().left; if (diff > 0 && diff < 320) sp.style.marginLeft = (6 + diff) + 'px'; } catch(_) {} }
+function alignSpecBtn() { try { var c = document.getElementById('rpMainBtns'); var sp = document.getElementById('specMainBtn'); if (!c || !sp) return; c.style.marginLeft = '0px'; sp.style.marginLeft = '6px'; var target = null; c.querySelectorAll('button[data-redpacket]').forEach(function(b) { if (!target && b.textContent.indexOf('玩家红包') >= 0) target = b; }); var diff = target ? target.getBoundingClientRect().left - sp.getBoundingClientRect().left : NaN; if (diff > 0 && diff < 320) { sp.style.marginLeft = (6 + diff) + 'px'; try { localStorage.setItem('mhxy_spec_align_diff', String(diff)); } catch(_){} } else if (!target) { var _saved1699 = 0; try { _saved1699 = parseFloat(localStorage.getItem('mhxy_spec_align_diff') || '0') || 0; } catch(_){} if (_saved1699 > 0 && _saved1699 < 320) sp.style.marginLeft = (6 + _saved1699) + 'px'; } } catch(_) {} }
 window._alignSpecBtn = alignSpecBtn;
 function rpRefreshBtn() {
   try {
