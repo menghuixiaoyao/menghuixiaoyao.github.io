@@ -7915,7 +7915,7 @@ function rpRefreshBtn() {
     let _c = document.getElementById('rpMainBtns');
     if (!_c) {
       const _old = document.getElementById('rpMainBtn'); if (_old) _old.remove();
-      _c = document.createElement('span'); _c.id = 'rpMainBtns'; _c.style.cssText = 'display:inline-flex;gap:6px;flex-wrap:wrap';
+      _c = document.createElement('span'); _c.id = 'rpMainBtns'; _c.style.cssText = 'display:inline-flex;gap:6px;flex-wrap:nowrap;white-space:nowrap';
       const _mr = document.querySelector('button[data-a="mail"]');
       if (_mr && _mr.parentNode) _mr.parentNode.appendChild(_c); else document.body.appendChild(_c);
     }
