@@ -1265,7 +1265,7 @@ function worldChatBar(m){
     bar.textContent = _spec1726 ? (_tx + ' 👀观礼') : (chatChannelTag(m) + chatDispName(m) + '：' + _tx);
     bar.style.cursor = _spec1726 ? 'pointer' : '';
     bar.onclick = _spec1726 ? function(){ try { if (typeof sheetSpectateList === 'function') sheetSpectateList(); } catch(_){} } : null;
-    try { var _anchor1735 = document.getElementById('fenshenBtn'); if (!_anchor1735 || _anchor1735.style.display === 'none' || _anchor1735.offsetParent === null) _anchor1735 = document.getElementById('afkBanner'); if (!_anchor1735 || _anchor1735.style.display === 'none' || _anchor1735.offsetParent === null) _anchor1735 = document.getElementById('msgFilterBtn'); if (_anchor1735) bar.style.top = (_anchor1735.getBoundingClientRect().bottom + 4) + 'px'; } catch(_) {}
+    try { var _anchor1736 = document.querySelector('button[data-a="mail"]'); if (_anchor1736 && _anchor1736.offsetParent !== null) bar.style.top = (_anchor1736.getBoundingClientRect().bottom + 4) + 'px'; } catch(_) {}
     bar.style.display = 'block';
     if (window._worldChatBarT) clearTimeout(window._worldChatBarT);
     window._worldChatBarT = setTimeout(function(){ var b = document.getElementById('worldChatBar'); if (b) b.style.display = 'none'; }, 10000);
