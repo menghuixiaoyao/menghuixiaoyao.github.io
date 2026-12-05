@@ -1698,7 +1698,7 @@ function setBar(id, cur, max, txt) { $(id + 'Bar').style.width = (max > 0 ? Math
 function __setHtml1716(el, html) { if (el && el._h1716 !== html) { el._h1716 = html; el.innerHTML = html; } }
 function __appendHtml1717(el, html) { if (!el) return; var base = el._h1716 || ''; __setHtml1716(el, base + (base ? '<br>' : '') + html); }
 function render() {
-  try { if (typeof MHXY !== 'undefined' && MHXY.loggedIn && MHXY.loggedIn() && (!window._rpPollAt || Date.now() - window._rpPollAt > 15000)) { window._rpPollAt = Date.now(); rpPollList(); } } catch(_) {}
+  try { if (typeof MHXY !== 'undefined' && MHXY.loggedIn && MHXY.loggedIn() && (!window._rpPollAt)) { window._rpPollAt = Date.now(); rpPollList(); } } catch(_) {}
   try { rpRefreshBtn(); } catch(_) {}
   try { const _eb = document.getElementById('encBanner'); if (_eb) _eb.style.display = (typeof S !== 'undefined' && S && S.encPending) ? 'block' : 'none'; } catch(_) {} // v1013 奇遇横幅
   try { // v1094 梦境回溯：离线超 2 小时回来必出一场（一天最多一场）；24 小时不点自动散；横幅入梦不弹窗
@@ -10322,7 +10322,7 @@ try {
 if (S.forceReinc) setTimeout(() => doReincarnate(true), 500); // 刷新后仍有强制轮回标记则弹窗
 // AFK横幅每10秒刷新一次
 setInterval(() => { try { if (S.afk && typeof C !== 'undefined' && C.afkTick) { const _tg1720 = C.afkTick(S); if (_tg1720 > 0) window.__afkLocalTotal = (window.__afkLocalTotal | 0) + _tg1720; } } catch(e) {} }, 60000); // v1720 Ye 定闭关不用重画：定时只入账不render
-setInterval(() => { try { rpPollList(); } catch(e) {} }, 15000);
+// v1722 Ye 定红包不用轮询：删15秒定时，登录后首查一次，领完刷新
 setInterval(() => { try { document.querySelectorAll('#rpMainBtns button[data-redpacket]').forEach(function (b) { const it = (window._rpList || []).find(function (pp) { return String(pp.id || '').slice(0, 6) === b.dataset.redpacket; }); if (it) b.textContent = (it.label || (String(it.sender || '').includes('天道') ? '🧧 天道红包' : '🧧 玩家红包')) + rpCdSuffix(it); }); document.querySelectorAll('[data-rpexp]').forEach(function (el) { el.textContent = rpCountdownText(el.dataset.rpexp) || '不过期'; }); var _spb = document.getElementById('specMainBtn'); if (_spb) { var _spt1715 = '👀 观礼' + specUnseenSuffix(); if (_spb.textContent !== _spt1715) _spb.textContent = _spt1715; } alignSpecBtn(); if (typeof chatHistoryToCache === 'function' && window.MHXY && MHXY.loggedIn && MHXY.loggedIn() && (!window._srvChat || Date.now() - (window._specFetch1698 || 0) > 60000)) { window._specFetch1698 = Date.now(); var _pr1698 = chatHistoryToCache(); if (_pr1698 && _pr1698.then) _pr1698.then(function () { var _b1698 = document.getElementById('specMainBtn'); if (_b1698) { var _bt1715 = '👀 观礼' + specUnseenSuffix(); if (_b1698.textContent !== _bt1715) _b1698.textContent = _bt1715; } alignSpecBtn(); }).catch(function () {}); } } catch(e) {} }, 1000);
 // 世界聊天NPC每60秒35%概率发言（v960 寄售NPC购买已删除，转线上）
 setInterval(() => { try { save(); } catch(e) {} }, 60000); // v1000 NPC 假消息已停（Ye 令），仅保留存档心跳
