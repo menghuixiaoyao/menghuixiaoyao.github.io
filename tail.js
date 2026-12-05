@@ -1239,7 +1239,10 @@ async function chatHistoryToCache(){
   try {
     var r = await api('/api/chat/history');
     if (r.ok && r.json && r.json.ok){
-      window._srvChat = r.json.messages || [];
+      var _prev1734 = window._srvChat || [];
+      var _new1734 = r.json.messages || [];
+      window._srvChat = _new1734;
+      try { var _maxPrev1734 = _prev1734.reduce(function(a, m) { return Math.max(a, (m && m.id) | 0); }, 0); if (_maxPrev1734 > 0) { var _fresh1734 = _new1734.filter(function(m) { return m && ((m.id | 0) > _maxPrev1734) && /^(💥|⚡|✨|🎖️|🌈)/.test(String(m.text || '')); }); if (_fresh1734.length) worldChatBar(_fresh1734[_fresh1734.length - 1]); } } catch(_) {}
       // 如果悬浮窗在世界频道，刷新显示
       try {
         if (window._chatTab === 'world' && document.getElementById('chatFloat') && document.getElementById('chatFloat').classList.contains('on') && typeof window.renderChatFloat === 'function') window.renderChatFloat();
@@ -1251,6 +1254,7 @@ try { window.chatHistoryToCache = chatHistoryToCache; } catch(_){}
 function worldChatBar(m){
   try {
     if (!m || !m.accountId || m.accountId === 'system') return;
+    if (m.id && window._worldBarLastId === m.id) return; if (m.id) window._worldBarLastId = m.id;
     try { var _mf = JSON.parse(localStorage.getItem('msgFilter') || '{"world":1}'); if (_mf.world === 0) return; } catch(_){}
     var _raw1726 = String(m.text || m.t || '');
     var _spec1726 = /【观礼#[0-9a-z]+\|/.test(_raw1726);
