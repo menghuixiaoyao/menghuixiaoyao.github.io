@@ -7985,6 +7985,8 @@ function specEvents() {
 }
 function specUnseenSuffix() {
   try {
+    const _td1705 = new Date(); const _day1705 = _td1705.getFullYear() + '-' + (_td1705.getMonth() + 1) + '-' + _td1705.getDate();
+    if (typeof S !== 'undefined' && S && S.specDay && S.specDay.d === _day1705 && (S.specDay.n | 0) >= 3) return '';
     const _seen = (typeof S !== 'undefined' && S && S.specSeen) || {};
     const _evs = specEvents();
     const _un = _evs.filter(function (e) { return !_seen[e.evt]; });
