@@ -1261,11 +1261,11 @@ function worldChatBar(m){
     var _tx = _raw1726.replace(/🧧?【红包#[0-9a-z]+】[\s\S]*$/, '').replace(/【观礼#[^】]*】/, '').trim();
     if (!_tx) return;
     var bar = document.getElementById('worldChatBar');
-    if (!bar) { bar = document.createElement('div'); bar.id = 'worldChatBar'; bar.style.cssText = 'position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:9999;max-width:92vw;background:rgba(20,16,32,.94);border:1px solid #7ec8ff;border-radius:10px;padding:8px 12px;font-size:13px;color:#fff;box-shadow:0 4px 16px rgba(0,0,0,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis'; document.body.appendChild(bar); }
+    if (!bar) { bar = document.createElement('div'); bar.id = 'worldChatBar'; bar.style.cssText = 'position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:9999;max-width:92vw;background:rgba(20,16,32,.94);border:1px solid #7ec8ff;border-radius:10px;padding:8px 12px;font-size:13px;color:#fff;box-shadow:0 4px 16px rgba(0,0,0,.5);white-space:normal;word-break:break-word;text-align:center;line-height:1.5;width:92vw;box-sizing:border-box'; document.body.appendChild(bar); }
     bar.textContent = _spec1726 ? (_tx + ' 👀观礼') : (chatChannelTag(m) + chatDispName(m) + '：' + _tx);
     bar.style.cursor = _spec1726 ? 'pointer' : '';
     bar.onclick = _spec1726 ? function(){ try { if (typeof sheetSpectateList === 'function') sheetSpectateList(); } catch(_){} } : null;
-    try { var _anchor1736 = document.querySelector('button[data-a="mail"]'); if (_anchor1736 && _anchor1736.offsetParent !== null) bar.style.top = (_anchor1736.getBoundingClientRect().bottom + 4) + 'px'; } catch(_) {}
+    try { var _anchor1736 = document.querySelector('button[data-a="mail"]'); if (_anchor1736 && _anchor1736.offsetParent !== null) bar.style.top = _anchor1736.getBoundingClientRect().top + 'px'; } catch(_) {}
     bar.style.display = 'block';
     if (window._worldChatBarT) clearTimeout(window._worldChatBarT);
     window._worldChatBarT = setTimeout(function(){ var b = document.getElementById('worldChatBar'); if (b) b.style.display = 'none'; }, 20000);
