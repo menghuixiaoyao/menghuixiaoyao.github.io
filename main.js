@@ -1224,7 +1224,7 @@ function npcPos(S) {
       } catch(_) {} // v1009 真人玩家标记；v1057 可见规则
       cells += `<div data-mx="${x}" data-my="${y}"${furnaceAttr}${arenaAttr} style="aspect-ratio:1;background:#1a1a2e;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer" title="${isFurnace === 'both_alc' ? '大殿' : isArena === 'pk' ? 'PK' : isArena === 'arena' ? '擂台' : isPortal ? '传送阵' : isShop ? '商会' : isTrainPortal ? '洞府·灵脉闭关' : isStall ? '摆摊区' : isCasino ? '赌场' : isCultivate ? '修炼区' : isCookRefine ? '灶台·点金台' : isBeastGarden ? '兽园' : isFormationTalisman ? '制阵室·画符台' : isHerbGarden ? '田药园' : isRanch ? '养殖园' : isReserve ? '灵脉矿区' : ''}">${_cellIcon}</div>`; // v713 修title泄漏；v790 阵符坊
     }
-    grid.innerHTML = cells;
+    if (window._mapCellsCache !== cells) { window._mapCellsCache = cells; grid.innerHTML = cells; }
     grid.querySelectorAll('[data-mx]').forEach(c => {
 
 // v849 主城移动技能距离判定：缩地2格/大挪移3格，斜走需技能
