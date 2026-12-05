@@ -1062,7 +1062,7 @@ function chatName(m){ var xh = m.xVerified ? ' <span style="color:#1d9bf0">✓</
 function chatMsgHtml(m){
   var extra = '';
   var mt = /【观礼#([0-9a-z]+)\|([^|]*)\|([^|]*)\|([^】]*)】/.exec(m.text || '');
-  if (mt) extra = ' <button class="btn sm" data-spectate="' + mt[1] + '" data-specmeta="' + escH(mt[2]) + '|' + escH(mt[3]) + '|' + escH(mt[4]) + '" data-specaid="' + escH(m.accountId || '') + '">👀 观礼</button>';
+  if (mt && !(m.ts && Date.now() - m.ts > 86400000)) extra = ' <button class="btn sm" data-spectate="' + mt[1] + '" data-specmeta="' + escH(mt[2]) + '|' + escH(mt[3]) + '|' + escH(mt[4]) + '" data-specaid="' + escH(m.accountId || '') + '">👀 观礼</button>';
   var rp2 = /【红包#([0-9a-z]+)/.exec(m.text || '');
   if (rp2 && !(S.redSeen || []).includes(rp2[1])) { window._rpPending = rp2[1]; window._rpLabel = /天道/.test(m.text || '') ? '🧧 天道红包' : '🧧 玩家红包'; } try { if (window.rpRefreshBtn) window.rpRefreshBtn(); } catch(_) {}
   var _txd = String(m.text || '').replace(/🧧?【红包#[0-9a-z]+】[\s\S]*$/, '').trim();

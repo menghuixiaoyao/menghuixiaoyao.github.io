@@ -1577,7 +1577,7 @@ function cityMoveThunder() {
           // v973 真人世界聊天：显示服务端消息
           const _srv = (window._srvChat || []).slice(-20);
           const _dispName = m => m.rname || m.roleName || m.n || m.username || '道友'; // v1384 只显示角色名字（服务端已带道号）
-          msgs = _srv.map(m => { var _xh = m.xVerified ? ' <span style="color:#1d9bf0">✓</span>' : ''; var _tx = m.t || m.text || ''; var _ex = ''; var _mt = /【观礼#([0-9a-z]+)\|([^|]*)\|([^|]*)\|([^】]*)】/.exec(_tx); if (_mt) _ex += ' <button class="btn sm" data-spectate="' + _mt[1] + '" data-specmeta="' + esc(_mt[2]) + '|' + esc(_mt[3]) + '|' + esc(_mt[4]) + '" data-specaid="' + esc(m.accountId || '') + '">👀 观礼</button>'; var _rp = /【红包#([0-9a-z]+)/.exec(_tx); if (_rp && !(S.redSeen || []).includes(_rp[1])) { window._rpPending = _rp[1]; window._rpLabel = /天道/.test(_tx) ? '🧧 天道红包' : '🧧 玩家红包'; } try { rpRefreshBtn(); } catch(_) {} var _txd = _tx.replace(/🧧?【红包#[0-9a-z]+】[\s\S]*$/, '').trim(); if (_rp && !_txd) return ''; return `<div class="chat-msg"><span style="color:#ffb84d">${(typeof window.chatChannelTag === 'function') ? window.chatChannelTag(m) : (m.channel === 'domestic' ? '【中国】' : '')}</span><b style="color:#7ec8ff">${ptChatNameHtml(m.accountId, esc(_dispName(m)), m.channel, m.tz)}${_xh}</b>：${esc(_txd)}${_ex}</div>`; }).join('') || '<div class="hint">暂无消息，道友先开个头吧</div>';
+          msgs = _srv.map(m => { var _xh = m.xVerified ? ' <span style="color:#1d9bf0">✓</span>' : ''; var _tx = m.t || m.text || ''; var _ex = ''; var _mt = /【观礼#([0-9a-z]+)\|([^|]*)\|([^|]*)\|([^】]*)】/.exec(_tx); if (_mt && !(m.ts && Date.now() - m.ts > 86400000)) _ex += ' <button class="btn sm" data-spectate="' + _mt[1] + '" data-specmeta="' + esc(_mt[2]) + '|' + esc(_mt[3]) + '|' + esc(_mt[4]) + '" data-specaid="' + esc(m.accountId || '') + '">👀 观礼</button>'; var _rp = /【红包#([0-9a-z]+)/.exec(_tx); if (_rp && !(S.redSeen || []).includes(_rp[1])) { window._rpPending = _rp[1]; window._rpLabel = /天道/.test(_tx) ? '🧧 天道红包' : '🧧 玩家红包'; } try { rpRefreshBtn(); } catch(_) {} var _txd = _tx.replace(/🧧?【红包#[0-9a-z]+】[\s\S]*$/, '').trim(); if (_rp && !_txd) return ''; return `<div class="chat-msg"><span style="color:#ffb84d">${(typeof window.chatChannelTag === 'function') ? window.chatChannelTag(m) : (m.channel === 'domestic' ? '【中国】' : '')}</span><b style="color:#7ec8ff">${ptChatNameHtml(m.accountId, esc(_dispName(m)), m.channel, m.tz)}${_xh}</b>：${esc(_txd)}${_ex}</div>`; }).join('') || '<div class="hint">暂无消息，道友先开个头吧</div>';
           // 确保连接 WS 并拉取历史
           try { if (typeof chatWsConnect === 'function') chatWsConnect(); } catch(_) {}
           try { if (typeof chatHistoryToCache === 'function') chatHistoryToCache(); } catch(_) {}
@@ -5421,7 +5421,7 @@ function sheetChat() {
     try { if (typeof chatWsConnect === 'function') chatWsConnect(); } catch(_) {}
     try { if (typeof chatHistoryToCache === 'function') chatHistoryToCache(); } catch(_) {}
     const srv = (window._srvChat || []);
-    log = srv.map(m => { const xh = m.xVerified ? ' <span style="color:#1d9bf0">✓</span>' : ''; const _tx = m.text || m.t || ''; let _ex = ''; const _mt = /【观礼#([0-9a-z]+)\|([^|]*)\|([^|]*)\|([^】]*)】/.exec(_tx); if (_mt) _ex += ' <button class="btn sm" data-spectate="' + _mt[1] + '" data-specmeta="' + esc(_mt[2]) + '|' + esc(_mt[3]) + '|' + esc(_mt[4]) + '" data-specaid="' + esc(m.accountId || '') + '">👀 观礼</button>'; const _rp = /【红包#([0-9a-z]+)/.exec(_tx); if (_rp && !(S.redSeen || []).includes(_rp[1])) { window._rpPending = _rp[1]; window._rpLabel = /天道/.test(_tx) ? '🧧 天道红包' : '🧧 玩家红包'; } try { rpRefreshBtn(); } catch(_) {} const _txd = _tx.replace(/🧧?【红包#[0-9a-z]+】[\s\S]*$/, '').trim(); if (_rp && !_txd) return ''; return `<div class="chat-msg" style="margin-bottom:3px"><span style="color:#ffb84d">${(typeof window.chatChannelTag === 'function') ? window.chatChannelTag(m) : (m.channel === 'domestic' ? '【中国】' : '')}</span><b style="color:#7ec8ff">${ptChatNameHtml(m.accountId, esc(m.rname || m.roleName || m.username || m.n || '道友'), m.channel, m.tz)}${xh}<span style="color:#666">[${m.playerNo != null ? m.playerNo : ''}]</span></b>：${esc(_txd)}${_ex}</div>`; }).join('') || '<div class="hint">暂无消息，道友先开个头吧</div>'; // v1097 世界聊天面板补抢红包/观礼按钮（与悬浮窗同款；此前该面板只拼文字无按钮，点公告无反应）
+    log = srv.map(m => { const xh = m.xVerified ? ' <span style="color:#1d9bf0">✓</span>' : ''; const _tx = m.text || m.t || ''; let _ex = ''; const _mt = /【观礼#([0-9a-z]+)\|([^|]*)\|([^|]*)\|([^】]*)】/.exec(_tx); if (_mt && !(m.ts && Date.now() - m.ts > 86400000)) _ex += ' <button class="btn sm" data-spectate="' + _mt[1] + '" data-specmeta="' + esc(_mt[2]) + '|' + esc(_mt[3]) + '|' + esc(_mt[4]) + '" data-specaid="' + esc(m.accountId || '') + '">👀 观礼</button>'; const _rp = /【红包#([0-9a-z]+)/.exec(_tx); if (_rp && !(S.redSeen || []).includes(_rp[1])) { window._rpPending = _rp[1]; window._rpLabel = /天道/.test(_tx) ? '🧧 天道红包' : '🧧 玩家红包'; } try { rpRefreshBtn(); } catch(_) {} const _txd = _tx.replace(/🧧?【红包#[0-9a-z]+】[\s\S]*$/, '').trim(); if (_rp && !_txd) return ''; return `<div class="chat-msg" style="margin-bottom:3px"><span style="color:#ffb84d">${(typeof window.chatChannelTag === 'function') ? window.chatChannelTag(m) : (m.channel === 'domestic' ? '【中国】' : '')}</span><b style="color:#7ec8ff">${ptChatNameHtml(m.accountId, esc(m.rname || m.roleName || m.username || m.n || '道友'), m.channel, m.tz)}${xh}<span style="color:#666">[${m.playerNo != null ? m.playerNo : ''}]</span></b>：${esc(_txd)}${_ex}</div>`; }).join('') || '<div class="hint">暂无消息，道友先开个头吧</div>'; // v1097 世界聊天面板补抢红包/观礼按钮（与悬浮窗同款；此前该面板只拼文字无按钮，点公告无反应）
     const _n0 = srv.length;
     setTimeout(() => { const b = $('chatBox'); const i2 = $('chatInput'); if (b && document.body.contains(b) && ((window._srvChat || []).length !== _n0) && !(i2 && document.activeElement === i2 && i2.value)) sheetChat(); }, 1500);
   } else {
@@ -7910,7 +7910,7 @@ function rpCountdownText(exp) {
   return '剩' + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(ss).padStart(2, '0');
 }
 function rpCdSuffix(pp) { const t = rpCountdownText(pp && pp.expires_at); return t ? ' · ' + t : ''; }
-function alignSpecBtn() { try { var c = document.getElementById('rpMainBtns'); var sp = document.getElementById('specMainBtn'); if (!c || !sp) return; c.style.marginLeft = '0px'; var target = null; c.querySelectorAll('button[data-redpacket]').forEach(function(b) { if (!target && b.textContent.indexOf('玩家红包') >= 0) target = b; }); if (!target) return; var diff = sp.getBoundingClientRect().left - target.getBoundingClientRect().left; if (diff > 0 && diff < 160) c.style.marginLeft = diff + 'px'; } catch(_) {} }
+function alignSpecBtn() { try { var c = document.getElementById('rpMainBtns'); var sp = document.getElementById('specMainBtn'); if (!c || !sp) return; c.style.marginLeft = '0px'; sp.style.marginLeft = '6px'; var target = null; c.querySelectorAll('button[data-redpacket]').forEach(function(b) { if (!target && b.textContent.indexOf('玩家红包') >= 0) target = b; }); if (!target) return; var diff = target.getBoundingClientRect().left - sp.getBoundingClientRect().left; if (diff > 0 && diff < 320) sp.style.marginLeft = (6 + diff) + 'px'; } catch(_) {} }
 window._alignSpecBtn = alignSpecBtn;
 function rpRefreshBtn() {
   try {
@@ -7977,16 +7977,21 @@ function specEvents() {
     const _tx = (m && (m.t || m.text)) || '';
     const _mt = /【观礼#([0-9a-z]+)\|([^|]*)\|([^|]*)\|([^】]*)】/.exec(_tx);
     if (!_mt || _seen[_mt[1]]) return;
+    if (m && m.ts && Date.now() - m.ts > 86400000) return;
     _seen[_mt[1]] = 1;
-    _out.push({ evt: _mt[1], nm: _mt[2], rn: _mt[3], kind: _mt[4], aid: (m && m.accountId) || '' });
+    _out.push({ evt: _mt[1], nm: _mt[2], rn: _mt[3], kind: _mt[4], aid: (m && m.accountId) || '', ts: (m && m.ts) || 0 });
   });
   return _out.reverse();
 }
 function specUnseenSuffix() {
   try {
     const _seen = (typeof S !== 'undefined' && S && S.specSeen) || {};
-    const _n = specEvents().filter(function (e) { return !_seen[e.evt]; }).length;
-    return _n ? '×' + _n : '';
+    const _evs = specEvents();
+    const _un = _evs.filter(function (e) { return !_seen[e.evt]; });
+    let _s = _un.length ? '×' + _un.length : '';
+    const _pool = (_un.length ? _un : _evs).filter(function (e) { return e.ts; });
+    if (_pool.length) { const _exp = Math.min.apply(null, _pool.map(function (e) { return e.ts + 86400000; })); const _cd = rpCountdownText(_exp); if (_cd) _s += ' · ' + _cd; }
+    return _s;
   } catch (_) { return ''; }
 }
 function sheetSpectateList() {
@@ -7997,7 +8002,7 @@ function sheetSpectateList() {
     if (!_evs.length) h += '<div class="hint">暂无可观礼的突破。道友突破/渡劫成功时，这里会出现观礼入口。</div>';
     else h += _evs.map(function (e) {
       const _meta = e.nm + '|' + e.rn + '|' + e.kind;
-      return '<div class="row"><div class="lab">' + (e.kind === '渡劫' ? '⚡' : '✨') + ' ' + esc(e.nm) + ' ' + esc(e.kind) + '晋入 ' + esc(e.rn) + (_seen[e.evt] ? '<small>已观礼</small>' : '') + '</div><button class="btn sm" data-spectate="' + esc(e.evt) + '" data-specmeta="' + esc(_meta) + '" data-specaid="' + esc(e.aid) + '">👀 观礼</button></div>';
+      return '<div class="row"><div class="lab">' + (e.kind === '渡劫' ? '⚡' : '✨') + ' ' + esc(e.nm) + ' ' + esc(e.kind) + '晋入 ' + esc(e.rn) + (_seen[e.evt] ? '<small>已观礼</small>' : '') + (e.ts ? '<small>' + rpCountdownText(e.ts + 86400000) + '</small>' : '') + '</div><button class="btn sm" data-spectate="' + esc(e.evt) + '" data-specmeta="' + esc(_meta) + '" data-specaid="' + esc(e.aid) + '">👀 观礼</button></div>';
     }).join('');
     h += '</div><div class="row" style="margin-top:10px"><button class="btn full" data-close>关闭</button></div>';
     openSheet(h);
@@ -10313,7 +10318,7 @@ if (S.forceReinc) setTimeout(() => doReincarnate(true), 500); // 刷新后仍有
 // AFK横幅每10秒刷新一次
 setInterval(() => { try { if (S.afk) render(); } catch(e) {} }, 10000);
 setInterval(() => { try { rpPollList(); } catch(e) {} }, 15000);
-setInterval(() => { try { document.querySelectorAll('#rpMainBtns button[data-redpacket]').forEach(function (b) { const it = (window._rpList || []).find(function (pp) { return String(pp.id || '').slice(0, 6) === b.dataset.redpacket; }); if (it) b.textContent = (it.label || (String(it.sender || '').includes('天道') ? '🧧 天道红包' : '🧧 玩家红包')) + rpCdSuffix(it); }); document.querySelectorAll('[data-rpexp]').forEach(function (el) { el.textContent = rpCountdownText(el.dataset.rpexp) || '不过期'; }); } catch(e) {} }, 1000);
+setInterval(() => { try { document.querySelectorAll('#rpMainBtns button[data-redpacket]').forEach(function (b) { const it = (window._rpList || []).find(function (pp) { return String(pp.id || '').slice(0, 6) === b.dataset.redpacket; }); if (it) b.textContent = (it.label || (String(it.sender || '').includes('天道') ? '🧧 天道红包' : '🧧 玩家红包')) + rpCdSuffix(it); }); document.querySelectorAll('[data-rpexp]').forEach(function (el) { el.textContent = rpCountdownText(el.dataset.rpexp) || '不过期'; }); var _spb = document.getElementById('specMainBtn'); if (_spb) _spb.textContent = '👀 观礼' + specUnseenSuffix(); alignSpecBtn(); } catch(e) {} }, 1000);
 // 世界聊天NPC每60秒35%概率发言（v960 寄售NPC购买已删除，转线上）
 setInterval(() => { try { save(); } catch(e) {} }, 60000); // v1000 NPC 假消息已停（Ye 令），仅保留存档心跳
 /* v1403 offers ride on the alerts poll once a minute; no separate timer */
