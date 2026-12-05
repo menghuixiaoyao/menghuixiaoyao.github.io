@@ -7015,6 +7015,7 @@ window.sheetBeastDevour = function() {
     [...S.pets].sort((a, b) => a.k !== b.k ? (a.k < b.k ? -1 : 1) : (b.q|0) - (a.q|0)).map(p => `<div class="row"><div class="lab">${petTag(p)} Lv.${p.lv}<small>总属性 ${C.total(p.attrs)}</small></div><button class="btn gold" onclick="window.sheetDevour(${p.id})">选为吞噬者</button></div>`).join('')); // v482 品种分组+品质降序
 }; // v469
 window.sheetLife = sheetLife; window.sheetDevour = sheetDevour; // v471 挂全局供兽园调用
+window.sheetChat = sheetChat; // v1689 底部聊天框 onclick 需全局，此前未导出点不开
 async function doDevour(eaterId, foodId) {
   const e = S.pets.find(p => p.id === eaterId), f = S.pets.find(p => p.id === foodId); if (!e || !f) return;
   if (f.locked) { log('bad', '🔒 该灵宠已锁定，不可吞噬'); return; } // v894
