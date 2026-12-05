@@ -106,15 +106,19 @@ function renderLog() { $('log').innerHTML = ''; S.log.forEach(e => renderEntry(e
 // v310 主界面地图
 if (typeof S !== 'undefined' && !S.worldMap) S.worldMap = { px: 2, py: 3 }; // v342 剑格中央
 window.useFurnace = function(fk) {
-  window._portableTool = null; // v1397 设施入口不耗器具
+  window._portableTool = null;
   try {
     const lk = fk === 'ding' ? 'alc' : fk;
-    const dd = (S.furnaceDur && S.furnaceDur[fk] != null) ? S.furnaceDur[fk] : (fk === 'ding' ? 200 : 100);
-    if (dd <= 0) { if (typeof toastLog === 'function') toastLog('sys', '炉子耐久不足，需要修理'); return; }
-    S.furnaceDur[fk] = dd - 1; if (typeof save === 'function') save();
+    const pt = window._publicTools || {};
+    if (pt[fk] != null && (pt[fk] | 0) <= 0) { if (typeof toastLog === 'function') toastLog('sys', '炉子耐久已耗尽（0/' + (fk === 'ding' ? 200 : 100) + '），整点刷新后再来'); return; }
+    window._facility = fk;
     closeSheet(); if (typeof sheetLife === 'function') sheetLife(lk);
     if (typeof renderWorldMap === 'function') renderWorldMap();
   } catch (_) {}
+};
+window.openHallChooser = function() {
+  const render = () => { const pt = window._publicTools || {}; openSheet(`<h2>🏛️ 大殿</h2><div class="hint">耐久每小时整点刷新 · 下次刷新 ${60 - new Date().getMinutes()} 分钟后 · 成功-1，失败/炸炉清零</div><div class="grid2"><button class="btn" onclick="window.useFurnace('alc')">⚗️ 炼丹炉<br><small>耐久 ${pt.alc != null ? pt.alc : 100}/100</small></button><button class="btn" onclick="window.useFurnace('ding')">🏺 丹鼎<br><small>耐久 ${pt.ding != null ? pt.ding : 200}/200</small></button><button class="btn" onclick="window.useFurnace('forge')">🔨 炼器炉<br><small>耐久 ${pt.forge != null ? pt.forge : 100}/100</small></button></div>`); };
+  render(); if (typeof window.syncGardenState === 'function') window.syncGardenState(function () { const sh = document.getElementById('sheet'); if (sh && sh.innerHTML.indexOf('大殿') >= 0) render(); });
 };
 // v463 地图闭关入口
 window._fenshenRecall = function() { try { if (!S.afk || (S.afk.type !== 'fenshen' && !S.afk.fenshen)) return; if (!(S.worldMap && S.worldMap.px === 0 && S.worldMap.py === 3)) { try { toastLog('sys', '🌀 本体须回到灵脉与分神重合才能出关'); } catch(_){} return; } let gain = 0; try { gain = afkExit(S, 'manual'); } catch(e) {} S.afk = null; try { log('good', gain > 0 ? '🌀 本体与分神重合，出关获得 ' + C.resLbl(S) + ' +' + gain : '🌀 本体与分神重合，已出关'); } catch(_){} closeSheet(); save(); render(); } catch(_){} }; // v1616 Ye 定：出关须回灵脉重合
@@ -999,6 +1003,7 @@ window.openReserveSheet = function() {
   } catch(_) {}
 };
 // v1313 田药园/养殖园统一服务器：数量以服务器 garden_state 为准，本地 tick 只作离线回落
+window.syncGardenState = syncGardenState;
 function syncGardenState(cb) {
   try {
     if (typeof MHXY === 'undefined' || !MHXY.api || !MHXY.loggedIn || !MHXY.loggedIn()) { if (cb) cb(); return; }
@@ -1141,7 +1146,7 @@ function npcPos(S) {
 }
     const grid = document.getElementById('mapGrid'); if (!grid) return;
     if (typeof S !== 'undefined' && !S.worldMap) S.worldMap = { px: 2, py: 3 }; // v342 剑格中央
-    if (typeof S !== 'undefined' && !S.furnaceDur) S.furnaceDur = { alc: 100, forge: 100, ding: 200 }; // v315 炉子耐久；v317 加丹鼎200
+    // v1686 炉子耐久走服务端公用设施（window._publicTools），本地 furnaceDur 停用
     const wm = (typeof S !== 'undefined' && S.worldMap) || { px: 2, py: 2 };
     try { // v666 主城移动触发雷云判定（成功率不叠加）
       if (typeof S !== 'undefined' && S) {
@@ -1186,7 +1191,7 @@ function npcPos(S) {
       const isHerbGarden = (x === 3 && y === 2) ? true : false; // v540 田药园（v1125 Ye 定保留）
       const isReserve = (x === 4 && y === 3) ? true : false; // v1261 灵脉矿区恢复
       const isRanch = (x === 2 && y === 0) ? true : false; // v541 养殖园：肉和蛋（v1125 Ye 定保留）
-      const dur = (typeof S !== 'undefined' && S.furnaceDur) ? S.furnaceDur : { alc: 100, forge: 100, ding: 200 }; if (dur.ding == null) dur.ding = 200;
+      const dur = window._publicTools || {};
       const _npcQxG = _npcHere ? ((_npcHere[7]|0) || (_npcHere[5]*2)) : 999; const _mySSG = (typeof effShenshi === 'function' && typeof S !== 'undefined' && S) ? effShenshi(S) : 0; // v969 NPC格子图标神识判定，与信息栏v937一致
       const _fsMove1655 = !!(S.afk && (S.afk.type === 'fenshen' || S.afk.fenshen)); const _fsEmoji1655 = (S.fsEmoji && String(S.fsEmoji)) || ['🧛‍♂️','🧑‍🦰','👮‍♀️','🕵️‍♂️'][Math.abs(String((function(){ try { return localStorage.getItem('mhxy_aid') || ''; } catch(_) { return ''; } })()).split('').reduce(function(a,c){ return a + c.charCodeAt(0); }, 0)) % 4];
       const icon = isP ? (_fsMove1655 ? `<span style="font-size:24px">${_fsEmoji1655}</span>` : `<img src="${(typeof avatarUrl === 'function' ? avatarUrl() : '')}" style="width:100%;height:100%;max-width:100%;max-height:100%;object-fit:cover;border-radius:6px;display:block" onerror="this.outerHTML='🧑'">`) : (isNpc && _npcHere[2] && _npcQxG <= _mySSG) ? `<img src="${_npcHere[2]}" style="width:100%;height:100%;object-fit:cover;border-radius:6px;display:block" title="${(_npcHere[3]||'') + ' ' + (_npcHere[6]||'')}">` : isFurnace === 'both_alc' ? '<span style="font-size:20px">🏛️</span>' : isFurnace ? `<div style="display:flex;flex-direction:column;align-items:center"><span style="font-size:20px">🔨</span><span style="font-size:8px;color:var(--dim)">${dur[isFurnace]||100}/100</span></div>` : isArena === 'pk' ? '<span style="font-size:20px">⚔️</span>' : isArena === 'arena' ? '<span style="font-size:20px">🏟️</span>' : isPortal ? '<span style="font-size:20px">🌀</span>' : isShop ? '<span style="font-size:20px">🏪</span>' : isTrainPortal ? '<span style="font-size:20px">⛰️</span>' : isStall ? '<span style="font-size:20px">🎪</span>' : isCasino ? '<span style="font-size:20px">🎲</span>' : isCultivate ? '<span style="font-size:13px">☯️🪷🕉️⚡⛰️</span>' : isCookRefine ? '<span style="font-size:16px">🍳🪙</span>' : isBeastGarden ? '<span style="font-size:20px">🐾</span>' : isFormationTalisman ? '<span style="font-size:16px">🧭📜</span>' : isHerbGarden ? (herbHas(S) ? '<span style="font-size:20px">🌱</span>' : '⬜') : isRanch ? (ranchHas(S) ? '<span style="font-size:20px">🥚</span>' : '⬜') : isReserve ? (reserveHas(S) ? '<span style="font-size:20px">⛏️</span>' : '⬜') : '⬜'; // v1057 NPC全图显示（神识可见） // v540；v541 // v465 兽园 // v456 大殿只显示🏛️；v457 修炼区五图标；v458 灶台点金台；v790 阵符坊；v1261 灵脉矿区恢复（只产矿石＋3档灵脉，不产草药）
@@ -1222,7 +1227,7 @@ function npcPos(S) {
         if (x === 0 && y === 3 && !isP && S.afk && (S.afk.type === 'fenshen' || S.afk.fenshen)) { _cellIcon = `<div style="position:absolute;inset:0;overflow:hidden;border-radius:6px"><img src="${(typeof avatarUrl === 'function' ? avatarUrl() : '')}" style="width:100%;height:100%;max-width:100%;max-height:100%;object-fit:cover;border-radius:6px;display:block" onerror="this.outerHTML='🧑'"></div>`; }
         if (_pl && _pl.length && !(x === 0 && y === 3 && !isP && S.afk && (S.afk.type === 'fenshen' || S.afk.fenshen))) { const _ownBody1658 = _pl.some(function(p){ return p && p.body && String(p.accountId || '') === _myAidPl; }); const _others1658 = _pl.filter(function(p){ return !(p && p.body && String(p.accountId || '') === _myAidPl); }); if (_ownBody1658 && !isP) { _cellIcon = `<div style="position:absolute;inset:0;overflow:hidden;border-radius:6px"><img src="${(typeof avatarUrl === 'function' ? avatarUrl() : '')}" style="width:100%;height:100%;max-width:100%;max-height:100%;object-fit:cover;border-radius:6px;display:block" onerror="this.outerHTML='🧑'">${_others1658.length ? `<span style="position:absolute;bottom:0;right:0;font-size:10px">🧑${_others1658.length > 1 ? '×' + _others1658.length : ''}</span>` : ''}</div>`; } else { _cellIcon = `<div style="position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center">${_cellIcon}<span style="position:absolute;bottom:-2px;right:-2px;font-size:10px" title="同格道友：${_pl.map(function(p){ return String(p.username || ''); }).join('、')}">🧑${_pl.length > 1 ? '×' + _pl.length : ''}</span></div>`; } }
       } catch(_) {} // v1009 真人玩家标记；v1057 可见规则
-      cells += `<div data-mx="${x}" data-my="${y}"${furnaceAttr}${arenaAttr} style="aspect-ratio:1;background:#1a1a2e;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer" title="${isFurnace === 'both_alc' ? '大殿' : isArena === 'pk' ? 'PK' : isArena === 'arena' ? '擂台' : isPortal ? '传送阵' : isShop ? '商会' : isTrainPortal ? '洞府·灵脉闭关' : isStall ? '摆摊区' : isCasino ? '赌场' : isCultivate ? '修炼区' : isCookRefine ? '灶台·点金台' : isBeastGarden ? '兽园' : isFormationTalisman ? '制阵室·画符台' : isHerbGarden ? '田药园' : isRanch ? '养殖园' : isReserve ? '灵脉矿区' : ''}">${_cellIcon}</div>`; // v713 修title泄漏；v790 阵符坊
+      cells += `<div data-mx="${x}" data-my="${y}"${furnaceAttr}${arenaAttr} style="position:relative;overflow:hidden;aspect-ratio:1;background:#1a1a2e;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer" title="${isFurnace === 'both_alc' ? '大殿' : isArena === 'pk' ? 'PK' : isArena === 'arena' ? '擂台' : isPortal ? '传送阵' : isShop ? '商会' : isTrainPortal ? '洞府·灵脉闭关' : isStall ? '摆摊区' : isCasino ? '赌场' : isCultivate ? '修炼区' : isCookRefine ? '灶台·点金台' : isBeastGarden ? '兽园' : isFormationTalisman ? '制阵室·画符台' : isHerbGarden ? '田药园' : isRanch ? '养殖园' : isReserve ? '灵脉矿区' : ''}">${_cellIcon}</div>`; // v713 修title泄漏；v790 阵符坊
     }
     if (window._mapCellsCache !== cells) { window._mapCellsCache = cells; const _tpl1683 = document.createElement('template'); _tpl1683.innerHTML = cells; const _new1683 = Array.from(_tpl1683.content.children); if (grid.children.length !== _new1683.length) { grid.innerHTML = cells; } else { for (let _i1683 = 0; _i1683 < _new1683.length; _i1683++) { if (grid.children[_i1683].outerHTML !== _new1683[_i1683].outerHTML) grid.replaceChild(_new1683[_i1683], grid.children[_i1683]); } } }
     grid.querySelectorAll('[data-mx]').forEach(c => {
@@ -1391,15 +1396,10 @@ function cityMoveThunder() {
             // v316 人物必须站在炉子上才能用；v320 同格双炉弹选择
             if (w.px === x && w.py === y) {
               if (furnace === 'both_alc') {
-                if (typeof openSheet === 'function') openSheet(`<h2>🏛️ 大殿</h2><div class="hint">耐久每小时刷新 · 下次刷新 ${60 - new Date().getMinutes()} 分钟后</div><div class="grid2"><button class="btn" onclick="window.useFurnace('alc')">⚗️ 炼丹炉<br><small>耐久 ${(S.furnaceDur&&S.furnaceDur.alc!=null)?S.furnaceDur.alc:100}/100</small></button><button class="btn" onclick="window.useFurnace('ding')">🏺 丹鼎<br><small>耐久 ${(S.furnaceDur&&S.furnaceDur.ding!=null)?S.furnaceDur.ding:200}/200</small></button><button class="btn" onclick="window.useFurnace('forge')">🔨 炼器炉<br><small>耐久 ${(S.furnaceDur&&S.furnaceDur.forge!=null)?S.furnaceDur.forge:100}/100</small></button></div>`); // v448 炼器炉并入炼丹房
+                window.openHallChooser();
                 return;
               }
-              if (typeof sheetLife === 'function') {
-                const d = (S.furnaceDur && S.furnaceDur[furnace]) || 0;
-                if (d <= 0) { if (typeof toastLog === 'function') toastLog('sys', '炉子耐久不足，需要修理'); return; }
-                S.furnaceDur[furnace] = d - 1; if (typeof save === 'function') save();
-                sheetLife(furnace);
-              }
+              if (typeof sheetLife === 'function') sheetLife(furnace);
             } else if (cityMoveOk(w, x, y)) { // v849 缩地/大挪移
               w.px = x; w.py = y; if (typeof save === 'function') save(); renderWorldMap(); cityMoveThunder(); teamLeaderMoveSync(x, y); // v851；v1051 组队同步
               if (typeof toastLog === 'function') toastLog('sys', '走到' + (furnace === 'both_alc' ? '大殿' : '炼器炉') + '旁，再点一次使用'); // v455 改名大殿
@@ -1416,7 +1416,7 @@ function cityMoveThunder() {
       if (ci) {
         const wx = wm.px, wy = wm.py;
         const furn = (wx === 2 && wy === 5) ? 'alc' : null; // v448 炼器炉已并入炼丹房
-        const dur = (typeof S !== 'undefined' && S.furnaceDur) ? S.furnaceDur : {};
+        const dur = window._publicTools || {};
         const furn2 = (wx === 2 && wy === 5) ? 'both_alc' : null; // v448
         const arena2 = (wx === 2 && wy === 1) ? 'pk' : (wx === 2 && wy === 2) ? 'arena' : null; // v342 剑形位置
         const isPortal2 = (wx === 5 && wy === 3); // v344 传送阵
@@ -1544,12 +1544,9 @@ function cityMoveThunder() {
             }
             if (arena2 === 'arena' && typeof doArena === 'function') { doArena(); return; }
             if (furn2 === 'both_alc') {
-              if (typeof openSheet === 'function') openSheet(`<h2>🏛️ 大殿</h2><div class="hint">耐久每小时刷新 · 下次刷新 ${60 - new Date().getMinutes()} 分钟后</div><div class="grid2"><button class="btn" onclick="window.useFurnace('alc')">⚗️ 炼丹炉<br><small>耐久 ${(S.furnaceDur&&S.furnaceDur.alc!=null)?S.furnaceDur.alc:100}/100</small></button><button class="btn" onclick="window.useFurnace('ding')">🏺 丹鼎<br><small>耐久 ${(S.furnaceDur&&S.furnaceDur.ding!=null)?S.furnaceDur.ding:200}/200</small></button><button class="btn" onclick="window.useFurnace('forge')">🔨 炼器炉<br><small>耐久 ${(S.furnaceDur&&S.furnaceDur.forge!=null)?S.furnaceDur.forge:100}/100</small></button></div>`); // v448 炼器炉并入炼丹房
+              window.openHallChooser();
               return;
             }
-            const d = (S.furnaceDur && S.furnaceDur[furn2] != null) ? S.furnaceDur[furn2] : 100;
-            if (d <= 0) { if (typeof toastLog === 'function') toastLog('sys', '炉子耐久不足，需要修理'); return; }
-            S.furnaceDur[furn2] = d - 1; if (typeof save === 'function') save();
             if (typeof sheetLife === 'function') sheetLife(furn2);
             renderWorldMap();
           } catch (_) {}
@@ -3368,7 +3365,7 @@ const VEIL_DEFS = [ // v1226 遮天旗：小/中/大三档，合成遮天阵（�
   { g: 3, name: '大型遮天旗', need: [['ores', 'silver', 10], ['ores', 'gold', 5], ['pages', 'pg1', 30]], synth: 256, fkey: 'f_veil3', fname: '大型遮天阵' },
 ];
 window.openFormationTalismanChooser = function() { // v1633 Ye 定：制阵室点进去先出选择页（同大殿）
-  const render = () => { const pt = window._publicTools || {}; openSheet(`<h2>🧭 制阵室 · 📜 画符台</h2><div class="grid2"><button class="btn" onclick="sheetFormationTalisman('formation')">🧭 制阵台<br><small>阵法 · 耐久 ${pt.formation != null ? pt.formation : 100}/100</small></button><button class="btn" onclick="sheetFormationTalisman('talisman')">📜 画符台<br><small>制符 · 耐久 ${pt.talisman != null ? pt.talisman : 100}/100</small></button></div>`); };
+  const render = () => { const pt = window._publicTools || {}; openSheet(`<h2>🧭 制阵室 · 📜 画符台</h2><div class="grid2"><button class="btn" onclick="window._facility='formation';sheetFormationTalisman('formation')">🧭 制阵台<br><small>阵法 · 耐久 ${pt.formation != null ? pt.formation : 100}/100</small></button><button class="btn" onclick="window._facility='talisman';sheetFormationTalisman('talisman')">📜 画符台<br><small>制符 · 耐久 ${pt.talisman != null ? pt.talisman : 100}/100</small></button></div>`); };
   render(); syncGardenState(function () { const sh = document.getElementById('sheet'); if (sh && sh.innerHTML.indexOf('制阵室 ·') >= 0) render(); });
 };
 function sheetFormationTalisman(mode) { // v790 制阵室·画符台：阵法/符箓制作
@@ -3390,7 +3387,7 @@ function sheetFormationTalisman(mode) { // v790 制阵室·画符台：阵法/�
 async function doFlagSrv(kind, g, mode) { // v1613 阵旗服务端结算；返回 true 已处理，false 网络异常走本地
   if (!(window.MHXY && MHXY.loggedIn && MHXY.loggedIn())) return false;
   try {
-    const resp = await MHXY.api('/api/roll/craft_flag', { method: 'POST', body: { kind, g, mode } });
+    const resp = await MHXY.api('/api/roll/craft_flag', { method: 'POST', body: { kind, g, mode, facility: 'formation' } });
     const j = resp && resp.json;
     if (resp.ok && j && j.ok) {
       const F = { zq: { defs: ZQ_DEFS, store: 'zhenqi' }, fd: { defs: FLAG_DEFS, store: 'flagDef' }, veil: { defs: VEIL_DEFS, store: 'flagVeil' } }[kind];
@@ -3443,7 +3440,7 @@ window.doCraftFormation = async function(key) { // v1613 制作阵法服务端�
   try {
     if (window.MHXY && MHXY.loggedIn && MHXY.loggedIn()) {
       try {
-        const resp = await MHXY.api('/api/roll/craft_life', { method: 'POST', body: { skill: 'formation', key } });
+        const resp = await MHXY.api('/api/roll/craft_life', { method: 'POST', body: { skill: 'formation', key, facility: 'formation' } });
         const j = resp && resp.json;
         if (resp.ok && j && j.ok) {
           const rc2 = C.FORMATIONS[key];
@@ -3475,7 +3472,7 @@ window.doCraftTalisman = async function(key) { // v1613 制作符箓服务端结
   try {
     if (window.MHXY && MHXY.loggedIn && MHXY.loggedIn()) {
       try {
-        const resp = await MHXY.api('/api/roll/craft_life', { method: 'POST', body: { skill: 'talisman', key } });
+        const resp = await MHXY.api('/api/roll/craft_life', { method: 'POST', body: { skill: 'talisman', key, facility: 'talisman' } });
         const j = resp && resp.json;
         if (resp.ok && j && j.ok) {
           const rc2 = C.TALISMANS[key];
@@ -3843,7 +3840,7 @@ function lifeSkillsHtml() { // v1630 Ye 定：人物界面生活页做成生活�
   const L = C.lifeOf(S, tab), qp = C.lifeQProbs(S, tab), fali = C.useFali(S);
   const tabs = `<div class="grid2" style="grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:8px">` + Object.keys(LS).map(k => { const l = C.lifeOf(S, k), locked = lifeLocked(k); return `<button class="btn ${k === tab ? 'on' : ''}" ${locked ? 'disabled' : `onclick="window.setCharLifeTab('${k}')"`} style="padding:6px 2px;font-size:12px;line-height:1.3;${locked ? 'opacity:0.4;' : ''}">${locked ? '🔒' : LS[k].icon}${LS[k].name}<br><small>${locked ? '未选择' : (l ? `Lv.${l.lv} · ${AN[LS[k].attr]}` : '未学习')}</small></button>`; }).join('') + `</div>`;
   const manaBarHtml = fali ? `<div class="bar mana${(S.realm|0) >= 10 ? ' xian' : ''}" style="margin-bottom:8px"><i style="width:${Math.min(100, S.mana / C.manaMax(S) * 100)}%"></i><span>${(S.realm|0) >= 10 ? '仙力' : '法力'} ${S.mana}/${C.manaMax(S)}（每次 ${C.lifeManaCost(S)}）</span></div>` : '';
-  const _pubTxt = (C.LIFE_TOOLS[tab] && atPublicLife(tab)) ? ` · 公用设施持久 <b>${(window._publicTools && window._publicTools[tab] != null) ? window._publicTools[tab] : 100}/100</b>` : '';
+  const _pubTxt = (C.LIFE_TOOLS[tab] && atPublicLife(tab)) ? ` · 公用设施持久 <b>${(window._publicTools && window._publicTools[tab === 'alc' && window._facility === 'ding' ? 'ding' : tab] != null) ? window._publicTools[tab === 'alc' && window._facility === 'ding' ? 'ding' : tab] : (tab === 'alc' && window._facility === 'ding' ? 200 : 100)}/${tab === 'alc' && window._facility === 'ding' ? 200 : 100}</b>` : '';
   const head = manaBarHtml + `<div class="hint">${fali ? `法力 <b style="color:#5fd8e0">${S.mana}/${C.manaMax(S)}</b>（每次 ${C.lifeManaCost(S)} 法力，签到恢复）` : `活力 ${VIG(S.vigor)}/${C.vigorCap(S)}（每次 ${K.COST_LIFE} 活力，签到恢复）`}，🍗饱食度 <b class="g">${S.hunger}</b>（每次 ${K.HUNGER_ACT}）。${LS[tab].icon}${LS[tab].name} Lv.${L.lv}（经验 ${L.xp}/${C.alcNeed(L.lv)}）· 关联属性 <b>${AN[LS[tab].attr]} ${S.attrs[LS[tab].attr]} ×${(S.realm|0) >= 10 ? '0.001%' : '0.01%'} = 成功率 +${C.pct(C.lifeAttrRate(S, tab))}</b>（品质 +${C.pct(C.lifeAttrQ(S, tab))}）${tab === 'refine' || tab === 'forge' ? '' : ` · 品质 <span class="q3">极品</span> ${C.pct(qp.q3)} / <span class="q2">精良</span> ${C.pct(qp.q2)}`}${_pubTxt}</div>`;
   let body = '';
   if (tab === 'cook') body = Object.keys(C.DISHES).filter(k => !C.DISHES[k].zx).map(k => { const d = C.DISHES[k]; return `<div class="row"><div class="lab">${d.name}<small>技能 ${itemTxt('cook:' + k)}${itemBar('cook:' + k)} · ${itemRateTxt('cook', k)} · ${needTxt(C.dishNeed(S, k))}<br>饱食 +${d.hunger} · 体力 +${C.dishSta(k, 1)}/${C.dishSta(k, 2)}/${C.dishSta(k, 3)} · 精良/极品：${d.buff === 'luck' ? '气运 ×1.15/×1.3（10 点体力）' : AN[d.buff] + ' +10%/+20%（3 场战斗）'}</small></div></div>`; }).join('') + `<h3>🍲 珍馐</h3>` + Object.keys(C.DISHES).filter(k => C.DISHES[k].zx).map(k => { const d = C.DISHES[k]; return `<div class="row"><div class="lab">${d.name}<small>${needTxt(C.dishNeed(S, k))}<br>${d.zxDesc}</small></div></div>`; }).join('');
@@ -4798,7 +4795,7 @@ function sheetLife(tab) {
   const tabs = `<div class="grid2" style="grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:8px">` + Object.keys(LS).map(k => { const l = C.lifeOf(S, k), locked = lifeLocked(k); return `<button class="btn ${k === tab ? 'on' : ''}" ${locked ? 'disabled' : (k === 'alc' ? 'data-a="alchemy"' : `data-life="${k}"`)} style="padding:6px 2px;font-size:12px;line-height:1.3;${locked ? 'opacity:0.4;' : ''}">${locked ? '🔒' : LS[k].icon}${LS[k].name}<br><small>${locked ? '未选择' : (l ? `Lv.${l.lv} · ${AN[LS[k].attr]}` : '未学习')}</small></button>`; }).join('') + `</div>`;
   const qp = C.lifeQProbs(S, tab), fali = C.useFali(S);
   const manaBarHtml = fali ? `<div class="bar mana${(S.realm|0) >= 10 ? ' xian' : ''}" style="margin-bottom:8px"><i style="width:${Math.min(100, S.mana / C.manaMax(S) * 100)}%"></i><span>${(S.realm|0) >= 10 ? '仙力' : '法力'} ${S.mana}/${C.manaMax(S)}（每次 ${C.lifeManaCost(S)}）</span></div>` : '';
-  const _pubTxt = (C.LIFE_TOOLS[tab] && atPublicLife(tab)) ? ` · 公用设施持久 <b>${(window._publicTools && window._publicTools[tab] != null) ? window._publicTools[tab] : 100}/100</b>` : ''; const head = manaBarHtml + `<div class="hint">${fali ? `法力 <b style="color:#5fd8e0">${S.mana}/${C.manaMax(S)}</b>（每次 ${C.lifeManaCost(S)} 法力，签到恢复）` : `活力 ${VIG(S.vigor)}/${C.vigorCap(S)}（每次 ${K.COST_LIFE} 活力，签到恢复）`}，🍗饱食度 <b class="g">${S.hunger}</b>（每次 ${K.HUNGER_ACT}）。${LS[tab].icon}${LS[tab].name} Lv.${L.lv}（经验 ${L.xp}/${C.alcNeed(L.lv)}）· 关联属性 <b>${AN[LS[tab].attr]} ${S.attrs[LS[tab].attr]} ×${(S.realm|0) >= 10 ? '0.001%' : '0.01%'} = 成功率 +${C.pct(C.lifeAttrRate(S, tab))}</b>（品质 +${C.pct(C.lifeAttrQ(S, tab))}）${tab === 'refine' || tab === 'forge' ? '' : ` · 品质 <span class="q3">极品</span> ${C.pct(qp.q3)} / <span class="q2">精良</span> ${C.pct(qp.q2)}`}${_pubTxt}</div>`; // v1624 公用设施持久显示 // v715 饱食度显示
+  const _pubTxt = (C.LIFE_TOOLS[tab] && atPublicLife(tab)) ? ` · 公用设施持久 <b>${(window._publicTools && window._publicTools[tab === 'alc' && window._facility === 'ding' ? 'ding' : tab] != null) ? window._publicTools[tab === 'alc' && window._facility === 'ding' ? 'ding' : tab] : (tab === 'alc' && window._facility === 'ding' ? 200 : 100)}/${tab === 'alc' && window._facility === 'ding' ? 200 : 100}</b>` : ''; const head = manaBarHtml + `<div class="hint">${fali ? `法力 <b style="color:#5fd8e0">${S.mana}/${C.manaMax(S)}</b>（每次 ${C.lifeManaCost(S)} 法力，签到恢复）` : `活力 ${VIG(S.vigor)}/${C.vigorCap(S)}（每次 ${K.COST_LIFE} 活力，签到恢复）`}，🍗饱食度 <b class="g">${S.hunger}</b>（每次 ${K.HUNGER_ACT}）。${LS[tab].icon}${LS[tab].name} Lv.${L.lv}（经验 ${L.xp}/${C.alcNeed(L.lv)}）· 关联属性 <b>${AN[LS[tab].attr]} ${S.attrs[LS[tab].attr]} ×${(S.realm|0) >= 10 ? '0.001%' : '0.01%'} = 成功率 +${C.pct(C.lifeAttrRate(S, tab))}</b>（品质 +${C.pct(C.lifeAttrQ(S, tab))}）${tab === 'refine' || tab === 'forge' ? '' : ` · 品质 <span class="q3">极品</span> ${C.pct(qp.q3)} / <span class="q2">精良</span> ${C.pct(qp.q2)}`}${_pubTxt}</div>`; // v1624 公用设施持久显示 // v715 饱食度显示
   const dis = (lv) => C.lifeCost(S) || L.lv < lv ? 'disabled' : '';
   const btns = (k, lv) => { const _learned = tab === 'cook' ? !!(S.cookBooks && S.cookBooks[k]) : !!(S.itemBooks && S.itemBooks[tab + ':' + k]); if (!_learned) return `<button class="btn" disabled>未学·商店买技能书</button>`; if (C.LIFE_TOOLS[tab] && !C.lifeToolAccess(S, tab)) return `<button class="btn" disabled>缺${C.LIFE_TOOLS[tab].name}</button>`; return `<button class="btn" data-craft="${tab}" data-k="${k}" data-n="1" ${dis(lv)}>${L.lv < lv ? 'Lv.' + lv : '做 1'}</button><button class="btn gold" data-craft="${tab}" data-k="${k}" data-n="5" ${dis(lv)}>做 5</button>`; };
   const forgePetRecipes = () => `<h3>打造灵宠装备</h3><div class="grid2" style="grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:6px">${Object.keys(C.GEAR_SETS).map(st => `<button class="btn ${forgeSet === st ? 'on' : ''}" data-fset="${st}" style="padding:6px 2px;font-size:12px;line-height:1.3">${C.GEAR_SETS[st].name}套<br><small>+${AN[C.GEAR_SETS[st].attr]}</small></button>`).join('')}</div><div class="empty" style="padding:2px 0 6px;text-align:left">${C.GEAR_SETS[forgeSet].name}套：2/3/4/5 件 ${C.GEAR_SETS[forgeSet].v.map(v => C.GEAR_SETS[forgeSet].fmt(v)).join(' / ')}（与人物套装同规则）</div><div class="grid2" style="grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:6px">${Object.keys(C.SLOTS).map(sl => `<button class="btn ${forgeSlot === sl ? 'on' : ''}" data-fslot="${sl}" style="padding:6px 2px;font-size:12px;line-height:1.3">${C.PET_SLOT_NAMES[sl]}<br><small>${C.GEAR_SETS[forgeSet].name}${C.PET_SLOT_NAMES[sl]}</small></button>`).join('')}</div>` + Object.keys(C.PET_GEAR).filter(k => C.PET_GEAR[k].slot === forgeSlot).map(k => { const g = C.PET_GEAR[k]; return `<div class="row"><div class="lab">${C.gearItemName(k, forgeSet)}<small>${needTxt(g.need)}</small><small>品质 ${C.forgeQProbs(S, k).map((p, i) => `<span class="gq${i + 1}">${C.GQNAME[i + 1]} ${C.pct(p)}</span>`).join(' ')}</small></div>${btns(k, g.lv)}</div>`; }).join('');
@@ -4851,6 +4848,8 @@ function lifeToolConsume(skill) { // v1613 器具每用一次持久-1，1%炸开
 }
 function applyLifeTools(j, skill) { // v1613 服务端器具状态回填
   if (!j) return;
+  if (j.publicKey && typeof j.publicDur === 'number') { window._publicTools = window._publicTools || {}; window._publicTools[j.publicKey] = j.publicDur; }
+  if (j.publicTools) window._publicTools = Object.assign({}, window._publicTools || {}, j.publicTools);
   if (Array.isArray(j.lifeTools)) S.lifeTools = j.lifeTools;
   if (typeof j.lifeEnhance === 'number') S.lifeEnhance = j.lifeEnhance;
   if (j.toolBroke && skill && C.LIFE_TOOLS[skill]) {
@@ -4861,7 +4860,7 @@ function applyLifeTools(j, skill) { // v1613 服务端器具状态回填
 }
 function atPublicLife(skill) { const wm = S.worldMap || {}; const c = { alc: [2, 5], forge: [2, 5], cook: [2, 4], refine: [2, 4], formation: [3, 5], talisman: [3, 5] }[skill]; return !!(c && (wm.px | 0) === c[0] && (wm.py | 0) === c[1]); }
 function toolErrTxt(skill) { return `没有${C.LIFE_TOOLS[skill] ? C.LIFE_TOOLS[skill].name : '器具'}，去地图公用设施做；器具只能刷怪或盲盒获得`; }
-function publicToolErrTxt() { return '公用设施持久已耗尽，整点刷新100持久后再来（或用背包器具）'; }
+function publicToolErrTxt() { return '公用设施耐久已耗尽（0），整点刷新后再来（或用背包器具）'; }
 window.useLifeTool = function(idx) { // v1397 背包使用生活器具：随地打开对应生活技能
   const t = (S.lifeTools || [])[idx | 0]; if (!t) return;
   window._portableTool = { idx: idx | 0, skill: t.k }; window._portableBroke = false;
@@ -4887,7 +4886,7 @@ async function doCraft(skill, k, n, opt) {
     let r;
     if (useSmeltServer) {
       try {
-        const resp = await MHXY.api('/api/roll/smelt', { method: 'POST', body: { key: k } });
+        const resp = await MHXY.api('/api/roll/smelt', { method: 'POST', body: { key: k, facility: window._facility || undefined } });
         const j = resp && resp.json;
         if (resp.ok && j && j.ok) {
           const need = C.REFINES[k].need || [];
@@ -4909,6 +4908,7 @@ async function doCraft(skill, k, n, opt) {
           else if (e === 'no_mats' || e === 'bad_key') r = { err: 'mat' };
           else if (e === 'book') r = { err: 'book' };
           else if (e === 'tool') r = { err: 'tool' };
+          else if (e === 'public_tool') { if (j.publicKey) { window._publicTools = window._publicTools || {}; window._publicTools[j.publicKey] = 0; } r = { err: 'public_tool' }; }
           else if (e === 'dead') r = { err: 'dead' };
           else if (resp.netErr) r = C.smeltL(S, k);
           else { stop = '服务端异常，请稍后重试'; break; }
@@ -4916,7 +4916,7 @@ async function doCraft(skill, k, n, opt) {
       } catch (e) { r = C.smeltL(S, k); }
     } else if (useCookServer) {
       try {
-        const resp = await MHXY.api('/api/roll/craft_cook', { method: 'POST', body: { key: k } });
+        const resp = await MHXY.api('/api/roll/craft_cook', { method: 'POST', body: { key: k, facility: window._facility || undefined } });
         const j = resp && resp.json;
         if (resp.ok && j && j.ok) {
           const need = C.dishNeed(S, k);
@@ -4938,6 +4938,7 @@ async function doCraft(skill, k, n, opt) {
           else if (e === 'low_lv') r = { err: 'lv' };
           else if (e === 'book') r = { err: 'book' };
           else if (e === 'tool') r = { err: 'tool' };
+          else if (e === 'public_tool') { if (j.publicKey) { window._publicTools = window._publicTools || {}; window._publicTools[j.publicKey] = 0; } r = { err: 'public_tool' }; }
           else if (e === 'dead') r = { err: 'dead' };
           else if (resp.netErr) r = C.craft(S, skill, k, opt);
           else { stop = '服务端异常，请稍后重试'; break; }
@@ -4945,7 +4946,7 @@ async function doCraft(skill, k, n, opt) {
       } catch (e) { r = C.craft(S, skill, k, opt); }
     } else if (useLifeServer) {
       try {
-        const resp = await MHXY.api('/api/roll/craft_life', { method: 'POST', body: { skill, key: k, set: opt && opt.set } });
+        const resp = await MHXY.api('/api/roll/craft_life', { method: 'POST', body: { skill, key: k, set: opt && opt.set, facility: window._facility || undefined } });
         const j = resp && resp.json;
         if (resp.ok && j && j.ok) {
           const rc2 = C.RECIPES[skill][k];
@@ -4974,6 +4975,7 @@ async function doCraft(skill, k, n, opt) {
           else if (e === 'low_lv') r = { err: 'lv' };
           else if (e === 'book') r = { err: 'book' };
           else if (e === 'tool') r = { err: 'tool' };
+          else if (e === 'public_tool') { if (j.publicKey) { window._publicTools = window._publicTools || {}; window._publicTools[j.publicKey] = 0; } r = { err: 'public_tool' }; }
           else if (e === 'dead') r = { err: 'dead' };
           else if (resp.netErr) r = C.craft(S, skill, k, opt);
           else { stop = '服务端异常，请稍后重试'; break; }
@@ -5198,7 +5200,7 @@ window.useCaveToken = function(k) { // v798 使用洞府令/仙府令开格；v7
   } catch(e) { try { log('bad', '使用失败:' + e.message); } catch(_) {} }
 };
 window.openCookRefineChooser = function() { // v1628 灶台与点金台各有100耐久，选择页直接显示
-  const render = () => { const pt = window._publicTools || {}; openSheet(`<h2>🍳 灶台 · 🪙 点金台</h2><div class="grid2"><button class="btn" onclick="if(typeof sheetLife==='function')sheetLife('cook')">🍳 灶台<br><small>烹饪 · 耐久 ${pt.cook != null ? pt.cook : 100}/100</small></button><button class="btn" onclick="if(typeof sheetLife==='function')sheetLife('refine')">🪙 点金台<br><small>炼金 · 耐久 ${pt.refine != null ? pt.refine : 100}/100</small></button></div>`); };
+  const render = () => { const pt = window._publicTools || {}; openSheet(`<h2>🍳 灶台 · 🪙 点金台</h2><div class="grid2"><button class="btn" onclick="window._facility='cook';if(typeof sheetLife==='function')sheetLife('cook')">🍳 灶台<br><small>烹饪 · 耐久 ${pt.cook != null ? pt.cook : 100}/100</small></button><button class="btn" onclick="window._facility='refine';if(typeof sheetLife==='function')sheetLife('refine')">🪙 点金台<br><small>炼金 · 耐久 ${pt.refine != null ? pt.refine : 100}/100</small></button></div>`); };
   render(); syncGardenState(function () { const sh = document.getElementById('sheet'); if (sh && sh.innerHTML.indexOf('灶台 ·') >= 0) render(); });
 };
 function sheetBag() {
@@ -5896,7 +5898,7 @@ async function doBrew(k, n) {
     if (useBrewServer) {
       try {
         const _lwIdx = alcLwArr();
-        const resp = await MHXY.api('/api/roll/brew', {method:'POST', body:{attr:k, lu: useOpt.lu||undefined, spirit: useOpt.spirit||undefined, extras: alcExtrasArr(), lwExtras: _lwIdx}});
+        const resp = await MHXY.api('/api/roll/brew', {method:'POST', body:{attr:k, lu: useOpt.lu||undefined, spirit: useOpt.spirit||undefined, extras: alcExtrasArr(), lwExtras: _lwIdx, facility: window._facility || undefined}});
         const j = resp && resp.json;
         if (resp.ok && j && j.ok) {
           // 本地应用（服务端已记账）
@@ -5925,6 +5927,8 @@ async function doBrew(k, n) {
           else if (e === 'no_vigor') r = {err:'vigor'};
           else if (e === 'dead') r = {err:'dead'};
           else if (e === 'tool') r = {err:'tool'};
+          else if (e === 'public_tool') { if (j.publicKey) { window._publicTools = window._publicTools || {}; window._publicTools[j.publicKey] = 0; } r = {err:'public_tool'}; }
+          else if (e === 'book') r = {err:'book'};
           else if (resp.netErr) r = C.brew(S, k, Object.assign({}, useOpt, { extras: alcExtrasArr(), lwExtras: alcLwArr() })); // 网络异常 → 回落本地
           else { stop = '服务端异常，请稍后重试'; break; } // 服务端已响应，不回落
         }
@@ -5973,7 +5977,7 @@ function doAlcLw(idx) { // v1281 灵物加料点按：选中/取消一株有年�
 async function brewSpecialSrv(kind, idx) { // v1613 特殊丹服务端结算；返回 r 或 {err}，网络异常返回 null 走本地
   if (!(window.MHXY && MHXY.loggedIn && MHXY.loggedIn())) return null;
   try {
-    const resp = await MHXY.api('/api/roll/brew_special', { method: 'POST', body: { kind, idx } });
+    const resp = await MHXY.api('/api/roll/brew_special', { method: 'POST', body: { kind, idx, facility: window._facility || undefined } });
     const j = resp && resp.json;
     if (resp.ok && j && j.ok) {
       const dec = (st, k2, n2) => { if (S[st]) { S[st][k2] = (S[st][k2] | 0) - n2; if (S[st][k2] <= 0) delete S[st][k2]; } };
