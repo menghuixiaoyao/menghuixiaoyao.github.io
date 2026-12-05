@@ -10321,7 +10321,7 @@ try {
 } catch(_){}
 if (S.forceReinc) setTimeout(() => doReincarnate(true), 500); // 刷新后仍有强制轮回标记则弹窗
 // AFK横幅每10秒刷新一次
-setInterval(() => { try { if (S.afk) render(); } catch(e) {} }, 10000);
+setInterval(() => { try { if (S.afk) render(); } catch(e) {} }, 60000); // v1718 闭关定时重画10秒改60秒（入账本就每分钟一次），治界面闪动
 setInterval(() => { try { rpPollList(); } catch(e) {} }, 15000);
 setInterval(() => { try { document.querySelectorAll('#rpMainBtns button[data-redpacket]').forEach(function (b) { const it = (window._rpList || []).find(function (pp) { return String(pp.id || '').slice(0, 6) === b.dataset.redpacket; }); if (it) b.textContent = (it.label || (String(it.sender || '').includes('天道') ? '🧧 天道红包' : '🧧 玩家红包')) + rpCdSuffix(it); }); document.querySelectorAll('[data-rpexp]').forEach(function (el) { el.textContent = rpCountdownText(el.dataset.rpexp) || '不过期'; }); var _spb = document.getElementById('specMainBtn'); if (_spb) { var _spt1715 = '👀 观礼' + specUnseenSuffix(); if (_spb.textContent !== _spt1715) _spb.textContent = _spt1715; } alignSpecBtn(); if (typeof chatHistoryToCache === 'function' && window.MHXY && MHXY.loggedIn && MHXY.loggedIn() && (!window._srvChat || Date.now() - (window._specFetch1698 || 0) > 60000)) { window._specFetch1698 = Date.now(); var _pr1698 = chatHistoryToCache(); if (_pr1698 && _pr1698.then) _pr1698.then(function () { var _b1698 = document.getElementById('specMainBtn'); if (_b1698) { var _bt1715 = '👀 观礼' + specUnseenSuffix(); if (_b1698.textContent !== _bt1715) _b1698.textContent = _bt1715; } alignSpecBtn(); }).catch(function () {}); } } catch(e) {} }, 1000);
 // 世界聊天NPC每60秒35%概率发言（v960 寄售NPC购买已删除，转线上）
