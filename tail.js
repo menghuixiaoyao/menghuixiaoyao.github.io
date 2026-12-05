@@ -1268,7 +1268,7 @@ function worldChatBar(m){
     try { var _anchor1736 = document.querySelector('button[data-a="mail"]'); if (_anchor1736 && _anchor1736.offsetParent !== null) bar.style.top = (_anchor1736.getBoundingClientRect().bottom + 4) + 'px'; } catch(_) {}
     bar.style.display = 'block';
     if (window._worldChatBarT) clearTimeout(window._worldChatBarT);
-    window._worldChatBarT = setTimeout(function(){ var b = document.getElementById('worldChatBar'); if (b) b.style.display = 'none'; }, 10000);
+    window._worldChatBarT = setTimeout(function(){ var b = document.getElementById('worldChatBar'); if (b) b.style.display = 'none'; }, 20000);
   } catch(_){}
 }
 try { window.worldChatBar = worldChatBar; } catch(_){}
