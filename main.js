@@ -829,7 +829,7 @@ window.doRanchGather = function() {
   }
   const mn = r.m, en = r.e; r.m = 0; r.e = 0;
   try { if (!S.dead) C.gainGatherXp(S, mn + en); } catch (_) {} // v1345 手采集每件经验 +1（Ye 定）
-  log('good', `🥚 在养殖园收获：肉×${mn}、蛋×${en}，经验 +${mn + en}`);
+  log('good', `🥚 在养殖园收获：肉×${mn}、蛋×${en}，经验 +${mn + en}`); guideMark('ranch');
   commit(); renderWorldMap();
   if (typeof toastLog === 'function') toastLog('good', `收获成功：肉×${mn} 蛋×${en}`);
 }; // v541
@@ -1082,7 +1082,7 @@ function ranchHarvestSrv(kind, _retry) { // v1313 养殖园收获服务器发放
     }
     try { C.hungerDown(S, 1, 1); } catch (_) {} // v1320 每次采集得物资扣1饱食
     try { if (!S.dead) C.gainGatherXp(S, 1); } catch (_) {} // v1345 主城采集经验 +1（Ye 定）
-    log('good', '🥚 在养殖园收获：' + knm + '×1（剩余' + (kind === 'meat' ? (S.ranch.m | 0) + '块' : (S.ranch.e | 0) + '枚') + '），经验 +1');
+    log('good', '🥚 在养殖园收获：' + knm + '×1（剩余' + (kind === 'meat' ? (S.ranch.m | 0) + '块' : (S.ranch.e | 0) + '枚') + '），经验 +1'); guideMark('ranch');
     try { if (typeof thunderRanch === 'function') thunderRanch(); } catch (_) {}
     commit(); renderWorldMap(); openRanchSheetRender();
     if (typeof toastLog === 'function') toastLog('good', '收获' + knm + '×1');
@@ -1101,7 +1101,7 @@ window.doRanchHunt = function() { // v666 一次收1块肉（修复v555未定义
   r.m--;
   try { C.hungerDown(S, 1, 1); } catch (_) {} // v1320 每次采集得物资扣1饱食
   try { if (!S.dead) C.gainGatherXp(S, 1); } catch (_) {} // v1345 主城采集经验 +1（Ye 定）
-  log('good', `🥚 在养殖园收获：${knm}×1（剩余${r.m}块），经验 +1`);
+  log('good', `🥚 在养殖园收获：${knm}×1（剩余${r.m}块），经验 +1`); guideMark('ranch');
   try { if (typeof thunderRanch === 'function') thunderRanch(); } catch(_) {} // v809 养殖园收获触发雷云判定
   commit(); renderWorldMap(); openRanchSheet();
   if (typeof toastLog === 'function') toastLog('good', `收获${knm}×1`);
@@ -1119,7 +1119,7 @@ window.doRanchPatrol = function() { // v666 一次收1枚蛋（修复v555未定�
   r.e--;
   try { C.hungerDown(S, 1, 1); } catch (_) {} // v1320 每次采集得物资扣1饱食
   try { if (!S.dead) C.gainGatherXp(S, 1); } catch (_) {} // v1345 主城采集经验 +1（Ye 定）
-  log('good', `🥚 在养殖园收获：${knm}×1（剩余${r.e}枚），经验 +1`);
+  log('good', `🥚 在养殖园收获：${knm}×1（剩余${r.e}枚），经验 +1`); guideMark('ranch');
   try { if (typeof thunderRanch === 'function') thunderRanch(); } catch(_) {} // v809 养殖园收获触发雷云判定
   commit(); renderWorldMap(); openRanchSheet();
   if (typeof toastLog === 'function') toastLog('good', `收获${knm}×1`);
@@ -5539,7 +5539,7 @@ function doFaZe(el) { // v867 参悟法则：尊者解锁，3体力/次，仅对
   else if (_allMine && !S.faZeDone) { S.faZeDone = 1; log('warn', `☯️ <b>本命法则圆满！</b>${window.LG.benMingTxt(S)}！`); }
   afterAct(); save(); sheetTrain(); render();
 }
-async function doTrain(k, n) { await srvProg('/api/progress/train', { attr: k, n: Math.min(120, n | 0) }); const d = C.train(S, k, n), f = C.train.fail || 0; if (d) { const xpGain = S.realm === 0 ? (C.train.gain || 0) * 10 : 0; const _lgb = C.train._lgb || 0; log(S.dead ? 'bad' : 'good', `📖 挑灯看书，${AN[k]} <span class="g">+${C.train.gain}</span>（体力 -${d}）` + (_lgb ? `，<span class="g">灵根 +${_lgb}</span>` : '') + (xpGain ? `，经验 <span class="g">+${xpGain}</span>` : '') + (f ? `<br><span class="r">🌧️ 心绪低落，${f} 次看书读不进去</span>` : '')); afterAct(); commit(); S.dead ? closeSheet() : sheetTrain(); } }
+async function doTrain(k, n) { await srvProg('/api/progress/train', { attr: k, n: Math.min(120, n | 0) }); const d = C.train(S, k, n), f = C.train.fail || 0; if (d) { guideMark('train'); const xpGain = S.realm === 0 ? (C.train.gain || 0) * 10 : 0; const _lgb = C.train._lgb || 0; log(S.dead ? 'bad' : 'good', `📖 挑灯看书，${AN[k]} <span class="g">+${C.train.gain}</span>（体力 -${d}）` + (_lgb ? `，<span class="g">灵根 +${_lgb}</span>` : '') + (xpGain ? `，经验 <span class="g">+${xpGain}</span>` : '') + (f ? `<br><span class="r">🌧️ 心绪低落，${f} 次看书读不进去</span>` : '')); afterAct(); commit(); S.dead ? closeSheet() : sheetTrain(); } }
 async function doLvUp() {
   // v1353 升级必须先把本地经验同步上云并拿到服务端登记；登记失败绝不本地先升（否则上传会被账本等级上限钳回）。
   if (window.MHXY && MHXY.loggedIn && MHXY.loggedIn()) {
@@ -6963,6 +6963,7 @@ async function doGather(kind, n) {
   if (!r.length) { if (S.dead) { closeSheet(); afterAct(); commit(); return; } const _ef = (S.stamina|0) <= 0 ? '⚡ 体力不足，先恢复体力再修炼' : '修炼失败，请重试'; log('bad', _ef); showTip(_ef); return; } // v1379 修炼失败必有提示
   const cnt = {}; let crits = 0, total = 0, lostTotal = 0; r.forEach(x => { if (x.length > 1) crits++; x.forEach(k => { cnt[k] = (cnt[k] || 0) + 1; total++; }); lostTotal += x.lost || 0; }); // v433 统计背包满丢失数
   const fails = r.fails || 0, okCnt = r.length - fails;
+  if (okCnt > 0) { const _gt1742 = !!(S.guide && S.guide.train); guideMark('train'); if (_gt1742 && kind !== 'read') guideMark('gather'); }
   const xpGain = S.realm === 0 && !S.dead ? okCnt * 10 : 0; if (xpGain) S.xp += xpGain; // 凡人每次成功修炼+10经验
   const icon = GI[kind], verb = kind === 'farm' ? '收获' : GV[kind] + '到', critW = kind === 'farm' ? '丰收' : '暴击';
   const lines = r.map(x => x.fail ? `<span class="r">🌧️ 心绪低落，心不在焉，一无所获</span>` : (!x.length ? `<span class="r">🎒 背包已满，未能带回</span>` : (x.length > 1 ? `<span class="y">${critW}！${verb} ${x.length} ${g.unit}${g.noun}</span>：${x.map(k => rarTxt(kind, k)).join('、')}`
@@ -8760,6 +8761,19 @@ async function doMailClaimServer(sid){
     else toastLog('bad', '领取失败：' + e);
   }
 }
+function guideMark(k) {
+  try {
+    if (!S || !S.guide || S.guide[k]) return;
+    S.guide[k] = 1;
+    const _n = { train: '去修炼场用体力加强体质', gather: '多收集资源', ranch: '去养殖园找吃的' }[k];
+    log('good', '✉️ 新人信：<s>' + _n + '</s> 已划掉');
+  } catch (_) {}
+}
+function guideLetterHtml() {
+  const g = (S && S.guide) || { train: 1, gather: 1, ranch: 1 };
+  const it = (done, txt) => done ? '<s style="opacity:.55">' + txt + '</s> ✅' : txt;
+  return '你穿越进时空乱流里的修仙界。<br>一、' + it(g.train, '去修炼场用体力加强体质') + '<br>二、' + it(g.gather, '多收集资源，采集挖矿积累资源') + '<br>三、' + it(g.ranch, '去养殖园找吃的，注意饥饿值，饥饿会死');
+}
 function doMail() {
   xyInit();
   mailPull();
@@ -8768,7 +8782,7 @@ function doMail() {
   if (!S.mail.length) html += `<div class="empty">空空如也</div>`;
   else html += S.mail.slice().reverse().map((m) => {
     const i = S.mail.indexOf(m);
-    return `<div class="row"><div class="lab">💌 ${m.from}<small>${m.title ? m.title + '：' : ''}${m.text}</small></div>${(m.pk && m.pk.steal) ? `<button class="btn gold sm" onclick="window.pkStealPick('${String(m.pk.steal).replace(/'/g, '')}')">🎁 挑选战利品</button>` : ''}${(m.pk && m.pk.death && m.pk.bountyRight && m.pk.code) ? `<button class="btn danger sm" onclick="window.pkMailBounty('${String(m.pk.code).replace(/'/g, '')}')">📜 发布通缉</button>` : ''}${(m.pk && m.pk.revenge && !m.pkDone) ? `<button class="btn danger sm" onclick="window.pkMailRevenge('${m.sid || ''}','${String(m.pk.victim || '').replace(/'/g, '')}')">${(typeof myAid === 'function' && m.pk.victim === myAid()) ? '⚔️ 开启复仇' : '⚔️ 代为复仇'}</button>` : ''}${m.claimed ? '<small>已领取</small><button class="btn sm" data-maildel="' + i + '">删除</button>' : (m.sid ? `<button class="btn gold sm" data-mailclaimsv="${m.sid}">领取奖励</button>` : `${(m.stamina|0) > 0 ? `<button class="btn gold sm" data-mailclaim="${i}">领取${m.stamina}体力</button>` : `<button class="btn sm" data-mailclaim="${i}">已读</button>`}`)}</div>`;
+    return `<div class="row"><div class="lab">💌 ${m.from}<small>${m.title ? m.title + '：' : ''}${m.guide ? guideLetterHtml() : m.text}</small></div>${(m.pk && m.pk.steal) ? `<button class="btn gold sm" onclick="window.pkStealPick('${String(m.pk.steal).replace(/'/g, '')}')">🎁 挑选战利品</button>` : ''}${(m.pk && m.pk.death && m.pk.bountyRight && m.pk.code) ? `<button class="btn danger sm" onclick="window.pkMailBounty('${String(m.pk.code).replace(/'/g, '')}')">📜 发布通缉</button>` : ''}${(m.pk && m.pk.revenge && !m.pkDone) ? `<button class="btn danger sm" onclick="window.pkMailRevenge('${m.sid || ''}','${String(m.pk.victim || '').replace(/'/g, '')}')">${(typeof myAid === 'function' && m.pk.victim === myAid()) ? '⚔️ 开启复仇' : '⚔️ 代为复仇'}</button>` : ''}${m.claimed ? '<small>已领取</small><button class="btn sm" data-maildel="' + i + '">删除</button>' : (m.sid ? `<button class="btn gold sm" data-mailclaimsv="${m.sid}">领取奖励</button>` : `${(m.stamina|0) > 0 ? `<button class="btn gold sm" data-mailclaim="${i}">领取${m.stamina}体力</button>` : `<button class="btn sm" data-mailclaim="${i}">已读</button>`}`)}</div>`;
   }).join('');
   html += `<div class="row"><button class="btn full" data-a="xianyuan">← 返回仙缘</button></div>`;
   openSheet(html);
