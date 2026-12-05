@@ -7910,6 +7910,8 @@ function rpCountdownText(exp) {
   return '剩' + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(ss).padStart(2, '0');
 }
 function rpCdSuffix(pp) { const t = rpCountdownText(pp && pp.expires_at); return t ? ' · ' + t : ''; }
+function alignSpecBtn() { try { var c = document.getElementById('rpMainBtns'); var sp = document.getElementById('specMainBtn'); if (!c || !sp) return; c.style.marginLeft = '0px'; var target = null; c.querySelectorAll('button[data-redpacket]').forEach(function(b) { if (!target && b.textContent.indexOf('玩家红包') >= 0) target = b; }); if (!target) return; var diff = sp.getBoundingClientRect().left - target.getBoundingClientRect().left; if (diff > 0 && diff < 160) c.style.marginLeft = diff + 'px'; } catch(_) {} }
+window._alignSpecBtn = alignSpecBtn;
 function rpRefreshBtn() {
   try {
     let _c = document.getElementById('rpMainBtns');
@@ -7923,7 +7925,7 @@ function rpRefreshBtn() {
     if (window._rpList === undefined && !_list.length && window._rpPending && !(S.redSeen || []).includes(window._rpPending)) _list = [{ id: window._rpPending, label: window._rpLabel || '🧧 抢红包' }];
     window._rpPending = _list.length ? String(_list[0].id).slice(0, 6) : null;
     window._rpLabel = _list.length ? (_list[0].label || '🧧 抢红包') : null;
-    _c.innerHTML = _list.map(function (pp) { const _pre = String(pp.id || '').slice(0, 6); const _lab = (pp.label || (String(pp.sender || '').includes('天道') ? '🧧 天道红包' : '🧧 玩家红包')) + rpCdSuffix(pp); return '<button class="btn gold" style="padding:3px 7px;font-size:11px" data-redpacket="' + _pre + '" onclick="doRedpacket(\'' + _pre + '\')">' + _lab + '</button>'; }).join(''); const _sp1694 = document.getElementById('specMainBtn'); if (_sp1694) { const _fr1694 = document.getElementById('fenshenRow'); const _fb1694 = document.getElementById('fenshenBtn'); if (_fr1694 && _sp1694.parentNode !== _fr1694) _fr1694.appendChild(_sp1694); if (_fb1694 && _sp1694.previousElementSibling !== _fb1694 && _fb1694.parentNode) _fb1694.parentNode.insertBefore(_sp1694, _fb1694.nextSibling); _sp1694.textContent = '👀 观礼' + specUnseenSuffix(); }
+    _c.innerHTML = _list.map(function (pp) { const _pre = String(pp.id || '').slice(0, 6); const _lab = (pp.label || (String(pp.sender || '').includes('天道') ? '🧧 天道红包' : '🧧 玩家红包')) + rpCdSuffix(pp); return '<button class="btn gold" style="padding:3px 7px;font-size:11px" data-redpacket="' + _pre + '" onclick="doRedpacket(\'' + _pre + '\')">' + _lab + '</button>'; }).join(''); const _sp1694 = document.getElementById('specMainBtn'); if (_sp1694) { const _fr1694 = document.getElementById('fenshenRow'); const _fb1694 = document.getElementById('fenshenBtn'); if (_fr1694 && _sp1694.parentNode !== _fr1694) _fr1694.appendChild(_sp1694); if (_fb1694 && _sp1694.previousElementSibling !== _fb1694 && _fb1694.parentNode) _fb1694.parentNode.insertBefore(_sp1694, _fb1694.nextSibling); _sp1694.textContent = '👀 观礼' + specUnseenSuffix(); } alignSpecBtn();
   } catch(_) {}
 }
 function rpPollList() { try { if (typeof MHXY === 'undefined' || !MHXY.loggedIn || !MHXY.loggedIn()) return; MHXY.api('/api/redpacket/list').then(function (r) { const _ps = (r && r.json && r.json.packets) || []; const _ok = _ps.filter(function (pp) { const _pre = String(pp.id || '').slice(0, 6); return _pre && !(S.redSeen || []).includes(_pre) && !(S.redSeen || []).includes(pp.id); }); const _td = _ok.find(function (pp) { return String(pp.sender || '').includes('天道'); }); const _pl = _ok.find(function (pp) { return !String(pp.sender || '').includes('天道'); }); const _cnt = (r && r.json && r.json.counts) || {}; const _tdn = _cnt.tiandao || _ok.filter(function (pp) { return String(pp.sender || '').includes('天道'); }).length; const _pln = _cnt.player || _ok.filter(function (pp) { return !String(pp.sender || '').includes('天道'); }).length; const _list = []; if (_td) _list.push({ id: _td.id, sender: _td.sender, label: '🧧 天道红包×' + _tdn, created_at: _td.created_at || 0, expires_at: _td.expires_at || 0 }); if (_pl) _list.push({ id: _pl.id, sender: _pl.sender, label: '🧧 玩家红包×' + _pln, created_at: _pl.created_at || 0, expires_at: _pl.expires_at || 0 }); _list.sort(function (a, b) { return (a.created_at || 0) - (b.created_at || 0); }); window._rpList = _list; rpRefreshBtn(); }).catch(function () {}); } catch(_) {} }
@@ -8677,7 +8679,7 @@ function refreshMainMailBtn(){
     const el = document.getElementById('mailMainCount');
     if (!el) return;
     const n = (typeof S !== 'undefined' && S && S.mail) ? S.mail.filter(m => !m.claimed).length : 0;
-    el.textContent = n ? '（' + n + '未读）' : '';
+    el.textContent = n ? '（' + n + '未读）' : ''; try { alignSpecBtn(); } catch(_){}
   } catch (_) {}
 }
 async function xBonusMail(){ // v1286 X 认证签到双倍走邮箱（服务端去重，重复调用无害）
