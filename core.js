@@ -1771,7 +1771,7 @@ function loyalUp(p, chance, lo, hi) { if (R() < chance) { const g = ri(lo, hi); 
 const staGain = (S, n) => n;
 let poisonAcc = 0; // 中毒期间消耗体力损失的生命（UI 读取后清零）
 // —— 挂机修炼：体力耗尽时二选一，直接累积法力（凡人累积经验）——
-function afkStart(S, type) { const _carry = Math.min(59, Math.max(0, Math.floor(+S.afkCarryMins || 0))); const _now = Date.now(); S.afk = { type, start: _now, banked: _now - _carry * 60000 }; }
+function afkStart(S, type) { const _carry = Math.min(59, Math.max(0, Math.floor(+S.afkCarryMins || 0))); const _now = Date.now(); const _since = (S.afk && S.afk.type === type && S.afk.since) ? S.afk.since : (S.afk && S.afk.type === type && S.afk.start) ? S.afk.start : _now; S.afk = { type, start: _now, since: _since, banked: _now - _carry * 60000 }; }
 function doAfkChoose(type) {
   // 如果type没指定，弹窗让用户选
   if (!type) {
