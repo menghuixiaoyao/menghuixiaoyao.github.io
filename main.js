@@ -7923,7 +7923,7 @@ function rpRefreshBtn() {
     if (window._rpList === undefined && !_list.length && window._rpPending && !(S.redSeen || []).includes(window._rpPending)) _list = [{ id: window._rpPending, label: window._rpLabel || '🧧 抢红包' }];
     window._rpPending = _list.length ? String(_list[0].id).slice(0, 6) : null;
     window._rpLabel = _list.length ? (_list[0].label || '🧧 抢红包') : null;
-    _c.innerHTML = _list.map(function (pp) { const _pre = String(pp.id || '').slice(0, 6); const _lab = (pp.label || (String(pp.sender || '').includes('天道') ? '🧧 天道红包' : '🧧 玩家红包')) + rpCdSuffix(pp); return '<button class="btn gold" style="padding:6px 10px;font-size:13px" data-redpacket="' + _pre + '" onclick="doRedpacket(\'' + _pre + '\')">' + _lab + '</button>'; }).join('');
+    _c.innerHTML = _list.map(function (pp) { const _pre = String(pp.id || '').slice(0, 6); const _lab = (pp.label || (String(pp.sender || '').includes('天道') ? '🧧 天道红包' : '🧧 玩家红包')) + rpCdSuffix(pp); return '<button class="btn gold" style="padding:6px 10px;font-size:13px" data-redpacket="' + _pre + '" onclick="doRedpacket(\'' + _pre + '\')">' + _lab + '</button>'; }).join('') + '<button class="btn" id="specMainBtn" style="padding:6px 10px;font-size:13px" onclick="sheetSpectateList()">👀 观礼' + specUnseenSuffix() + '</button>';
   } catch(_) {}
 }
 function rpPollList() { try { if (typeof MHXY === 'undefined' || !MHXY.loggedIn || !MHXY.loggedIn()) return; MHXY.api('/api/redpacket/list').then(function (r) { const _ps = (r && r.json && r.json.packets) || []; const _ok = _ps.filter(function (pp) { const _pre = String(pp.id || '').slice(0, 6); return _pre && !(S.redSeen || []).includes(_pre) && !(S.redSeen || []).includes(pp.id); }); const _td = _ok.find(function (pp) { return String(pp.sender || '').includes('天道'); }); const _pl = _ok.find(function (pp) { return !String(pp.sender || '').includes('天道'); }); const _cnt = (r && r.json && r.json.counts) || {}; const _tdn = _cnt.tiandao || _ok.filter(function (pp) { return String(pp.sender || '').includes('天道'); }).length; const _pln = _cnt.player || _ok.filter(function (pp) { return !String(pp.sender || '').includes('天道'); }).length; const _list = []; if (_td) _list.push({ id: _td.id, sender: _td.sender, label: '🧧 天道红包×' + _tdn, created_at: _td.created_at || 0, expires_at: _td.expires_at || 0 }); if (_pl) _list.push({ id: _pl.id, sender: _pl.sender, label: '🧧 玩家红包×' + _pln, created_at: _pl.created_at || 0, expires_at: _pl.expires_at || 0 }); _list.sort(function (a, b) { return (a.created_at || 0) - (b.created_at || 0); }); window._rpList = _list; rpRefreshBtn(); }).catch(function () {}); } catch(_) {} }
@@ -7969,6 +7969,46 @@ function doRedpacket(id) {
     }
   }).catch(() => { try { document.querySelectorAll('button[data-redpacket="' + id + '"]').forEach(function(b){ b.disabled = false; b.textContent = '🧧 再抢一次'; }); } catch(_){} toastLog('bad', '抢红包失败（网络）'); try { showTip('🧧 抢红包失败（网络）'); } catch(_){} });
 }
+function specEvents() {
+  const _out = [], _seen = {};
+  (window._srvChat || []).forEach(function (m) {
+    const _tx = (m && (m.t || m.text)) || '';
+    const _mt = /【观礼#([0-9a-z]+)\|([^|]*)\|([^|]*)\|([^】]*)】/.exec(_tx);
+    if (!_mt || _seen[_mt[1]]) return;
+    _seen[_mt[1]] = 1;
+    _out.push({ evt: _mt[1], nm: _mt[2], rn: _mt[3], kind: _mt[4], aid: (m && m.accountId) || '' });
+  });
+  return _out.reverse();
+}
+function specUnseenSuffix() {
+  try {
+    const _seen = (typeof S !== 'undefined' && S && S.specSeen) || {};
+    const _n = specEvents().filter(function (e) { return !_seen[e.evt]; }).length;
+    return _n ? '×' + _n : '';
+  } catch (_) { return ''; }
+}
+function sheetSpectateList() {
+  const _render = function () {
+    const _evs = specEvents();
+    const _seen = (typeof S !== 'undefined' && S && S.specSeen) || {};
+    let h = '<h2>👀 观礼</h2><div id="specListBody">';
+    if (!_evs.length) h += '<div class="hint">暂无可观礼的突破。道友突破/渡劫成功时，这里会出现观礼入口。</div>';
+    else h += _evs.map(function (e) {
+      const _meta = e.nm + '|' + e.rn + '|' + e.kind;
+      return '<div class="row"><div class="lab">' + (e.kind === '渡劫' ? '⚡' : '✨') + ' ' + esc(e.nm) + ' ' + esc(e.kind) + '晋入 ' + esc(e.rn) + (_seen[e.evt] ? '<small>已观礼</small>' : '') + '</div><button class="btn sm" data-spectate="' + esc(e.evt) + '" data-specmeta="' + esc(_meta) + '" data-specaid="' + esc(e.aid) + '">👀 观礼</button></div>';
+    }).join('');
+    h += '</div><div class="row" style="margin-top:10px"><button class="btn full" data-close>关闭</button></div>';
+    openSheet(h);
+  };
+  _render();
+  try {
+    if (typeof chatHistoryToCache === 'function') {
+      const _p = chatHistoryToCache();
+      if (_p && _p.then) _p.then(function () { if (document.getElementById('specListBody')) _render(); }).catch(function () {});
+    }
+  } catch (_) {}
+}
+window.sheetSpectateList = sheetSpectateList;
 function doSpectate(evt, meta, aid) {
   const p = String(meta || '').split('|'); const nm = p[0] || '某道友', rn = p[1] || '', kind = p[2] || '突破';
   S.specSeen = S.specSeen || {};
