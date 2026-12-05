@@ -1438,21 +1438,21 @@ function cityMoveThunder() {
         const isHerb2 = (wx === 3 && wy === 2); // v553 田药园（v1125 保留）
         const isRanch2 = (wx === 2 && wy === 0); // v553 养殖园（v1125 保留）
         const isReserve2 = (wx === 4 && wy === 3); // v1261 灵脉矿区恢复
-        if (furn2 === 'both_alc') ci.innerHTML = '⚗️ <b>炼丹炉</b>(' + (dur.alc != null ? dur.alc : 100) + '/100) 🏺 <b>丹鼎</b>(' + (dur.ding != null ? dur.ding : 200) + '/200) 🔨 <b>炼器炉</b>(' + (dur.forge != null ? dur.forge : 100) + '/100）· <u>点我选择</u>'; // v448 炼器炉并入
-        else if (arena2 === 'pk') ci.innerHTML = '⚔️ <b>PK</b> · <u>点我进入</u>';
-        else if (arena2 === 'arena') ci.innerHTML = '🏟️ <b>擂台</b> · <u>点我进入</u>';
-        else if (isPortal2) ci.innerHTML = '🌀 <b>传送阵</b> · <u>点我进入冒险</u>';
-        else if (isShop2) ci.innerHTML = '🏪 <b>商会</b> · <u>点我进入商店</u>';
-        else if (isTrain2) ci.innerHTML = '⛰️ <b>洞府·灵脉</b> · <u>点我选闭关</u>'; // v463 改闭关
-        else if (isStall2) ci.innerHTML = '🎪 <b>摆摊区</b> · <u>点我看看摊位</u>';
-        else if (isCultivate2) ci.innerHTML = '☯️🪷🕉️⚡⛰️ <b>修炼区</b> · <u>点我修炼</u>'; // v452；v457 五图标
-        else if (isCookRefine2) ci.innerHTML = '🍳 <b>灶台</b> 🪙 <b>点金台</b> · <u>点我选择</u>'; // v458
-        else if (wx === 3 && wy === 5) ci.innerHTML = '🧭 <b>制阵室</b> 📜 <b>画符台</b> · <u>点我选择</u>'; // v1624 补3.5格信息条（原显示空地）
-        else if (isBeastGarden2) ci.innerHTML = '🐾 <b>兽园</b> · <u>点我驯兽</u>'; // v465
-        else if (isCasino2) ci.innerHTML = '🎲 <b>赌场</b> · <u>点我进入</u>';
-        else if (isHerb2) { try { herbTick(S); const _hg = S.herbGarden; const _ht = (_hg.h1|0) + (_hg.h2|0) + (_hg.h3|0); ci.innerHTML = '🌱 <b>田药园</b>' + (_ht>0 ? '（草药×'+_ht+'）' : '（待生长）') + ' · <u>点我采集</u>'; } catch(e) { ci.innerHTML = '🌱 <b>田药园</b> · <u>点我采集</u>'; } } // v553
-        else if (isRanch2) { try { ranchTick(S); const _rc = S.ranch; const _r2 = []; if (_rc.m>0) _r2.push('肉×'+_rc.m); if (_rc.e>0) _r2.push('蛋×'+_rc.e); ci.innerHTML = '🥚 <b>养殖园</b>' + (_r2.length ? '（'+_r2.join('、')+'）' : '（待产出）') + ' · <u>点我收获</u>'; } catch(e) { ci.innerHTML = '🥚 <b>养殖园</b> · <u>点我收获</u>'; } } // v553
-        else if (isReserve2) { try { reserveTick(S); const _rn2 = S.reserveNode; const _r3 = []; if ((_rn2.o|0)>0) _r3.push('矿石×'+_rn2.o); if ((_rn2.v|0)>0) _r3.push('灵脉×'+_rn2.v); ci.innerHTML = '⛏️ <b>灵脉矿区</b>' + (_r3.length ? '（'+_r3.join('、')+'）' : '（待生长）') + ' · <u>点我采集</u>'; } catch(e) { ci.innerHTML = '⛏️ <b>灵脉矿区</b> · <u>点我采集</u>'; } } // v1261
+        if (furn2 === 'both_alc') __setHtml1716(ci, '⚗️ <b>炼丹炉</b>(' + (dur.alc != null ? dur.alc : 100) + '/100) 🏺 <b>丹鼎</b>(' + (dur.ding != null ? dur.ding : 200) + '/200) 🔨 <b>炼器炉</b>(' + (dur.forge != null ? dur.forge : 100) + '/100）· <u>点我选择</u>'); // v448 炼器炉并入
+        else if (arena2 === 'pk') __setHtml1716(ci, '⚔️ <b>PK</b> · <u>点我进入</u>');
+        else if (arena2 === 'arena') __setHtml1716(ci, '🏟️ <b>擂台</b> · <u>点我进入</u>');
+        else if (isPortal2) __setHtml1716(ci, '🌀 <b>传送阵</b> · <u>点我进入冒险</u>');
+        else if (isShop2) __setHtml1716(ci, '🏪 <b>商会</b> · <u>点我进入商店</u>');
+        else if (isTrain2) __setHtml1716(ci, '⛰️ <b>洞府·灵脉</b> · <u>点我选闭关</u>'); // v463 改闭关
+        else if (isStall2) __setHtml1716(ci, '🎪 <b>摆摊区</b> · <u>点我看看摊位</u>');
+        else if (isCultivate2) __setHtml1716(ci, '☯️🪷🕉️⚡⛰️ <b>修炼区</b> · <u>点我修炼</u>'); // v452；v457 五图标
+        else if (isCookRefine2) __setHtml1716(ci, '🍳 <b>灶台</b> 🪙 <b>点金台</b> · <u>点我选择</u>'); // v458
+        else if (wx === 3 && wy === 5) __setHtml1716(ci, '🧭 <b>制阵室</b> 📜 <b>画符台</b> · <u>点我选择</u>'); // v1624 补3.5格信息条（原显示空地）
+        else if (isBeastGarden2) __setHtml1716(ci, '🐾 <b>兽园</b> · <u>点我驯兽</u>'); // v465
+        else if (isCasino2) __setHtml1716(ci, '🎲 <b>赌场</b> · <u>点我进入</u>');
+        else if (isHerb2) { try { herbTick(S); const _hg = S.herbGarden; const _ht = (_hg.h1|0) + (_hg.h2|0) + (_hg.h3|0); __setHtml1716(ci, '🌱 <b>田药园</b>' + (_ht>0 ? '（草药×'+_ht+'）' : '（待生长）') + ' · <u>点我采集</u>'); } catch(e) { __setHtml1716(ci, '🌱 <b>田药园</b> · <u>点我采集</u>'); } } // v553
+        else if (isRanch2) { try { ranchTick(S); const _rc = S.ranch; const _r2 = []; if (_rc.m>0) _r2.push('肉×'+_rc.m); if (_rc.e>0) _r2.push('蛋×'+_rc.e); __setHtml1716(ci, '🥚 <b>养殖园</b>' + (_r2.length ? '（'+_r2.join('、')+'）' : '（待产出）') + ' · <u>点我收获</u>'); } catch(e) { __setHtml1716(ci, '🥚 <b>养殖园</b> · <u>点我收获</u>'); } } // v553
+        else if (isReserve2) { try { reserveTick(S); const _rn2 = S.reserveNode; const _r3 = []; if ((_rn2.o|0)>0) _r3.push('矿石×'+_rn2.o); if ((_rn2.v|0)>0) _r3.push('灵脉×'+_rn2.v); __setHtml1716(ci, '⛏️ <b>灵脉矿区</b>' + (_r3.length ? '（'+_r3.join('、')+'）' : '（待生长）') + ' · <u>点我采集</u>'); } catch(e) { __setHtml1716(ci, '⛏️ <b>灵脉矿区</b> · <u>点我采集</u>'); } } // v1261
         else {
           // v552 文字显示这格有啥：人/矿/灵草等
           const _parts = [];
@@ -1487,7 +1487,7 @@ function cityMoveThunder() {
               _parts.push('⛏️ <b>灵脉矿区</b>' + (_r3.length ? '：' + _r3.join('、') : '（待生长）'));
             } catch(e) { _parts.push('⛏️ <b>灵脉矿区</b>'); }
           }
-          ci.innerHTML = _parts.length ? _parts.join('<br>') : '⬜ 空地（' + wx + ',' + wy + '）';
+          __setHtml1716(ci, _parts.length ? _parts.join('<br>') : '⬜ 空地（' + wx + ',' + wy + '）');
         }
         // v554 NPC也显示在信息栏；v556 独立点击
         try {
@@ -1498,7 +1498,7 @@ function cityMoveThunder() {
             const _names = _here2.map(function(s){ return s[3]; }).join('、');
             const _idx = window._npcInfoIdx = (window._npcInfoIdx|0) + 1;
             window['_npcList' + _idx] = _here2;
-            ci.innerHTML += (ci.innerHTML ? '<br>' : '') + '👤 <b>修士×' + _here2.length + '</b>（' + _names + '）· <u style="cursor:pointer" onclick="event.stopPropagation();window._showNpcInfo(' + _idx + ')">点我查看</u>';
+            __appendHtml1717(ci, '👤 <b>修士×' + _here2.length + '</b>（' + _names + '）· <u style="cursor:pointer" onclick="event.stopPropagation();window._showNpcInfo(' + _idx + ')">点我查看</u>');
           }
         } catch(e) {}
         // v1160 主城信息条补同格真人玩家（Ye 令）：站上格子，信息条能看到这格的商店与玩家；同格始终可见（v1057），点我查看→同格道友名单→人物卡互动（仙缘/组队/资料/切磋/攻击）
@@ -1507,7 +1507,7 @@ function cityMoveThunder() {
           const _wp1160 = (window._worldPlayers || []).filter(function(p){ return p && p.online && (p.x|0) === wx && (p.y|0) === wy && (String(p.accountId || '') !== _myAid1160 || p.body); }); // v1626 自己的本体也要能看到
           if (_wp1160.length) {
             const _pn1160 = _wp1160.slice(0, 3).map(function(p){ return String(p.username || '道友').replace(/</g, '&lt;'); }).join('、') + (_wp1160.length > 3 ? ' 等' : ''); // v1167 名字只列前3：信息条单行裁剪，长名单会把「点我查看」挤出可视区点不到（Ye 报）
-            ci.innerHTML += (ci.innerHTML ? '<br>' : '') + '<span style="cursor:pointer" onclick="event.stopPropagation();window.showPlayersAt(' + wx + ',' + wy + ')">👥 <b>道友×' + _wp1160.length + '</b>（' + _pn1160 + '）· <u>点我查看</u></span>'; // v1167 整行可点
+            __appendHtml1717(ci, '<span style="cursor:pointer" onclick="event.stopPropagation();window.showPlayersAt(' + wx + ',' + wy + ')">👥 <b>道友×' + _wp1160.length + '</b>（' + _pn1160 + '）· <u>点我查看</u></span>'); // v1167 整行可点
           }
         } catch(e) {}
         ci.style.cursor = (furn2 || arena2 || isPortal2 || isShop2 || isTrain2 || isStall2 || isCasino2 || isCultivate2 || isCookRefine2 || isBeastGarden2 || isHerb2 || isRanch2 || isReserve2 || isFormationTalisman2) ? 'pointer' : 'default'; // v452；v458；v465；v553；v1261；v1629
@@ -1696,6 +1696,7 @@ const potName = (a, g) => `<span class="q${g}">${C.GRADES[g]}${AN[a]}丹</span>`
 /* ---------- 状态面板 ---------- */
 function setBar(id, cur, max, txt) { $(id + 'Bar').style.width = (max > 0 ? Math.max(0, Math.min(100, cur / max * 100)) : 0) + '%'; $(id + 'Txt').textContent = txt; }
 function __setHtml1716(el, html) { if (el && el._h1716 !== html) { el._h1716 = html; el.innerHTML = html; } }
+function __appendHtml1717(el, html) { if (!el) return; var base = el._h1716 || ''; __setHtml1716(el, base + (base ? '<br>' : '') + html); }
 function render() {
   try { if (typeof MHXY !== 'undefined' && MHXY.loggedIn && MHXY.loggedIn() && (!window._rpPollAt || Date.now() - window._rpPollAt > 15000)) { window._rpPollAt = Date.now(); rpPollList(); } } catch(_) {}
   try { rpRefreshBtn(); } catch(_) {}
