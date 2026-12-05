@@ -116,8 +116,15 @@ window.useFurnace = function(fk) {
     if (typeof renderWorldMap === 'function') renderWorldMap();
   } catch (_) {}
 };
+window._facilityRefreshHint = function() {
+  const now = Date.now();
+  const next = Math.ceil(now / 3600000) * 3600000;
+  const bjHour = new Date(next + 8 * 3600000).getUTCHours();
+  const hh = (bjHour < 10 ? '0' : '') + bjHour;
+  return '耐久每小时整点刷新 · 下次刷新 北京时间 ' + hh + ':00（' + (60 - new Date(now).getMinutes()) + ' 分钟后）· 成功-1，失败清零';
+};
 window.openHallChooser = function() {
-  const render = () => { const pt = window._publicTools || {}; openSheet(`<h2>🏛️ 大殿</h2><div class="hint">耐久每小时整点刷新 · 下次刷新 ${60 - new Date().getMinutes()} 分钟后 · 成功-1，失败/炸炉清零</div><div class="grid2"><button class="btn" onclick="window.useFurnace('alc')">⚗️ 炼丹炉<br><small>耐久 ${pt.alc != null ? pt.alc : 100}/100</small></button><button class="btn" onclick="window.useFurnace('ding')">🏺 丹鼎<br><small>耐久 ${pt.ding != null ? pt.ding : 200}/200</small></button><button class="btn" onclick="window.useFurnace('forge')">🔨 炼器炉<br><small>耐久 ${pt.forge != null ? pt.forge : 100}/100</small></button></div>`); };
+  const render = () => { const pt = window._publicTools || {}; openSheet(`<h2>🏛️ 大殿</h2><div class="hint">${window._facilityRefreshHint()}</div><div class="grid2"><button class="btn" onclick="window.useFurnace('alc')">⚗️ 炼丹炉<br><small>耐久 ${pt.alc != null ? pt.alc : 100}/100</small></button><button class="btn" onclick="window.useFurnace('ding')">🏺 丹鼎<br><small>耐久 ${pt.ding != null ? pt.ding : 200}/200</small></button><button class="btn" onclick="window.useFurnace('forge')">🔨 炼器炉<br><small>耐久 ${pt.forge != null ? pt.forge : 100}/100</small></button></div>`); };
   render(); if (typeof window.syncGardenState === 'function') window.syncGardenState(function () { const sh = document.getElementById('sheet'); if (sh && sh.innerHTML.indexOf('大殿') >= 0) render(); });
 };
 // v463 地图闭关入口
@@ -3365,7 +3372,7 @@ const VEIL_DEFS = [ // v1226 遮天旗：小/中/大三档，合成遮天阵（�
   { g: 3, name: '大型遮天旗', need: [['ores', 'silver', 10], ['ores', 'gold', 5], ['pages', 'pg1', 30]], synth: 256, fkey: 'f_veil3', fname: '大型遮天阵' },
 ];
 window.openFormationTalismanChooser = function() { // v1633 Ye 定：制阵室点进去先出选择页（同大殿）
-  const render = () => { const pt = window._publicTools || {}; openSheet(`<h2>🧭 制阵室 · 📜 画符台</h2><div class="grid2"><button class="btn" onclick="window._facility='formation';sheetFormationTalisman('formation')">🧭 制阵台<br><small>阵法 · 耐久 ${pt.formation != null ? pt.formation : 100}/100</small></button><button class="btn" onclick="window._facility='talisman';sheetFormationTalisman('talisman')">📜 画符台<br><small>制符 · 耐久 ${pt.talisman != null ? pt.talisman : 100}/100</small></button></div>`); };
+  const render = () => { const pt = window._publicTools || {}; openSheet(`<h2>🧭 制阵室 · 📜 画符台</h2><div class="hint">${window._facilityRefreshHint()}</div><div class="grid2"><button class="btn" onclick="window._facility='formation';sheetFormationTalisman('formation')">🧭 制阵台<br><small>阵法 · 耐久 ${pt.formation != null ? pt.formation : 100}/100</small></button><button class="btn" onclick="window._facility='talisman';sheetFormationTalisman('talisman')">📜 画符台<br><small>制符 · 耐久 ${pt.talisman != null ? pt.talisman : 100}/100</small></button></div>`); };
   render(); syncGardenState(function () { const sh = document.getElementById('sheet'); if (sh && sh.innerHTML.indexOf('制阵室 ·') >= 0) render(); });
 };
 function sheetFormationTalisman(mode) { // v790 制阵室·画符台：阵法/符箓制作
@@ -5200,7 +5207,7 @@ window.useCaveToken = function(k) { // v798 使用洞府令/仙府令开格；v7
   } catch(e) { try { log('bad', '使用失败:' + e.message); } catch(_) {} }
 };
 window.openCookRefineChooser = function() { // v1628 灶台与点金台各有100耐久，选择页直接显示
-  const render = () => { const pt = window._publicTools || {}; openSheet(`<h2>🍳 灶台 · 🪙 点金台</h2><div class="grid2"><button class="btn" onclick="window._facility='cook';if(typeof sheetLife==='function')sheetLife('cook')">🍳 灶台<br><small>烹饪 · 耐久 ${pt.cook != null ? pt.cook : 100}/100</small></button><button class="btn" onclick="window._facility='refine';if(typeof sheetLife==='function')sheetLife('refine')">🪙 点金台<br><small>炼金 · 耐久 ${pt.refine != null ? pt.refine : 100}/100</small></button></div>`); };
+  const render = () => { const pt = window._publicTools || {}; openSheet(`<h2>🍳 灶台 · 🪙 点金台</h2><div class="hint">${window._facilityRefreshHint()}</div><div class="grid2"><button class="btn" onclick="window._facility='cook';if(typeof sheetLife==='function')sheetLife('cook')">🍳 灶台<br><small>烹饪 · 耐久 ${pt.cook != null ? pt.cook : 100}/100</small></button><button class="btn" onclick="window._facility='refine';if(typeof sheetLife==='function')sheetLife('refine')">🪙 点金台<br><small>炼金 · 耐久 ${pt.refine != null ? pt.refine : 100}/100</small></button></div>`); };
   render(); syncGardenState(function () { const sh = document.getElementById('sheet'); if (sh && sh.innerHTML.indexOf('灶台 ·') >= 0) render(); });
 };
 function sheetBag() {
