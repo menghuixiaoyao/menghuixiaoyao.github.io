@@ -100,7 +100,7 @@ function renderEntry(e, scroll) {
   const store = $('fullLogStore');
   if (store) { const d2 = d.cloneNode(true); store.appendChild(d2); while (store.children.length > K.LOG_KEEP) store.removeChild(store.firstChild); }
   try { if (window._chatTab === 'diary' && document.getElementById('chatFloat') && document.getElementById('chatFloat').classList.contains('on') && typeof window.renderChatFloat === 'function') window.renderChatFloat(); } catch(_) {} // v446 日记tab自动刷新
-  try { const _mf2 = JSON.parse(localStorage.getItem('msgFilter') || '{"diary":1}'); if (!_mf2.diary) return; const cf = document.getElementById('chatFloat'); if (cf) { window._chatTab = 'diary'; cf.classList.add('on'); if (typeof window.renderChatFloat === 'function') window.renderChatFloat(); if (window._logHideT) clearTimeout(window._logHideT); window._logHideT = setTimeout(() => { const _cf = document.getElementById('chatFloat'); if (_cf) _cf.classList.remove('on'); }, 5000); } } catch(_) {} // v576 新内容自动显示5秒后隐藏；v577 切到日记tab；v578 过滤时不弹出
+  try { const _mf2 = JSON.parse(localStorage.getItem('msgFilter') || '{"diary":1}'); if (!_mf2.diary) return; const cf = document.getElementById('chatFloat'); if (cf && cf.classList.contains('on')) { if (typeof window.renderChatFloat === 'function') window.renderChatFloat(); } } catch(_) {} // v576 新内容自动显示5秒后隐藏；v577 切到日记tab；v578 过滤时不弹出
 }
 function renderLog() { $('log').innerHTML = ''; S.log.forEach(e => renderEntry(e, false)); $('log').scrollTop = $('log').scrollHeight; }
 // v310 主界面地图
