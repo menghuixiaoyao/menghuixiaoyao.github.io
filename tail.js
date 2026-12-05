@@ -1066,6 +1066,7 @@ function chatMsgHtml(m){
   var rp2 = /【红包#([0-9a-z]+)/.exec(m.text || '');
   if (rp2 && !(S.redSeen || []).includes(rp2[1])) { window._rpPending = rp2[1]; window._rpLabel = /天道/.test(m.text || '') ? '🧧 天道红包' : '🧧 玩家红包'; } try { if (window.rpRefreshBtn) window.rpRefreshBtn(); } catch(_) {}
   var _txd = String(m.text || '').replace(/🧧?【红包#[0-9a-z]+】[\s\S]*$/, '').trim();
+  if (mt) return '';
   if (rp2 && !_txd) return '';
   return '<div class="chat-msg"><span style="color:#ffb84d">' + chatChannelTag(m) + '</span><b style="color:#7ec8ff">' + chatName(m) + '</b>：' + escH(_txd) + extra + '</div>';
 }
@@ -1251,11 +1252,15 @@ function worldChatBar(m){
   try {
     if (!m || !m.accountId || m.accountId === 'system') return;
     try { var _mf = JSON.parse(localStorage.getItem('msgFilter') || '{"world":1}'); if (_mf.world === 0) return; } catch(_){}
-    var _tx = String(m.text || m.t || '').replace(/🧧?【红包#[0-9a-z]+】[\s\S]*$/, '').trim();
+    var _raw1726 = String(m.text || m.t || '');
+    var _spec1726 = /【观礼#[0-9a-z]+\|/.test(_raw1726);
+    var _tx = _raw1726.replace(/🧧?【红包#[0-9a-z]+】[\s\S]*$/, '').replace(/【观礼#[^】]*】/, '').trim();
     if (!_tx) return;
     var bar = document.getElementById('worldChatBar');
     if (!bar) { bar = document.createElement('div'); bar.id = 'worldChatBar'; bar.style.cssText = 'position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:9999;max-width:92vw;background:rgba(20,16,32,.94);border:1px solid #7ec8ff;border-radius:10px;padding:8px 12px;font-size:13px;color:#fff;box-shadow:0 4px 16px rgba(0,0,0,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis'; document.body.appendChild(bar); }
-    bar.textContent = chatChannelTag(m) + chatDispName(m) + '：' + _tx;
+    bar.textContent = _spec1726 ? (_tx + ' 👀观礼') : (chatChannelTag(m) + chatDispName(m) + '：' + _tx);
+    bar.style.cursor = _spec1726 ? 'pointer' : '';
+    bar.onclick = _spec1726 ? function(){ try { if (typeof sheetSpectateList === 'function') sheetSpectateList(); } catch(_){} } : null;
     bar.style.display = 'block';
     if (window._worldChatBarT) clearTimeout(window._worldChatBarT);
     window._worldChatBarT = setTimeout(function(){ var b = document.getElementById('worldChatBar'); if (b) b.style.display = 'none'; }, 10000);
