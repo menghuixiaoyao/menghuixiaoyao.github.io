@@ -6,12 +6,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#16131f">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=1859">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=1859">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1859">
-<link rel="manifest" href="manifest.webmanifest?v=1859">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=1860">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=1860">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1860">
+<link rel="manifest" href="manifest.webmanifest?v=1860">
 <script>
-window.__APP_VER = 1859;
+window.__APP_VER = 1860;
 (function () {
   var FLAG = 'mhxy_ver_reload';
   var NOTE = 'mhxy_ver_note';
@@ -71,7 +71,7 @@ window.__APP_VER = 1859;
   --bg:#16131f; --panel:#221d2e; --panel2:#2b2539; --line:#3a3350;
   --text:#ece6d8; --dim:#a39cb3; --gold:#e8c26a; --red:#e8685a; --green:#6fd08c;
   --blue:#6aa8e8; --purple:#b48cf0; --orange:#f0a35a;
-  --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
+  --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px); --uizoom:1;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--text);
@@ -188,13 +188,13 @@ nav#actions.main .act .t{font-size:15px}
 /* sheet */
 #mask{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:10;align-items:flex-end;justify-content:center;overscroll-behavior:contain}
 #mask.on{display:flex}
-#sheet{width:100%;max-width:640px;max-height:82vh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;background:rgba(34,29,46,.92);border-radius:18px 18px 0 0;padding:14px 14px calc(16px + var(--safe-b));animation:up .2s ease}
-#sheet.full{max-width:100%;max-height:100vh;height:100vh;border-radius:0;animation:none;display:flex;flex-direction:column;padding:12px}
+#sheet{width:100%;max-width:640px;max-height:calc(82vh / var(--uizoom,1));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;background:rgba(34,29,46,.92);border-radius:18px 18px 0 0;padding:14px 14px calc(16px + var(--safe-b));animation:up .2s ease}
+#sheet.full{max-width:100%;max-height:calc(100vh / var(--uizoom,1));height:calc(100vh / var(--uizoom,1));border-radius:0;animation:none;display:flex;flex-direction:column;padding:12px}
 @keyframes up{from{transform:translateY(40px);opacity:.5}to{transform:none;opacity:1}}
 #sheet h2{margin:0 0 4px;font-size:17px;color:var(--gold)}
 #sheet .hint{font-size:12.5px;color:var(--dim);margin-bottom:10px}
 .row{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
-.bagc .row{padding:4px 0;gap:6px}.bagc .btn{padding:4px 10px;font-size:12.5px;border-radius:7px}.bagc h3{margin:7px 0 1px;padding-bottom:2px}.bagc .hint{margin-bottom:5px}.bagc .lab small{font-size:11px}#sheet.bagopen{max-height:calc(100dvh - 64px);background:rgba(34,29,46,.98)} /* v1629 Ye 定：背包把游戏名字留出来 */
+.bagc .row{padding:4px 0;gap:6px}.bagc .btn{padding:4px 10px;font-size:12.5px;border-radius:7px}.bagc h3{margin:7px 0 1px;padding-bottom:2px}.bagc .hint{margin-bottom:5px}.bagc .lab small{font-size:11px}#sheet.bagopen{max-height:calc((100dvh - 64px) / var(--uizoom,1));background:rgba(34,29,46,.98)}#sheet.bagopen [data-close]{position:sticky;bottom:8px;z-index:5;background:#3a3350;box-shadow:0 -6px 14px rgba(0,0,0,.45)} /* v1629 Ye 定：背包把游戏名字留出来 */
 .row:last-child{border-bottom:none}
 .row .lab{flex:1}
 .row .lab small{color:var(--dim);display:block;font-size:12px}
@@ -221,7 +221,7 @@ nav#actions{margin-bottom:92px}
 .dpad .btn{min-width:60px;min-height:46px;font-size:20px}
 .chat-announce{padding:8px 6px;font-size:14px;font-weight:bold;color:#ffd700;text-align:center;background:linear-gradient(90deg,transparent,#4a3200,transparent);border-top:1px solid #8a6d00;border-bottom:1px solid #8a6d00;margin:4px 0}
 /* v446 日记已并入聊天窗tab，移除独立悬浮窗样式 */
-#chatFloat{position:fixed;left:8px;right:8px;bottom:calc(88px + var(--safe-b));z-index:41;pointer-events:none;font-size:10px;display:none} /* v502 底部固定；v506 取中 */
+#chatFloat{position:fixed;left:50%;right:auto;transform:translateX(-50%);width:min(624px,calc(100vw - 16px));bottom:calc(88px + var(--safe-b));z-index:41;pointer-events:none;font-size:10px;display:none} /* v502 底部固定；v506 取中 */
 #chatFloat.on{display:block;pointer-events:none}
 #chatFloat .cfclose{pointer-events:auto}
 #chatFloat *{pointer-events:none}
@@ -249,8 +249,8 @@ nav#actions{margin-bottom:92px}
 #chatFloat .cfinput button{padding:6px 12px;border-radius:6px;border:none;background:#b8860b;color:#fff;font-size:12px;cursor:pointer}
 @media (min-width:768px){
   #mask{align-items:center}
-  #sheet{max-width:880px;max-height:88vh;border-radius:18px}
-  #chatFloat{max-width:900px;margin:0 auto}
+  #sheet{max-width:880px;max-height:calc(88vh / var(--uizoom,1));border-radius:18px}
+  #chatFloat{width:min(900px,calc(100vw - 16px));max-width:900px}
   nav#actions.main{grid-template-columns:repeat(7,1fr)}
   nav#actions.main .act{grid-column:auto}
   nav#actions.main .act:nth-child(n+5){grid-column:auto}
@@ -258,7 +258,7 @@ nav#actions{margin-bottom:92px}
 }
 @media (min-width:1200px){
   #sheet{max-width:980px}
-  #chatFloat{left:auto;right:16px;width:520px;max-width:520px;margin:0}
+  #chatFloat{left:auto;right:max(16px,calc(50vw - 604px));transform:none;width:520px;max-width:520px;margin:0}
   #log{padding:14px 20px 20px}
   nav#actions:not(.main){grid-template-columns:repeat(6,1fr);gap:6px;padding:8px 12px calc(8px + var(--safe-b))}
   nav#actions:not(.main) .act{padding:6px 2px}
@@ -284,7 +284,7 @@ button,.btn,[data-a],[data-mx],.tab,.chip{transition:transform .06s ease,filter 
     try {
       var z0 = baseScale() * curScale();
       var de = document.documentElement;
-      document.documentElement.style.zoom = String(z0);
+      document.documentElement.style.zoom = String(z0); document.documentElement.style.setProperty('--uizoom', String(z0));
       if (!de || !document.body) return;
       var z = z0;
       for (var i = 0; i < 12; i++) {
@@ -298,7 +298,7 @@ button,.btn,[data-a],[data-mx],.tab,.chip{transition:transform .06s ease,filter 
         var fz = z / r;
         if (fz < 0.55) fz = 0.55;
         if (fz >= z) break;
-        document.documentElement.style.zoom = String(fz);
+        document.documentElement.style.zoom = String(fz); document.documentElement.style.setProperty('--uizoom', String(fz));
         z = fz;
         if (fz <= 0.55) break;
       }
@@ -340,7 +340,7 @@ button,.btn,[data-a],[data-mx],.tab,.chip{transition:transform .06s ease,filter 
 <div id="meritLine" style="display:none;margin:2px 10px 4px;padding:5px 10px;border-radius:6px;background:rgba(200,80,80,.13);color:#ffb3b3;font-size:12px;text-align:center"></div>
 <header>
   <div class="top">
-    <h1 id="title">逍遥修仙 <a href="novel.html" style="text-decoration:none"><small style="font-size:10px;color:#666">v1859</small></a><span id="skyTitle" style="display:none;font-size:11px;font-weight:normal;color:#a9c3ff;margin-left:6px"></span><span id="qiTitle" style="font-size:11px;font-weight:normal;color:#9fd8a9;margin-left:6px"><span style="position:relative;display:inline-block"><span id="qiNum" style="position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-size:9px;line-height:1;font-weight:bold;color:#dfffe3"></span>🌫️ 灵气</span></span></h1>
+    <h1 id="title">逍遥修仙 <a href="novel.html" style="text-decoration:none"><small style="font-size:10px;color:#666">v1860</small></a><span id="skyTitle" style="display:none;font-size:11px;font-weight:normal;color:#a9c3ff;margin-left:6px"></span><span id="qiTitle" style="font-size:11px;font-weight:normal;color:#9fd8a9;margin-left:6px"><span style="position:relative;display:inline-block"><span id="qiNum" style="position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-size:9px;line-height:1;font-weight:bold;color:#dfffe3"></span>🌫️ 灵气</span></span></h1>
     <span class="lvl"><span id="lv">凡人 Lv.1</span></span>
     <button class="icon-btn" id="menuBtn">☰</button>
   </div>
@@ -373,13 +373,13 @@ button,.btn,[data-a],[data-mx],.tab,.chip{transition:transform .06s ease,filter 
 <div id="worldMapSec" style="padding:8px;border-bottom:1px solid var(--line)">
   <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
     <span style="font-size:13px;color:var(--dim);flex:none"><u id="swordNameLink" style="cursor:pointer" onclick="var d=document.getElementById('swordIntroPop');if(d)d.style.display='block';">🗺️ 残陨之剑</u></span>
-    <div id="swordIntroPop" style="display:none;position:fixed;top:20%;left:10%;right:10%;z-index:999;background:#1a1a2e;border:1px solid #444;border-radius:12px;padding:16px;box-shadow:0 4px 20px rgba(0,0,0,0.8)"><h2>🗡️ 残陨之剑</h2><div class="hint" style="line-height:1.8;margin:12px 0">在此地四周是时空乱流。一把残剑之上，不知多久孕育万物，但此地除了传送阵能用无法与外界取得联系。据推测应该是上古大能损毁的残剑，一直不停的穿梭在时空乱流之中！在这片时空错乱之中充满机遇和变数，无数的bug玩法等你开采发现利用。抓住自己的机缘冲破界混沌。</div><button class="btn full" onclick="document.getElementById('swordIntroPop').style.display='none'">关闭</button></div>
+    <div id="swordIntroPop" style="display:none;position:fixed;top:20%;left:50%;transform:translateX(-50%);width:min(600px,calc(100vw - 32px));z-index:999;background:#1a1a2e;border:1px solid #444;border-radius:12px;padding:16px;box-shadow:0 4px 20px rgba(0,0,0,0.8)"><h2>🗡️ 残陨之剑</h2><div class="hint" style="line-height:1.8;margin:12px 0">在此地四周是时空乱流。一把残剑之上，不知多久孕育万物，但此地除了传送阵能用无法与外界取得联系。据推测应该是上古大能损毁的残剑，一直不停的穿梭在时空乱流之中！在这片时空错乱之中充满机遇和变数，无数的bug玩法等你开采发现利用。抓住自己的机缘冲破界混沌。</div><button class="btn full" onclick="document.getElementById('swordIntroPop').style.display='none'">关闭</button></div>
     <div id="cellInfo" style="flex:1;padding:5px 9px;background:#1a1a2e;border-radius:6px;font-size:15px;line-height:1.55;color:var(--dim);min-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></div> <!-- v1615 Ye 定：洞府/道友两行字放大 -->
     <span style="flex:none"><button class="icon-btn" id="shenshiBtn" style="font-size:16px;display:none" title="神识（练气探查/化神外放）" onclick="window.shenshiGo()">👁️</button><button class="icon-btn" id="chatToggleBtn" style="font-size:16px" title="悬浮聊天开/关">💬</button><button class="icon-btn" id="msgFilterBtn" style="font-size:16px" title="消息过滤设置">⚙️</button></span>
     <div id="msgFilterPop" style="display:none;position:absolute;right:8px;top:120px;z-index:60;background:#1a1a2e;border:1px solid #444;border-radius:8px;padding:8px;box-shadow:0 2px 12px rgba(0,0,0,0.5)"></div>
   </div>
   <div style="display:flex;gap:6px;margin-bottom:6px;align-items:center;justify-content:flex-start"><button class="icon-btn" data-a="mail" style="font-size:16px" title="邮箱">📬<span id="mailMainCount"></span></button><span id="rpMainBtns" style="display:inline-flex;gap:6px;flex-wrap:nowrap;white-space:nowrap"></span></div>
-  <div id="fenshenRow" style="display:flex;justify-content:flex-start;align-items:center;width:100%;margin-bottom:2px;position:relative;min-height:0px"><button class="icon-btn" id="hiddenMapBtn" style="font-size:16px;padding:4px 8px" onclick="window._hiddenMapBtn()"><img src="icon-512.png?v=1859" style="width:20px;height:20px;object-fit:cover;border-radius:4px;display:block"></button><button class="icon-btn" id="fenshenBtn" style="font-size:16px;width:36px;height:28px;box-sizing:border-box;padding:4px 10px;display:inline-flex;align-items:center;justify-content:center" title="元神出窍" onclick="window._fenshenBtn()">👥</button><button class="icon-btn" id="teamStatusBtn" style="font-size:16px;width:36px;height:28px;box-sizing:border-box;padding:4px 10px;display:inline-flex;align-items:center;justify-content:center" title="组队" onclick="window.teamPanel()">👥</button><button class="btn" id="specMainBtn" style="display:none;padding:3px 7px;font-size:11px;margin-left:6px;flex:none;position:relative;top:-6px" onclick="sheetSpectateList()">👀 观礼</button></div> <!-- v1615 Ye 定：邮箱移到齿轮下方 -->
+  <div id="fenshenRow" style="display:flex;justify-content:flex-start;align-items:center;width:100%;margin-bottom:2px;position:relative;min-height:0px"><button class="icon-btn" id="hiddenMapBtn" style="font-size:16px;padding:4px 8px" onclick="window._hiddenMapBtn()"><img src="icon-512.png?v=1860" style="width:20px;height:20px;object-fit:cover;border-radius:4px;display:block"></button><button class="icon-btn" id="fenshenBtn" style="font-size:16px;width:36px;height:28px;box-sizing:border-box;padding:4px 10px;display:inline-flex;align-items:center;justify-content:center" title="元神出窍" onclick="window._fenshenBtn()">👥</button><button class="icon-btn" id="teamStatusBtn" style="font-size:16px;width:36px;height:28px;box-sizing:border-box;padding:4px 10px;display:inline-flex;align-items:center;justify-content:center" title="组队" onclick="window.teamPanel()">👥</button><button class="btn" id="specMainBtn" style="display:none;padding:3px 7px;font-size:11px;margin-left:6px;flex:none;position:relative;top:-6px" onclick="sheetSpectateList()">👀 观礼</button></div> <!-- v1615 Ye 定：邮箱移到齿轮下方 -->
   <div id="mapGrid" style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;max-width:640px;margin:32px auto 0"> <!-- v505 再缩小 --></div>
 </div>
 <main id="log" style="display:none"></main> <!-- v313 隐藏小日志条，只留地图+📜 -->
@@ -391,19 +391,19 @@ button,.btn,[data-a],[data-mx],.tab,.chip{transition:transform .06s ease,filter 
 <div id="mask"><div id="sheet"></div></div>
 
 <!-- ===================== 核心逻辑（无 DOM 依赖，可在 Node 中测试） ===================== -->
-<script src="i18n-dict.js?v=1859" charset="utf-8"></script>
-<script src="i18n-dict-ja.js?v=1859" charset="utf-8"></script>
-<script src="i18n-dict-jaw.js?v=1859" charset="utf-8"></script>
-<script src="i18n-dict-ko.js?v=1859" charset="utf-8"></script>
-<script src="i18n-dict-kow.js?v=1859" charset="utf-8"></script>
-<script src="i18n-dict-es.js?v=1859" charset="utf-8"></script>
-<script src="i18n.js?v=1859" charset="utf-8"></script>
-<script id="core" src="core.js?v=1859" charset="utf-8" onerror="window.__loadErr=1"></script>
+<script src="i18n-dict.js?v=1860" charset="utf-8"></script>
+<script src="i18n-dict-ja.js?v=1860" charset="utf-8"></script>
+<script src="i18n-dict-jaw.js?v=1860" charset="utf-8"></script>
+<script src="i18n-dict-ko.js?v=1860" charset="utf-8"></script>
+<script src="i18n-dict-kow.js?v=1860" charset="utf-8"></script>
+<script src="i18n-dict-es.js?v=1860" charset="utf-8"></script>
+<script src="i18n.js?v=1860" charset="utf-8"></script>
+<script id="core" src="core.js?v=1860" charset="utf-8" onerror="window.__loadErr=1"></script>
 
 <!-- ===================== 界面 ===================== -->
-<script src="main.js?v=1859" charset="utf-8" onerror="window.__loadErr=1"></script>
+<script src="main.js?v=1860" charset="utf-8" onerror="window.__loadErr=1"></script>
 
-<script src="tail.js?v=1859" charset="utf-8" onerror="window.__loadErr=1"></script>
+<script src="tail.js?v=1860" charset="utf-8" onerror="window.__loadErr=1"></script>
 <div id="loadRetry" style="display:none;position:fixed;inset:0;background:rgba(10,10,20,.93);z-index:99999;align-items:center;justify-content:center;flex-direction:column;color:#eee;font-size:16px;padding:24px;text-align:center">
 <div>游戏加载不完整，可能网络波动截断了文件。</div>
 <button onclick="location.reload()" style="margin-top:16px;font-size:17px;padding:10px 28px;border-radius:8px;border:0;background:#c9a227;color:#111">点此重新加载</button>
