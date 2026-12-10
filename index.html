@@ -12,14 +12,13 @@
 <link rel="preload" as="script" href="i18n.js?h=4e7bd12224">
 <link rel="preload" as="script" href="core.js?h=0aea0f3e52">
 <link rel="preload" as="script" href="main.js?h=259a4d5b3f">
-<link rel="preload" as="script" href="tail.js?h=b1b9d6645a">
+<link rel="preload" as="script" href="tail.js?h=87f17f01f5">
 <script>(function(){try{var nl=(navigator.language||'zh').toLowerCase();var auto=nl.indexOf('zh')===0?'zh':(nl.indexOf('ja')===0?'ja':(nl.indexOf('ko')===0?'ko':(nl.indexOf('es')===0?'es':'en')));var host=String(window.__MHXY_ENTRY_HOST__||location.hostname||'').toLowerCase();var entry=(host==='xyxx.feyelo.com'||host==='129.203.162.50'||/^xy[2-5]\.feyelo\.com$/.test(host))?'zh':((host==='game.feyelo.com'||host==='menghuixiaoyao.github.io'||/^game[2-5]\.feyelo\.com$/.test(host))?'en':null);var lang=localStorage.getItem('mhxy_lang')||entry||auto;var file={en:'i18n-dict.js?h=d385b69ca0',ja:'i18n-dict-ja.js?h=3d2719a2c6',jaw:'i18n-dict-jaw.js?h=1c4860fc59',ko:'i18n-dict-ko.js?h=4799f639db',kow:'i18n-dict-kow.js?h=68efd6f81a',es:'i18n-dict-es.js?h=60a9d68bc5'}[lang];if(file){var l=document.createElement('link');l.rel='preload';l.as='script';l.href=file;document.head.appendChild(l);}}catch(e){}})();</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?h=8419b156c2">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?h=ca0463c7dc">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?h=b241fcde35">
 <link rel="manifest" href="manifest.webmanifest?h=efb6df8c16">
 <script>
-window.__APP_VER = 1870;
+window.__APP_VER = 1871;
 (function () {
   var FLAG = 'mhxy_ver_reload';
   var NOTE = 'mhxy_ver_note';
@@ -343,6 +342,39 @@ button,.btn,[data-a],[data-mx],.tab,.chip{transition:transform .06s ease,filter 
 </head>
 <body>
 <div id="bootSplash" style="position:fixed;inset:0;z-index:99990;background:#16131f;color:#e8c468;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px"><div style="font-size:42px">🌙</div><div style="font-size:22px;letter-spacing:2px">逍遥修仙</div><div style="color:#999;font-size:13px">加载中…</div></div>
+<script>
+(function(){
+ try{
+  if(localStorage.getItem('mhxy_token'))return;
+  var y8=false; try{y8=new URLSearchParams(location.search).get('portal')==='y8';}catch(e){}
+  var lang=''; try{lang=localStorage.getItem('mhxy_lang')||'';}catch(e){}
+  var opts=[['zh','中文'],['en','English'],['ja','日本語・修仙'],['jaw','日本語・剣と魔法'],['ko','한국어・수선'],['kow','한국어・검과 마법'],['es','Español']];
+  var lh='<div data-noi18n style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center">';
+  for(var i=0;i<opts.length;i++){var cur=opts[i][0]===lang;lh+='<button onclick="try{localStorage.setItem(\'mhxy_lang\',\''+opts[i][0]+'\')}catch(e){}location.reload()" style="padding:6px 10px;border:1px solid '+(cur?'#e8c468':'#555')+';border-radius:999px;background:'+(cur?'#e8c468':'#222')+';color:'+(cur?'#1a1a2e':'#fff')+';font-size:13px;cursor:pointer'+(cur?';font-weight:bold':'')+'">'+opts[i][1]+'</button>';}
+  lh+='</div>';
+  var g=document.createElement('div');g.id='loginGate';g.setAttribute('data-boot','1');
+  g.style.cssText='position:fixed;inset:0;z-index:99999;background:#0f0f1a;display:flex;align-items:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:20px;box-sizing:border-box';
+  g.innerHTML='<div style="width:100%;max-width:340px;text-align:center;margin:auto;flex-shrink:0">'
+   +'<div style="font-size:42px;margin-bottom:8px">🌙</div>'
+   +'<h2 style="color:#e8c468;margin:0 0 6px;font-size:22px">逍遥修仙</h2>'
+   +'<div style="color:#cbb26a;font-size:14px;margin-bottom:6px">魔法与剑的奇幻养成游戏</div>'
+   +'<div style="color:#999;font-size:12px;line-height:1.6;margin-bottom:6px">放置.穿越修仙 自创功法.规则自由交易.打造你自己的修仙世界</div>'
+   +'<div style="color:#999;font-size:12px;line-height:1.6;margin-bottom:16px">玩家可以参与设计打造自己的修仙世界</div>'
+   +'<div id="gateLangBlock"><div style="margin-bottom:4px;color:#e8c468;font-size:13px">🌐 语言 / Language</div><div style="margin-bottom:16px">'+lh+'</div></div>'
+   +'<div id="gateAuth" style="display:'+(lang&&!y8?'':'none')+'">'
+   +'<div style="display:flex;gap:8px;margin-bottom:8px"><input id="gateU" maxlength="16" placeholder="用户名(3-16位)" style="flex:1;padding:10px;border-radius:8px;border:1px solid #444;background:#1a1a2e;color:#fff;font-size:14px;min-width:0"><input id="gateP" type="password" maxlength="128" placeholder="密码(≥6位)" style="flex:1;padding:10px;border-radius:8px;border:1px solid #444;background:#1a1a2e;color:#fff;font-size:14px;min-width:0"></div>'
+   +'<div id="gateRegFields"><div id="gateSqFields" style="display:none"><select id="gateSqQ" style="width:100%;padding:10px;border-radius:8px;border:1px solid #444;background:#1a1a2e;color:#fff;font-size:14px;margin-bottom:8px;box-sizing:border-box"><option value="">选择密保问题（注册必填，找回密码用）</option><option>我母亲的名字是？</option><option>我出生的城市是？</option><option>我的第一只宠物叫什么？</option><option>我最喜欢的一本书是？</option><option>我的小学叫什么名字？</option></select><input id="gateSqA" maxlength="100" placeholder="密保答案（注册必填）" style="width:100%;padding:10px;border-radius:8px;border:1px solid #444;background:#1a1a2e;color:#fff;font-size:14px;margin-bottom:8px;box-sizing:border-box"></div>'
+   +'<div id="gateBdayRow" style="display:none"><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span style="color:#999;font-size:13px">生日</span><input id="gateBday" type="date" style="flex:1;padding:10px;border-radius:8px;border:1px solid #444;background:#1a1a2e;color:#fff;font-size:14px;min-width:0"></div></div></div>'
+   +'<div style="display:flex;gap:8px"><button id="gateLogin" style="flex:1;padding:12px;border:none;border-radius:8px;background:linear-gradient(135deg,#e8c468,#c9962e);color:#1a1a2e;font-size:15px;font-weight:bold;cursor:pointer">登录</button><button id="gateReg" style="flex:1;padding:10px;border:1px solid #555;border-radius:8px;background:#222;color:#fff;font-size:14px;cursor:pointer">注册</button></div>'
+   +'<button id="gateGuest" style="width:100%;margin-top:8px;padding:10px;border:1px solid #555;border-radius:8px;background:#222;color:#fff;font-size:14px;cursor:pointer">一键登录</button>'
+   +'<div id="gateMsg" style="color:#e88;font-size:13px;margin-top:12px;min-height:18px"></div></div>'
+   +'<div id="gateY8" style="'+(y8?'':'display:none')+'"><button id="gateY8Login" style="width:100%;padding:12px;border:none;border-radius:8px;background:linear-gradient(135deg,#e8c468,#c9962e);color:#1a1a2e;font-size:15px;font-weight:bold;cursor:pointer">Login with Y8</button><div id="gateY8Msg" style="color:#e88;font-size:13px;margin-top:12px;min-height:18px"></div></div></div>';
+  document.body.appendChild(g);
+  window.__bootAct=function(a){window.__bootPending=a;var m=document.getElementById('gateMsg');if(m)m.textContent='加载中…';};
+  ['gateLogin','gateReg','gateGuest'].forEach(function(id){var el=document.getElementById(id);if(el)el.onclick=function(){window.__bootAct(id);};});
+ }catch(e){}
+})();
+</script>
 <div id="bcBanner"></div>
 <button id="encBanner" data-encopen="1" style="display:none;width:calc(100% - 20px);margin:6px 10px;padding:9px 12px;border:1px solid #b8860b;border-radius:8px;background:rgba(184,134,11,.15);color:#ffd75e;font-size:13px;text-align:center;cursor:pointer">🌀 奇遇降临 · 点我处理</button>
   <button id="dreamBanner" data-dreamopen="1" style="display:none;width:calc(100% - 20px);margin:6px 10px;padding:9px 12px;border:1px solid #6a5acd;border-radius:8px;background:rgba(106,90,205,.15);color:#c9bfff;font-size:13px;text-align:center;cursor:pointer">🌙 昨夜有梦 · 点我入梦</button>
@@ -351,7 +383,7 @@ button,.btn,[data-a],[data-mx],.tab,.chip{transition:transform .06s ease,filter 
 <div id="meritLine" style="display:none;margin:2px 10px 4px;padding:5px 10px;border-radius:6px;background:rgba(200,80,80,.13);color:#ffb3b3;font-size:12px;text-align:center"></div>
 <header>
   <div class="top">
-    <h1 id="title">逍遥修仙 <a href="novel.html" style="text-decoration:none"><small style="font-size:10px;color:#666">v1870</small></a><span id="skyTitle" style="display:none;font-size:11px;font-weight:normal;color:#a9c3ff;margin-left:6px"></span><span id="qiTitle" style="font-size:11px;font-weight:normal;color:#9fd8a9;margin-left:6px"><span style="position:relative;display:inline-block"><span id="qiNum" style="position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-size:9px;line-height:1;font-weight:bold;color:#dfffe3"></span>🌫️ 灵气</span></span></h1>
+    <h1 id="title">逍遥修仙 <a href="novel.html" style="text-decoration:none"><small style="font-size:10px;color:#666">v1871</small></a><span id="skyTitle" style="display:none;font-size:11px;font-weight:normal;color:#a9c3ff;margin-left:6px"></span><span id="qiTitle" style="font-size:11px;font-weight:normal;color:#9fd8a9;margin-left:6px"><span style="position:relative;display:inline-block"><span id="qiNum" style="position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-size:9px;line-height:1;font-weight:bold;color:#dfffe3"></span>🌫️ 灵气</span></span></h1>
     <span class="lvl"><span id="lv">凡人 Lv.1</span></span>
     <button class="icon-btn" id="menuBtn">☰</button>
   </div>
@@ -390,7 +422,7 @@ button,.btn,[data-a],[data-mx],.tab,.chip{transition:transform .06s ease,filter 
     <div id="msgFilterPop" style="display:none;position:absolute;right:8px;top:120px;z-index:60;background:#1a1a2e;border:1px solid #444;border-radius:8px;padding:8px;box-shadow:0 2px 12px rgba(0,0,0,0.5)"></div>
   </div>
   <div style="display:flex;gap:6px;margin-bottom:6px;align-items:center;justify-content:flex-start"><button class="icon-btn" data-a="mail" style="font-size:16px" title="邮箱">📬<span id="mailMainCount"></span></button><span id="rpMainBtns" style="display:inline-flex;gap:6px;flex-wrap:nowrap;white-space:nowrap"></span></div>
-  <div id="fenshenRow" style="display:flex;justify-content:flex-start;align-items:center;width:100%;margin-bottom:2px;position:relative;min-height:0px"><button class="icon-btn" id="hiddenMapBtn" style="font-size:16px;padding:4px 8px" onclick="window._hiddenMapBtn()"><img src="icon-512.webp?h=f5d6ecbae0" decoding="async" fetchpriority="low" style="width:20px;height:20px;object-fit:cover;border-radius:4px;display:block"></button><button class="icon-btn" id="fenshenBtn" style="font-size:16px;width:36px;height:28px;box-sizing:border-box;padding:4px 10px;display:inline-flex;align-items:center;justify-content:center" title="元神出窍" onclick="window._fenshenBtn()">👥</button><button class="icon-btn" id="teamStatusBtn" style="font-size:16px;width:36px;height:28px;box-sizing:border-box;padding:4px 10px;display:inline-flex;align-items:center;justify-content:center" title="组队" onclick="window.teamPanel()">👥</button><button class="btn" id="specMainBtn" style="display:none;padding:3px 7px;font-size:11px;margin-left:6px;flex:none;position:relative;top:-6px" onclick="sheetSpectateList()">👀 观礼</button></div> <!-- v1615 Ye 定：邮箱移到齿轮下方 -->
+  <div id="fenshenRow" style="display:flex;justify-content:flex-start;align-items:center;width:100%;margin-bottom:2px;position:relative;min-height:0px"><button class="icon-btn" id="hiddenMapBtn" style="font-size:16px;padding:4px 8px" onclick="window._hiddenMapBtn()"><img src="icon-512.webp?h=6ac6022464" decoding="async" fetchpriority="low" style="width:20px;height:20px;object-fit:cover;border-radius:4px;display:block"></button><button class="icon-btn" id="fenshenBtn" style="font-size:16px;width:36px;height:28px;box-sizing:border-box;padding:4px 10px;display:inline-flex;align-items:center;justify-content:center" title="元神出窍" onclick="window._fenshenBtn()">👥</button><button class="icon-btn" id="teamStatusBtn" style="font-size:16px;width:36px;height:28px;box-sizing:border-box;padding:4px 10px;display:inline-flex;align-items:center;justify-content:center" title="组队" onclick="window.teamPanel()">👥</button><button class="btn" id="specMainBtn" style="display:none;padding:3px 7px;font-size:11px;margin-left:6px;flex:none;position:relative;top:-6px" onclick="sheetSpectateList()">👀 观礼</button></div> <!-- v1615 Ye 定：邮箱移到齿轮下方 -->
   <div id="mapGrid" style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;max-width:640px;margin:32px auto 0"> <!-- v505 再缩小 --></div>
 </div>
 <main id="log" style="display:none"></main> <!-- v313 隐藏小日志条，只留地图+📜 -->
@@ -413,7 +445,7 @@ if(file)document.write('<script src="'+file+'" charset="utf-8"><\/script>');})()
 <!-- ===================== 界面 ===================== -->
 <script src="main.js?h=259a4d5b3f" defer charset="utf-8" onerror="window.__loadErr=1"></script>
 
-<script src="tail.js?h=b1b9d6645a" defer charset="utf-8" onerror="window.__loadErr=1"></script>
+<script src="tail.js?h=87f17f01f5" defer charset="utf-8" onerror="window.__loadErr=1"></script>
 <div id="loadRetry" style="display:none;position:fixed;inset:0;background:rgba(10,10,20,.93);z-index:99999;align-items:center;justify-content:center;flex-direction:column;color:#eee;font-size:16px;padding:24px;text-align:center">
 <div>游戏加载不完整，可能网络波动截断了文件。</div>
 <button onclick="location.reload()" style="margin-top:16px;font-size:17px;padding:10px 28px;border-radius:8px;border:0;background:#c9a227;color:#111">点此重新加载</button>
