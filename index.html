@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<script>if(location.protocol==="http:"&&/(^|\.)feyelo\.com$/.test(location.hostname))location.replace("https://"+location.host+location.pathname+location.search+location.hash);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -12,7 +13,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?h=b241fcde35">
 <link rel="manifest" href="manifest.webmanifest?h=efb6df8c16">
 <script>
-window.__APP_VER = 1868;
+window.__APP_VER = 1869;
 (function () {
   var FLAG = 'mhxy_ver_reload';
   var NOTE = 'mhxy_ver_note';
@@ -346,7 +347,7 @@ button,.btn,[data-a],[data-mx],.tab,.chip{transition:transform .06s ease,filter 
 <div id="meritLine" style="display:none;margin:2px 10px 4px;padding:5px 10px;border-radius:6px;background:rgba(200,80,80,.13);color:#ffb3b3;font-size:12px;text-align:center"></div>
 <header>
   <div class="top">
-    <h1 id="title">逍遥修仙 <a href="novel.html" style="text-decoration:none"><small style="font-size:10px;color:#666">v1868</small></a><span id="skyTitle" style="display:none;font-size:11px;font-weight:normal;color:#a9c3ff;margin-left:6px"></span><span id="qiTitle" style="font-size:11px;font-weight:normal;color:#9fd8a9;margin-left:6px"><span style="position:relative;display:inline-block"><span id="qiNum" style="position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-size:9px;line-height:1;font-weight:bold;color:#dfffe3"></span>🌫️ 灵气</span></span></h1>
+    <h1 id="title">逍遥修仙 <a href="novel.html" style="text-decoration:none"><small style="font-size:10px;color:#666">v1869</small></a><span id="skyTitle" style="display:none;font-size:11px;font-weight:normal;color:#a9c3ff;margin-left:6px"></span><span id="qiTitle" style="font-size:11px;font-weight:normal;color:#9fd8a9;margin-left:6px"><span style="position:relative;display:inline-block"><span id="qiNum" style="position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-size:9px;line-height:1;font-weight:bold;color:#dfffe3"></span>🌫️ 灵气</span></span></h1>
     <span class="lvl"><span id="lv">凡人 Lv.1</span></span>
     <button class="icon-btn" id="menuBtn">☰</button>
   </div>
@@ -385,7 +386,7 @@ button,.btn,[data-a],[data-mx],.tab,.chip{transition:transform .06s ease,filter 
     <div id="msgFilterPop" style="display:none;position:absolute;right:8px;top:120px;z-index:60;background:#1a1a2e;border:1px solid #444;border-radius:8px;padding:8px;box-shadow:0 2px 12px rgba(0,0,0,0.5)"></div>
   </div>
   <div style="display:flex;gap:6px;margin-bottom:6px;align-items:center;justify-content:flex-start"><button class="icon-btn" data-a="mail" style="font-size:16px" title="邮箱">📬<span id="mailMainCount"></span></button><span id="rpMainBtns" style="display:inline-flex;gap:6px;flex-wrap:nowrap;white-space:nowrap"></span></div>
-  <div id="fenshenRow" style="display:flex;justify-content:flex-start;align-items:center;width:100%;margin-bottom:2px;position:relative;min-height:0px"><button class="icon-btn" id="hiddenMapBtn" style="font-size:16px;padding:4px 8px" onclick="window._hiddenMapBtn()"><img src="icon-512.png?h=3d3d7cb3ef" style="width:20px;height:20px;object-fit:cover;border-radius:4px;display:block"></button><button class="icon-btn" id="fenshenBtn" style="font-size:16px;width:36px;height:28px;box-sizing:border-box;padding:4px 10px;display:inline-flex;align-items:center;justify-content:center" title="元神出窍" onclick="window._fenshenBtn()">👥</button><button class="icon-btn" id="teamStatusBtn" style="font-size:16px;width:36px;height:28px;box-sizing:border-box;padding:4px 10px;display:inline-flex;align-items:center;justify-content:center" title="组队" onclick="window.teamPanel()">👥</button><button class="btn" id="specMainBtn" style="display:none;padding:3px 7px;font-size:11px;margin-left:6px;flex:none;position:relative;top:-6px" onclick="sheetSpectateList()">👀 观礼</button></div> <!-- v1615 Ye 定：邮箱移到齿轮下方 -->
+  <div id="fenshenRow" style="display:flex;justify-content:flex-start;align-items:center;width:100%;margin-bottom:2px;position:relative;min-height:0px"><button class="icon-btn" id="hiddenMapBtn" style="font-size:16px;padding:4px 8px" onclick="window._hiddenMapBtn()"><img src="icon-512.png?h=3d3d7cb3ef" decoding="async" fetchpriority="low" style="width:20px;height:20px;object-fit:cover;border-radius:4px;display:block"></button><button class="icon-btn" id="fenshenBtn" style="font-size:16px;width:36px;height:28px;box-sizing:border-box;padding:4px 10px;display:inline-flex;align-items:center;justify-content:center" title="元神出窍" onclick="window._fenshenBtn()">👥</button><button class="icon-btn" id="teamStatusBtn" style="font-size:16px;width:36px;height:28px;box-sizing:border-box;padding:4px 10px;display:inline-flex;align-items:center;justify-content:center" title="组队" onclick="window.teamPanel()">👥</button><button class="btn" id="specMainBtn" style="display:none;padding:3px 7px;font-size:11px;margin-left:6px;flex:none;position:relative;top:-6px" onclick="sheetSpectateList()">👀 观礼</button></div> <!-- v1615 Ye 定：邮箱移到齿轮下方 -->
   <div id="mapGrid" style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;max-width:640px;margin:32px auto 0"> <!-- v505 再缩小 --></div>
 </div>
 <main id="log" style="display:none"></main> <!-- v313 隐藏小日志条，只留地图+📜 -->
