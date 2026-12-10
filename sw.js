@@ -1,4 +1,4 @@
-// v1872: dict persistent cache (only download when missing); index SWR; hashed assets cache-first.
+// v1873: dict persistent cache (only download when missing); index SWR; hashed assets cache-first.
 var CACHE='mhxy-assets-v1', DICT='mhxy-dict-v1', PAGE='mhxy-page-v1';
 self.addEventListener('install',function(e){self.skipWaiting();});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return (k===CACHE||k===DICT||k===PAGE)?null:caches.delete(k);}));}).then(function(){return self.clients.claim();}));});

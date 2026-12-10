@@ -12,13 +12,13 @@
 <link rel="preload" as="script" fetchpriority="low" href="i18n.js?h=4e7bd12224">
 <link rel="preload" as="script" fetchpriority="low" href="core.js?h=0aea0f3e52">
 <link rel="preload" as="script" fetchpriority="low" href="main.js?h=259a4d5b3f">
-<link rel="preload" as="script" fetchpriority="low" href="tail.js?h=87f17f01f5">
+<link rel="preload" as="script" fetchpriority="low" href="tail.js?h=94be635c14">
 <script>(function(){try{var nl=(navigator.language||'zh').toLowerCase();var auto=nl.indexOf('zh')===0?'zh':(nl.indexOf('ja')===0?'ja':(nl.indexOf('ko')===0?'ko':(nl.indexOf('es')===0?'es':'en')));var host=String(window.__MHXY_ENTRY_HOST__||location.hostname||'').toLowerCase();var entry=(host==='xyxx.feyelo.com'||host==='129.203.162.50'||/^xy[2-5]\.feyelo\.com$/.test(host))?'zh':((host==='game.feyelo.com'||host==='menghuixiaoyao.github.io'||/^game[2-5]\.feyelo\.com$/.test(host))?'en':null);var lang=localStorage.getItem('mhxy_lang')||entry||auto;var file={en:'i18n-dict.js?h=d385b69ca0',ja:'i18n-dict-ja.js?h=3d2719a2c6',jaw:'i18n-dict-jaw.js?h=1c4860fc59',ko:'i18n-dict-ko.js?h=4799f639db',kow:'i18n-dict-kow.js?h=68efd6f81a',es:'i18n-dict-es.js?h=60a9d68bc5'}[lang];if(file){var l=document.createElement('link');l.rel='preload';l.as='script';l.href=file;document.head.appendChild(l);}}catch(e){}})();</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?h=8419b156c2">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?h=b241fcde35">
 <link rel="manifest" href="manifest.webmanifest?h=efb6df8c16">
 <script>
-window.__APP_VER = 1872;
+window.__APP_VER = 1873;
 (function () {
   var FLAG = 'mhxy_ver_reload';
   var NOTE = 'mhxy_ver_note';
@@ -341,7 +341,7 @@ button,.btn,[data-a],[data-mx],.tab,.chip{transition:transform .06s ease,filter 
   <meta name="twitter:image" content="https://aired.sh/og/OkTUNjS697" />
 </head>
 <body>
-<div id="bootSplash" style="position:fixed;inset:0;z-index:99990;background:#16131f;color:#e8c468;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px"><div style="font-size:42px">🌙</div><div style="font-size:22px;letter-spacing:2px">逍遥修仙</div><div style="color:#999;font-size:13px">加载中…</div></div>
+<div id="bootSplash" style="position:fixed;inset:0;z-index:99990;pointer-events:none;background:#16131f;color:#e8c468;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px"><div style="font-size:42px">🌙</div><div style="font-size:22px;letter-spacing:2px">逍遥修仙</div><div style="color:#999;font-size:13px">加载中…</div></div>
 <script>
 (function(){
  try{
@@ -353,7 +353,7 @@ button,.btn,[data-a],[data-mx],.tab,.chip{transition:transform .06s ease,filter 
   for(var i=0;i<opts.length;i++){var cur=opts[i][0]===lang;lh+='<button onclick="try{localStorage.setItem(\'mhxy_lang\',\''+opts[i][0]+'\')}catch(e){}location.reload()" style="padding:6px 10px;border:1px solid '+(cur?'#e8c468':'#555')+';border-radius:999px;background:'+(cur?'#e8c468':'#222')+';color:'+(cur?'#1a1a2e':'#fff')+';font-size:13px;cursor:pointer'+(cur?';font-weight:bold':'')+'">'+opts[i][1]+'</button>';}
   lh+='</div>';
   var g=document.createElement('div');g.id='loginGate';g.setAttribute('data-boot','1');
-  g.style.cssText='position:fixed;inset:0;z-index:99999;background:#0f0f1a;display:flex;align-items:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:20px;box-sizing:border-box';
+  g.style.cssText='position:fixed;inset:0;z-index:100001;background:#0f0f1a;display:flex;align-items:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:20px;box-sizing:border-box';
   g.innerHTML='<div style="width:100%;max-width:340px;text-align:center;margin:auto;flex-shrink:0">'
    +'<div style="font-size:42px;margin-bottom:8px">🌙</div>'
    +'<h2 style="color:#e8c468;margin:0 0 6px;font-size:22px">逍遥修仙</h2>'
@@ -362,7 +362,7 @@ button,.btn,[data-a],[data-mx],.tab,.chip{transition:transform .06s ease,filter 
    +'<div style="color:#999;font-size:12px;line-height:1.6;margin-bottom:16px">玩家可以参与设计打造自己的修仙世界</div>'
    +'<div id="gateLangBlock"><div style="margin-bottom:4px;color:#e8c468;font-size:13px">🌐 语言 / Language</div><div style="margin-bottom:16px">'+lh+'</div></div>'
    +'<div id="gateAuth" style="display:'+(lang&&!y8?'':'none')+'">'
-   +'<div style="display:flex;gap:8px;margin-bottom:8px"><input id="gateU" maxlength="16" placeholder="用户名(3-16位)" style="flex:1;padding:10px;border-radius:8px;border:1px solid #444;background:#1a1a2e;color:#fff;font-size:14px;min-width:0"><input id="gateP" type="password" maxlength="128" placeholder="密码(≥6位)" style="flex:1;padding:10px;border-radius:8px;border:1px solid #444;background:#1a1a2e;color:#fff;font-size:14px;min-width:0"></div>'
+   +'<div style="display:flex;gap:8px;margin-bottom:8px"><input id="gateU" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" maxlength="16" placeholder="用户名(3-16位)" style="flex:1;padding:10px;border-radius:8px;border:1px solid #444;background:#1a1a2e;color:#fff;font-size:16px;min-width:0;pointer-events:auto;touch-action:manipulation"><input id="gateP" type="password" autocomplete="current-password" maxlength="128" placeholder="密码(≥6位)" style="flex:1;padding:10px;border-radius:8px;border:1px solid #444;background:#1a1a2e;color:#fff;font-size:16px;min-width:0;pointer-events:auto;touch-action:manipulation"></div>'
    +'<div id="gateRegFields"><div id="gateSqFields" style="display:none"><select id="gateSqQ" style="width:100%;padding:10px;border-radius:8px;border:1px solid #444;background:#1a1a2e;color:#fff;font-size:14px;margin-bottom:8px;box-sizing:border-box"><option value="">选择密保问题（注册必填，找回密码用）</option><option>我母亲的名字是？</option><option>我出生的城市是？</option><option>我的第一只宠物叫什么？</option><option>我最喜欢的一本书是？</option><option>我的小学叫什么名字？</option></select><input id="gateSqA" maxlength="100" placeholder="密保答案（注册必填）" style="width:100%;padding:10px;border-radius:8px;border:1px solid #444;background:#1a1a2e;color:#fff;font-size:14px;margin-bottom:8px;box-sizing:border-box"></div>'
    +'<div id="gateBdayRow" style="display:none"><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span style="color:#999;font-size:13px">生日</span><input id="gateBday" type="date" style="flex:1;padding:10px;border-radius:8px;border:1px solid #444;background:#1a1a2e;color:#fff;font-size:14px;min-width:0"></div></div></div>'
    +'<div style="display:flex;gap:8px"><button id="gateLogin" style="flex:1;padding:12px;border:none;border-radius:8px;background:linear-gradient(135deg,#e8c468,#c9962e);color:#1a1a2e;font-size:15px;font-weight:bold;cursor:pointer">登录</button><button id="gateReg" style="flex:1;padding:10px;border:1px solid #555;border-radius:8px;background:#222;color:#fff;font-size:14px;cursor:pointer">注册</button></div>'
@@ -371,7 +371,7 @@ button,.btn,[data-a],[data-mx],.tab,.chip{transition:transform .06s ease,filter 
    +'<div id="gateY8" style="'+(y8?'':'display:none')+'"><button id="gateY8Login" style="width:100%;padding:12px;border:none;border-radius:8px;background:linear-gradient(135deg,#e8c468,#c9962e);color:#1a1a2e;font-size:15px;font-weight:bold;cursor:pointer">Login with Y8</button><div id="gateY8Msg" style="color:#e88;font-size:13px;margin-top:12px;min-height:18px"></div></div></div>';
   document.body.appendChild(g);
   window.__bootAct=function(a){window.__bootPending=a;var m=document.getElementById('gateMsg');if(m)m.textContent='加载中…';};
-  ['gateLogin','gateReg','gateGuest'].forEach(function(id){var el=document.getElementById(id);if(el)el.onclick=function(){window.__bootAct(id);};});
+  ['gateLogin','gateReg','gateGuest'].forEach(function(id){var el=document.getElementById(id);if(el)el.onclick=function(){window.__bootAct(id);};});['gateU','gateP'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener('click',function(){el.focus();});});
  }catch(e){}
 })();
 </script>
@@ -383,7 +383,7 @@ button,.btn,[data-a],[data-mx],.tab,.chip{transition:transform .06s ease,filter 
 <div id="meritLine" style="display:none;margin:2px 10px 4px;padding:5px 10px;border-radius:6px;background:rgba(200,80,80,.13);color:#ffb3b3;font-size:12px;text-align:center"></div>
 <header>
   <div class="top">
-    <h1 id="title">逍遥修仙 <a href="novel.html" style="text-decoration:none"><small style="font-size:10px;color:#666">v1872</small></a><span id="skyTitle" style="display:none;font-size:11px;font-weight:normal;color:#a9c3ff;margin-left:6px"></span><span id="qiTitle" style="font-size:11px;font-weight:normal;color:#9fd8a9;margin-left:6px"><span style="position:relative;display:inline-block"><span id="qiNum" style="position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-size:9px;line-height:1;font-weight:bold;color:#dfffe3"></span>🌫️ 灵气</span></span></h1>
+    <h1 id="title">逍遥修仙 <a href="novel.html" style="text-decoration:none"><small style="font-size:10px;color:#666">v1873</small></a><span id="skyTitle" style="display:none;font-size:11px;font-weight:normal;color:#a9c3ff;margin-left:6px"></span><span id="qiTitle" style="font-size:11px;font-weight:normal;color:#9fd8a9;margin-left:6px"><span style="position:relative;display:inline-block"><span id="qiNum" style="position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-size:9px;line-height:1;font-weight:bold;color:#dfffe3"></span>🌫️ 灵气</span></span></h1>
     <span class="lvl"><span id="lv">凡人 Lv.1</span></span>
     <button class="icon-btn" id="menuBtn">☰</button>
   </div>
@@ -445,8 +445,8 @@ if(file)document.write('<script src="'+file+'" charset="utf-8"><\/script>');})()
 <!-- ===================== 界面 ===================== -->
 <script src="main.js?h=259a4d5b3f" defer charset="utf-8" onerror="window.__loadErr=1"></script>
 
-<script src="tail.js?h=87f17f01f5" defer charset="utf-8" onerror="window.__loadErr=1"></script>
-<div id="loadRetry" style="display:none;position:fixed;inset:0;background:rgba(10,10,20,.93);z-index:99999;align-items:center;justify-content:center;flex-direction:column;color:#eee;font-size:16px;padding:24px;text-align:center">
+<script src="tail.js?h=94be635c14" defer charset="utf-8" onerror="window.__loadErr=1"></script>
+<div id="loadRetry" style="display:none;position:fixed;inset:0;background:rgba(10,10,20,.93);z-index:99998;align-items:center;justify-content:center;flex-direction:column;color:#eee;font-size:16px;padding:24px;text-align:center">
 <div>游戏加载不完整，可能网络波动截断了文件。</div>
 <button onclick="location.reload()" style="margin-top:16px;font-size:17px;padding:10px 28px;border-radius:8px;border:0;background:#c9a227;color:#111">点此重新加载</button>
 </div>
@@ -459,7 +459,7 @@ if(file)document.write('<script src="'+file+'" charset="utf-8"><\/script>');})()
       if (d) d.style.display = 'flex';
     }
   }
-  window.addEventListener('error', function(){ setTimeout(chk, 300); }, true);
+  window.addEventListener('error', function(){ if (window.__loadErr) setTimeout(chk, 300); }, true);
   window.addEventListener('load', function(){ setTimeout(chk, 1500); });
   setTimeout(chk, 6000);
   try { if ('serviceWorker' in navigator && /(^|\.)feyelo\.com$/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(function(){}); } catch(_){}
