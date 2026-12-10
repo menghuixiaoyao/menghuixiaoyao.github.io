@@ -8,12 +8,18 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#16131f">
 <style>html,body{background:#16131f;color:#ece6d8}</style>
+<link rel="preconnect" href="https://mhxy-game-api.yexiong262310.workers.dev">
+<link rel="preload" as="script" href="i18n.js?h=4e7bd12224">
+<link rel="preload" as="script" href="core.js?h=0aea0f3e52">
+<link rel="preload" as="script" href="main.js?h=259a4d5b3f">
+<link rel="preload" as="script" href="tail.js?h=b1b9d6645a">
+<script>(function(){try{var nl=(navigator.language||'zh').toLowerCase();var auto=nl.indexOf('zh')===0?'zh':(nl.indexOf('ja')===0?'ja':(nl.indexOf('ko')===0?'ko':(nl.indexOf('es')===0?'es':'en')));var host=String(window.__MHXY_ENTRY_HOST__||location.hostname||'').toLowerCase();var entry=(host==='xyxx.feyelo.com'||host==='129.203.162.50'||/^xy[2-5]\.feyelo\.com$/.test(host))?'zh':((host==='game.feyelo.com'||host==='menghuixiaoyao.github.io'||/^game[2-5]\.feyelo\.com$/.test(host))?'en':null);var lang=localStorage.getItem('mhxy_lang')||entry||auto;var file={en:'i18n-dict.js?h=d385b69ca0',ja:'i18n-dict-ja.js?h=3d2719a2c6',jaw:'i18n-dict-jaw.js?h=1c4860fc59',ko:'i18n-dict-ko.js?h=4799f639db',kow:'i18n-dict-kow.js?h=68efd6f81a',es:'i18n-dict-es.js?h=60a9d68bc5'}[lang];if(file){var l=document.createElement('link');l.rel='preload';l.as='script';l.href=file;document.head.appendChild(l);}}catch(e){}})();</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?h=8419b156c2">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?h=ca0463c7dc">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?h=b241fcde35">
 <link rel="manifest" href="manifest.webmanifest?h=efb6df8c16">
 <script>
-window.__APP_VER = 1869;
+window.__APP_VER = 1870;
 (function () {
   var FLAG = 'mhxy_ver_reload';
   var NOTE = 'mhxy_ver_note';
@@ -44,7 +50,7 @@ window.__APP_VER = 1869;
   try {
     if (typeof fetch !== 'function') return;
     try { var _vc = +(localStorage.getItem('mhxy_ver_check') || 0); if (Date.now() - _vc < 300000) return; localStorage.setItem('mhxy_ver_check', String(Date.now())); } catch (_) {}
-    fetch('index.html?_v=' + Date.now(), { cache: 'no-store' }).then(function (r) {
+    var _go=function(){ fetch('index.html?_v=' + Date.now(), { cache: 'no-store' }).then(function (r) {
       return r.text();
     }).then(function (t) {
       var live = liveVer(t);
@@ -64,7 +70,8 @@ window.__APP_VER = 1869;
           try { location.replace(u); } catch (_) {}
         }, 300);
       });
-    }).catch(function () {});
+    }).catch(function () {}); };
+    if (document.readyState === 'complete') setTimeout(_go, 2500); else window.addEventListener('load', function(){ setTimeout(_go, 2500); });
   } catch (_) {}
 })();
 </script>
@@ -333,12 +340,9 @@ button,.btn,[data-a],[data-mx],.tab,.chip{transition:transform .06s ease,filter 
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://aired.sh/og/OkTUNjS697" />
-<link rel="preload" as="script" href="i18n.js?h=4e7bd12224">
-<link rel="preload" as="script" href="core.js?h=0aea0f3e52">
-<link rel="preload" as="script" href="main.js?h=259a4d5b3f">
-<link rel="preload" as="script" href="tail.js?h=b1b9d6645a">
 </head>
 <body>
+<div id="bootSplash" style="position:fixed;inset:0;z-index:99990;background:#16131f;color:#e8c468;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px"><div style="font-size:42px">🌙</div><div style="font-size:22px;letter-spacing:2px">逍遥修仙</div><div style="color:#999;font-size:13px">加载中…</div></div>
 <div id="bcBanner"></div>
 <button id="encBanner" data-encopen="1" style="display:none;width:calc(100% - 20px);margin:6px 10px;padding:9px 12px;border:1px solid #b8860b;border-radius:8px;background:rgba(184,134,11,.15);color:#ffd75e;font-size:13px;text-align:center;cursor:pointer">🌀 奇遇降临 · 点我处理</button>
   <button id="dreamBanner" data-dreamopen="1" style="display:none;width:calc(100% - 20px);margin:6px 10px;padding:9px 12px;border:1px solid #6a5acd;border-radius:8px;background:rgba(106,90,205,.15);color:#c9bfff;font-size:13px;text-align:center;cursor:pointer">🌙 昨夜有梦 · 点我入梦</button>
@@ -347,7 +351,7 @@ button,.btn,[data-a],[data-mx],.tab,.chip{transition:transform .06s ease,filter 
 <div id="meritLine" style="display:none;margin:2px 10px 4px;padding:5px 10px;border-radius:6px;background:rgba(200,80,80,.13);color:#ffb3b3;font-size:12px;text-align:center"></div>
 <header>
   <div class="top">
-    <h1 id="title">逍遥修仙 <a href="novel.html" style="text-decoration:none"><small style="font-size:10px;color:#666">v1869</small></a><span id="skyTitle" style="display:none;font-size:11px;font-weight:normal;color:#a9c3ff;margin-left:6px"></span><span id="qiTitle" style="font-size:11px;font-weight:normal;color:#9fd8a9;margin-left:6px"><span style="position:relative;display:inline-block"><span id="qiNum" style="position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-size:9px;line-height:1;font-weight:bold;color:#dfffe3"></span>🌫️ 灵气</span></span></h1>
+    <h1 id="title">逍遥修仙 <a href="novel.html" style="text-decoration:none"><small style="font-size:10px;color:#666">v1870</small></a><span id="skyTitle" style="display:none;font-size:11px;font-weight:normal;color:#a9c3ff;margin-left:6px"></span><span id="qiTitle" style="font-size:11px;font-weight:normal;color:#9fd8a9;margin-left:6px"><span style="position:relative;display:inline-block"><span id="qiNum" style="position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-size:9px;line-height:1;font-weight:bold;color:#dfffe3"></span>🌫️ 灵气</span></span></h1>
     <span class="lvl"><span id="lv">凡人 Lv.1</span></span>
     <button class="icon-btn" id="menuBtn">☰</button>
   </div>
@@ -386,7 +390,7 @@ button,.btn,[data-a],[data-mx],.tab,.chip{transition:transform .06s ease,filter 
     <div id="msgFilterPop" style="display:none;position:absolute;right:8px;top:120px;z-index:60;background:#1a1a2e;border:1px solid #444;border-radius:8px;padding:8px;box-shadow:0 2px 12px rgba(0,0,0,0.5)"></div>
   </div>
   <div style="display:flex;gap:6px;margin-bottom:6px;align-items:center;justify-content:flex-start"><button class="icon-btn" data-a="mail" style="font-size:16px" title="邮箱">📬<span id="mailMainCount"></span></button><span id="rpMainBtns" style="display:inline-flex;gap:6px;flex-wrap:nowrap;white-space:nowrap"></span></div>
-  <div id="fenshenRow" style="display:flex;justify-content:flex-start;align-items:center;width:100%;margin-bottom:2px;position:relative;min-height:0px"><button class="icon-btn" id="hiddenMapBtn" style="font-size:16px;padding:4px 8px" onclick="window._hiddenMapBtn()"><img src="icon-512.png?h=3d3d7cb3ef" decoding="async" fetchpriority="low" style="width:20px;height:20px;object-fit:cover;border-radius:4px;display:block"></button><button class="icon-btn" id="fenshenBtn" style="font-size:16px;width:36px;height:28px;box-sizing:border-box;padding:4px 10px;display:inline-flex;align-items:center;justify-content:center" title="元神出窍" onclick="window._fenshenBtn()">👥</button><button class="icon-btn" id="teamStatusBtn" style="font-size:16px;width:36px;height:28px;box-sizing:border-box;padding:4px 10px;display:inline-flex;align-items:center;justify-content:center" title="组队" onclick="window.teamPanel()">👥</button><button class="btn" id="specMainBtn" style="display:none;padding:3px 7px;font-size:11px;margin-left:6px;flex:none;position:relative;top:-6px" onclick="sheetSpectateList()">👀 观礼</button></div> <!-- v1615 Ye 定：邮箱移到齿轮下方 -->
+  <div id="fenshenRow" style="display:flex;justify-content:flex-start;align-items:center;width:100%;margin-bottom:2px;position:relative;min-height:0px"><button class="icon-btn" id="hiddenMapBtn" style="font-size:16px;padding:4px 8px" onclick="window._hiddenMapBtn()"><img src="icon-512.webp?h=f5d6ecbae0" decoding="async" fetchpriority="low" style="width:20px;height:20px;object-fit:cover;border-radius:4px;display:block"></button><button class="icon-btn" id="fenshenBtn" style="font-size:16px;width:36px;height:28px;box-sizing:border-box;padding:4px 10px;display:inline-flex;align-items:center;justify-content:center" title="元神出窍" onclick="window._fenshenBtn()">👥</button><button class="icon-btn" id="teamStatusBtn" style="font-size:16px;width:36px;height:28px;box-sizing:border-box;padding:4px 10px;display:inline-flex;align-items:center;justify-content:center" title="组队" onclick="window.teamPanel()">👥</button><button class="btn" id="specMainBtn" style="display:none;padding:3px 7px;font-size:11px;margin-left:6px;flex:none;position:relative;top:-6px" onclick="sheetSpectateList()">👀 观礼</button></div> <!-- v1615 Ye 定：邮箱移到齿轮下方 -->
   <div id="mapGrid" style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;max-width:640px;margin:32px auto 0"> <!-- v505 再缩小 --></div>
 </div>
 <main id="log" style="display:none"></main> <!-- v313 隐藏小日志条，只留地图+📜 -->
@@ -417,6 +421,7 @@ if(file)document.write('<script src="'+file+'" charset="utf-8"><\/script>');})()
 <script>
 (function(){
   function chk(){
+    if (!window.__loadErr && window.__ok_core && window.__ok_main && window.__ok_tail) { var sp=document.getElementById('bootSplash'); if (sp) sp.remove(); return; }
     if (window.__loadErr || !window.__ok_core || !window.__ok_main || !window.__ok_tail) {
       var d = document.getElementById('loadRetry');
       if (d) d.style.display = 'flex';
@@ -425,6 +430,7 @@ if(file)document.write('<script src="'+file+'" charset="utf-8"><\/script>');})()
   window.addEventListener('error', function(){ setTimeout(chk, 300); }, true);
   window.addEventListener('load', function(){ setTimeout(chk, 1500); });
   setTimeout(chk, 6000);
+  try { if ('serviceWorker' in navigator && /(^|\.)feyelo\.com$/.test(location.hostname)) window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); } catch(_){}
 })();
 </script>
 <script>
