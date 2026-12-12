@@ -10,15 +10,16 @@
 <style>html,body{background:#16131f;color:#ece6d8}</style>
 <link rel="preconnect" href="https://mhxy-game-api.yexiong262310.workers.dev">
 <link rel="preload" as="script" fetchpriority="low" href="i18n.js?h=4e7bd12224">
-<link rel="preload" as="script" fetchpriority="low" href="core.js?h=bc49e5a1a4">
-<link rel="preload" as="script" fetchpriority="low" href="main.js?h=99e7a10c82">
+<link rel="preload" as="script" fetchpriority="low" href="core.js?h=c9053470d2">
+<link rel="preload" as="script" fetchpriority="low" href="main.js?h=a9938e8098">
 <link rel="preload" as="script" fetchpriority="low" href="tail.js?h=1f15016721">
 <script>(function(){try{var nl=(navigator.language||'zh').toLowerCase();var auto=nl.indexOf('zh')===0?'zh':(nl.indexOf('ja')===0?'ja':(nl.indexOf('ko')===0?'ko':(nl.indexOf('es')===0?'es':'en')));var host=String(window.__MHXY_ENTRY_HOST__||location.hostname||'').toLowerCase();var entry=(host==='xyxx.feyelo.com'||host==='129.203.162.50'||/^xy[2-5]\.feyelo\.com$/.test(host))?'zh':((host==='game.feyelo.com'||host==='menghuixiaoyao.github.io'||/^game[2-5]\.feyelo\.com$/.test(host))?'en':null);var lang=localStorage.getItem('mhxy_lang')||entry||auto;var file={en:'i18n-dict.js?h=d385b69ca0',ja:'i18n-dict-ja.js?h=3d2719a2c6',jaw:'i18n-dict-jaw.js?h=1c4860fc59',ko:'i18n-dict-ko.js?h=4799f639db',kow:'i18n-dict-kow.js?h=68efd6f81a',es:'i18n-dict-es.js?h=60a9d68bc5'}[lang];if(file){var l=document.createElement('link');l.rel='preload';l.as='script';l.href=file;document.head.appendChild(l);}}catch(e){}})();</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?h=8419b156c2">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?h=b241fcde35">
 <link rel="manifest" href="manifest.webmanifest?h=efb6df8c16">
 <script>
-window.__APP_VER = 1876;
+window.__APP_VER = 1878;
+try{ if('serviceWorker' in navigator && /(^|\.)feyelo\.com$/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(function(){}); }catch(_){} // v1878-speed SW 提前注册，首访即开始缓存
 (function () {
   var FLAG = 'mhxy_ver_reload';
   var NOTE = 'mhxy_ver_note';
@@ -39,7 +40,7 @@ window.__APP_VER = 1876;
     try {
       if (window.caches && caches.keys) {
         caches.keys().then(function (ks) {
-          return Promise.all(ks.map(function (k) { return k==='mhxy-dict-v1'?null:caches.delete(k); }));
+          return Promise.all(ks.map(function (k) { return (k==='mhxy-dict-v1'||k==='mhxy-assets-v1')?null:caches.delete(k); })); // v1878-speed 版本切换只清页面缓存，哈希资源与词典保留
         }).then(function () { done(); }).catch(function () { done(); });
         return;
       }
@@ -343,6 +344,15 @@ button,.btn,[data-a],[data-mx],.tab,.chip{transition:transform .06s ease,filter 
 <body>
 <div id="bootSplash" style="position:fixed;inset:0;z-index:99990;pointer-events:none;background:#16131f;color:#e8c468;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px"><div style="font-size:42px">🌙</div><div style="font-size:22px;letter-spacing:2px">逍遥修仙</div><div style="color:#999;font-size:13px">加载中…</div></div>
 <script>
+(function(){ try{
+  window.__bootStep=function(t){ var p=document.getElementById('bootPill'); if(p) p.textContent=t; };
+  if(!localStorage.getItem('mhxy_token')) return;
+  var sp=document.getElementById('bootSplash');
+  if(sp){ sp.style.background='transparent'; sp.style.justifyContent='flex-end'; sp.style.paddingBottom='18px'; sp.innerHTML='<div id="bootPill" style="background:rgba(20,16,32,.85);border:1px solid #3a3350;border-radius:999px;padding:6px 14px;font-size:13px;color:#e8c468">正在进入游戏…</div>'; }
+  try{ var raw=localStorage.getItem('fushengwendao_save_v1'); if(raw){ var sv=JSON.parse(raw); var lv=document.getElementById('lv'); if(lv) lv.textContent='Lv.'+(((sv.realm|0)*10)+(sv.level|0)); var a=sv.attrs||{}; var peak=Math.max(Math.floor(+sv.vitPeak||0),(a.str|0)+(a.def|0)+(a.vit|0)); var hpMax=peak*5; var hpFull=((a.str|0)+(a.def|0)+(a.vit|0))*5; var hp=sv.hpCur!=null?Math.max(0,Math.min(hpMax,Math.floor(sv.hpCur))):hpFull; var fmt=function(n){ n=Math.floor(n); return n>=10000?(Math.floor(n/100)/10)+'k':''+n; }; var hb=document.getElementById('hpBar'), ht=document.getElementById('hpTxt'); if(hb) hb.style.width=(hpMax>0?Math.max(0,Math.min(100,hp/hpMax*100)):0)+'%'; if(ht) ht.textContent='生命 '+fmt(hp)+'/'+fmt(hpMax); } }catch(_){}
+}catch(e){} })();
+</script>
+<script>
 (function(){
  try{
   if(localStorage.getItem('mhxy_token'))return;
@@ -383,7 +393,7 @@ button,.btn,[data-a],[data-mx],.tab,.chip{transition:transform .06s ease,filter 
 <div id="meritLine" style="display:none;margin:2px 10px 4px;padding:5px 10px;border-radius:6px;background:rgba(200,80,80,.13);color:#ffb3b3;font-size:12px;text-align:center"></div>
 <header>
   <div class="top">
-    <h1 id="title">逍遥修仙 <a href="novel.html" style="text-decoration:none"><small style="font-size:10px;color:#666">v1876</small></a><span id="skyTitle" style="display:none;font-size:11px;font-weight:normal;color:#a9c3ff;margin-left:6px"></span><span id="qiTitle" style="font-size:11px;font-weight:normal;color:#9fd8a9;margin-left:6px"><span style="position:relative;display:inline-block"><span id="qiNum" style="position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-size:9px;line-height:1;font-weight:bold;color:#dfffe3"></span>🌫️ 灵气</span></span></h1>
+    <h1 id="title">逍遥修仙 <a href="novel.html" style="text-decoration:none"><small style="font-size:10px;color:#666">v1878</small></a><span id="skyTitle" style="display:none;font-size:11px;font-weight:normal;color:#a9c3ff;margin-left:6px"></span><span id="qiTitle" style="font-size:11px;font-weight:normal;color:#9fd8a9;margin-left:6px"><span style="position:relative;display:inline-block"><span id="qiNum" style="position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-size:9px;line-height:1;font-weight:bold;color:#dfffe3"></span>🌫️ 灵气</span></span></h1>
     <span class="lvl"><span id="lv">凡人 Lv.1</span></span>
     <button class="icon-btn" id="menuBtn">☰</button>
   </div>
@@ -440,12 +450,13 @@ var file={en:'i18n-dict.js?h=d385b69ca0',ja:'i18n-dict-ja.js?h=3d2719a2c6',jaw:'
 if(file)document.write('<script src="'+file+'" charset="utf-8"><\/script>');})();
 </script>
 <script src="i18n.js?h=4e7bd12224" defer charset="utf-8"></script>
-<script id="core" src="core.js?h=bc49e5a1a4" defer charset="utf-8" onerror="window.__loadErr=1"></script>
+<script id="core" src="core.js?h=c9053470d2" defer charset="utf-8" onload="window.__bootStep&&window.__bootStep('核心已加载…')" onerror="window.__loadErr=1"></script>
 
 <!-- ===================== 界面 ===================== -->
-<script src="main.js?h=99e7a10c82" defer charset="utf-8" onerror="window.__loadErr=1"></script>
+<script src="main.js?h=a9938e8098" defer charset="utf-8" onload="window.__bootStep&&window.__bootStep('界面加载中…')" onerror="window.__loadErr=1"></script>
+<script src="main-data.js?h=62c8ab32a3" defer charset="utf-8"></script>
 
-<script src="tail.js?h=1f15016721" defer charset="utf-8" onerror="window.__loadErr=1"></script>
+<script src="tail.js?h=1f15016721" defer charset="utf-8" onload="window.__bootStep&&window.__bootStep('正在进入…')" onerror="window.__loadErr=1"></script>
 <div id="loadRetry" style="display:none;position:fixed;inset:0;background:rgba(10,10,20,.93);z-index:99998;align-items:center;justify-content:center;flex-direction:column;color:#eee;font-size:16px;padding:24px;text-align:center">
 <div>游戏加载不完整，可能网络波动截断了文件。</div>
 <button onclick="location.reload()" style="margin-top:16px;font-size:17px;padding:10px 28px;border-radius:8px;border:0;background:#c9a227;color:#111">点此重新加载</button>
@@ -461,6 +472,7 @@ if(file)document.write('<script src="'+file+'" charset="utf-8"><\/script>');})()
   }
   window.addEventListener('error', function(){ if (window.__loadErr) setTimeout(chk, 300); }, true);
   window.addEventListener('load', function(){ setTimeout(chk, 1500); });
+  var _bootPoll=setInterval(function(){ if(window.__ok_core&&window.__ok_main&&window.__ok_tail){ clearInterval(_bootPoll); var sp=document.getElementById('bootSplash'); if(sp) sp.remove(); } },400);
   setTimeout(chk, 6000);
   try { if ('serviceWorker' in navigator && /(^|\.)feyelo\.com$/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(function(){}); } catch(_){}
 })();
