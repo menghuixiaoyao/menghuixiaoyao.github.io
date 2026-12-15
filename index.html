@@ -4,21 +4,22 @@
 <meta charset="UTF-8">
 <script>if(location.protocol==="http:"&&/(^|\.)feyelo\.com$/.test(location.hostname))location.replace("https://"+location.host+location.pathname+location.search+location.hash);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<script>(function(){try{if(new URLSearchParams(location.search).get('portal')==='y8'){document.documentElement.classList.add('y8-portal');document.documentElement.lang='en';window.__y8PortalMode=true;}}catch(e){}})();</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#16131f">
 <style>html,body{background:#16131f;color:#ece6d8}</style>
 <link rel="preconnect" href="https://mhxy-game-api.yexiong262310.workers.dev">
-<link rel="preload" as="script" fetchpriority="low" href="i18n.js?h=4e7bd12224">
+<link rel="preload" as="script" fetchpriority="low" href="i18n.js?h=122a2997c9">
 <link rel="preload" as="script" fetchpriority="low" href="core.js?h=9b0b4d5891">
 <link rel="preload" as="script" fetchpriority="low" href="main.js?h=2d779ca69d">
-<link rel="preload" as="script" fetchpriority="low" href="tail.js?h=c0cfb6ca22">
-<script>(function(){try{var nl=(navigator.language||'zh').toLowerCase();var auto=nl.indexOf('zh')===0?'zh':(nl.indexOf('ja')===0?'ja':(nl.indexOf('ko')===0?'ko':(nl.indexOf('es')===0?'es':'en')));var host=String(window.__MHXY_ENTRY_HOST__||location.hostname||'').toLowerCase();var entry=(host==='xyxx.feyelo.com'||host==='129.203.162.50'||/^xy[2-5]\.feyelo\.com$/.test(host))?'zh':((host==='game.feyelo.com'||host==='menghuixiaoyao.github.io'||/^game[2-5]\.feyelo\.com$/.test(host))?'en':null);var lang=localStorage.getItem('mhxy_lang')||entry||auto;var file={en:'i18n-dict.js?h=dc6a71a910',ja:'i18n-dict-ja.js?h=729376d748',jaw:'i18n-dict-jaw.js?h=acaf4d6c26',ko:'i18n-dict-ko.js?h=76eca70a06',kow:'i18n-dict-kow.js?h=10ed5cc016',es:'i18n-dict-es.js?h=67dad0b66c'}[lang];if(file){var l=document.createElement('link');l.rel='preload';l.as='script';l.href=file;document.head.appendChild(l);}}catch(e){}})();</script>
+<link rel="preload" as="script" fetchpriority="low" href="tail.js?h=c625644744">
+<script>(function(){try{var nl=(navigator.language||'zh').toLowerCase();var auto=nl.indexOf('zh')===0?'zh':(nl.indexOf('ja')===0?'ja':(nl.indexOf('ko')===0?'ko':(nl.indexOf('es')===0?'es':'en')));var host=String(window.__MHXY_ENTRY_HOST__||location.hostname||'').toLowerCase();var entry=(new URLSearchParams(location.search).get('portal')==='y8')?'en':((host==='xyxx.feyelo.com'||host==='129.203.162.50'||/^xy[2-5]\.feyelo\.com$/.test(host))?'zh':((host==='game.feyelo.com'||host==='menghuixiaoyao.github.io'||/^game[2-5]\.feyelo\.com$/.test(host))?'en':null));var lang=localStorage.getItem('mhxy_lang')||entry||auto;var file={en:'i18n-dict.js?h=513fe70c59',ja:'i18n-dict-ja.js?h=729376d748',jaw:'i18n-dict-jaw.js?h=acaf4d6c26',ko:'i18n-dict-ko.js?h=76eca70a06',kow:'i18n-dict-kow.js?h=10ed5cc016',es:'i18n-dict-es.js?h=67dad0b66c'}[lang];if(file){var l=document.createElement('link');l.rel='preload';l.as='script';l.href=file;document.head.appendChild(l);}}catch(e){}})();</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?h=8419b156c2">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?h=b241fcde35">
 <link rel="manifest" href="manifest.webmanifest?h=efb6df8c16">
 <script>
-window.__APP_VER = 1884;
+window.__APP_VER = 1885;
 try{ if('serviceWorker' in navigator && /(^|\.)feyelo\.com$/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(function(){}); }catch(_){} // v1878-speed SW 提前注册，首访即开始缓存
 (function () {
   var FLAG = 'mhxy_ver_reload';
@@ -90,6 +91,16 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--text);
 body{display:flex;flex-direction:column;height:100vh;height:100dvh;max-width:640px;margin:0 auto}
 @media (min-width:768px){html{zoom:1.12}body{max-width:960px}}
 @media (min-width:1200px){html{zoom:1.25}body{max-width:1240px}}
+html.y8-portal,html.y8-portal body{overflow:hidden;scrollbar-width:none}
+html.y8-portal::-webkit-scrollbar,html.y8-portal body::-webkit-scrollbar{display:none;width:0;height:0}
+html.y8-portal #log,html.y8-portal #sheet,html.y8-portal .cfmsgs{scrollbar-width:none}
+html.y8-portal #log::-webkit-scrollbar,html.y8-portal #sheet::-webkit-scrollbar,html.y8-portal .cfmsgs::-webkit-scrollbar{display:none;width:0;height:0}
+html.y8-portal{zoom:1}
+html.y8-portal body{max-width:960px;width:100%}
+#y8FsBtn{display:none}
+html.y8-portal #y8FsBtn{display:flex;position:fixed;right:10px;bottom:calc(10px + var(--safe-b));z-index:100002;width:40px;height:40px;border-radius:50%;align-items:center;justify-content:center;background:rgba(34,29,46,.85);border:1px solid var(--line);color:var(--gold);font-size:18px;cursor:pointer}
+@media (max-width:480px){.top h1{font-size:16px;letter-spacing:1px}.attr b{font-size:14px}.attr small{font-size:10px}header{padding-left:8px;padding-right:8px}.bars{gap:4px 6px}}
+@media (max-width:360px){.attrs{gap:3px}.top h1{font-size:15px}}
 button{font:inherit;color:inherit;border:none;cursor:pointer;touch-action:manipulation}
 button:disabled{opacity:.4;cursor:default}
 header{padding:calc(8px + var(--safe-t)) 12px 8px;background:linear-gradient(180deg,#2a2238,#1d1828);border-bottom:1px solid var(--line);flex:none}
@@ -343,6 +354,7 @@ button,.btn,[data-a],[data-mx],.tab,.chip{transition:transform .06s ease,filter 
 </head>
 <body>
 <div id="bootSplash" style="position:fixed;inset:0;z-index:99990;pointer-events:none;background:#16131f;color:#e8c468;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px"><div style="font-size:42px">🌙</div><div style="font-size:22px;letter-spacing:2px">逍遥修仙</div><div style="color:#999;font-size:13px">加载中…</div></div>
+<script>(function(){try{if(window.__y8PortalMode){var sp=document.getElementById('bootSplash');if(sp&&sp.children[1]){sp.children[1].textContent='Xiaoyao Immortal';sp.children[2].textContent='Loading…';}}}catch(e){}})();</script>
 <script>
 (function(){ try{
   window.__bootStep=function(t){ var p=document.getElementById('bootPill'); if(p) p.textContent=t; };
@@ -364,12 +376,13 @@ button,.btn,[data-a],[data-mx],.tab,.chip{transition:transform .06s ease,filter 
   lh+='</div>';
   var g=document.createElement('div');g.id='loginGate';g.setAttribute('data-boot','1');
   g.style.cssText='position:fixed;inset:0;z-index:100001;background:#0f0f1a;display:flex;align-items:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:20px;box-sizing:border-box';
+  var gt=y8?['Xiaoyao Immortal','A fantasy text game of magic and swords, grown over a lifetime','Idle. Reborn into a world of swords and sorcery. Forge your own spells. Trade freely by your own rules. Build a realm of your own','Players can help design and build their own world']:['逍遥修仙','魔法与剑的奇幻养成文字游戏','放置.穿越修仙 自创功法.规则自由交易.打造你自己的修仙世界','玩家可以参与设计打造自己的修仙世界'];
   g.innerHTML='<div style="width:100%;max-width:340px;text-align:center;margin:auto;flex-shrink:0">'
    +'<div style="font-size:42px;margin-bottom:8px">🌙</div>'
-   +'<h2 style="color:#e8c468;margin:0 0 6px;font-size:22px">逍遥修仙</h2>'
-   +'<div style="color:#cbb26a;font-size:14px;margin-bottom:6px">魔法与剑的奇幻养成文字游戏</div>'
-   +'<div style="color:#999;font-size:12px;line-height:1.6;margin-bottom:6px">放置.穿越修仙 自创功法.规则自由交易.打造你自己的修仙世界</div>'
-   +'<div style="color:#999;font-size:12px;line-height:1.6;margin-bottom:16px">玩家可以参与设计打造自己的修仙世界</div>'
+   +'<h2 style="color:#e8c468;margin:0 0 6px;font-size:22px">'+gt[0]+'</h2>'
+   +'<div style="color:#cbb26a;font-size:14px;margin-bottom:6px">'+gt[1]+'</div>'
+   +'<div style="color:#999;font-size:12px;line-height:1.6;margin-bottom:6px">'+gt[2]+'</div>'
+   +'<div style="color:#999;font-size:12px;line-height:1.6;margin-bottom:16px">'+gt[3]+'</div>'
    +'<div id="gateLangBlock"><div style="margin-bottom:4px;color:#e8c468;font-size:13px">🌐 语言 / Language</div><div style="margin-bottom:16px">'+lh+'</div></div>'
    +'<div id="gateAuth" style="display:'+(lang&&!y8?'':'none')+'">'
    +'<div style="display:flex;gap:8px;margin-bottom:8px"><input id="gateU" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" maxlength="16" placeholder="用户名(3-16位)" style="flex:1;padding:10px;border-radius:8px;border:1px solid #444;background:#1a1a2e;color:#fff;font-size:16px;min-width:0;pointer-events:auto;touch-action:manipulation"><input id="gateP" type="password" autocomplete="current-password" maxlength="128" placeholder="密码(≥6位)" style="flex:1;padding:10px;border-radius:8px;border:1px solid #444;background:#1a1a2e;color:#fff;font-size:16px;min-width:0;pointer-events:auto;touch-action:manipulation"></div>'
@@ -393,7 +406,7 @@ button,.btn,[data-a],[data-mx],.tab,.chip{transition:transform .06s ease,filter 
 <div id="meritLine" style="display:none;margin:2px 10px 4px;padding:5px 10px;border-radius:6px;background:rgba(200,80,80,.13);color:#ffb3b3;font-size:12px;text-align:center"></div>
 <header>
   <div class="top">
-    <h1 id="title">逍遥修仙 <a href="novel.html" style="text-decoration:none"><small style="font-size:10px;color:#666">v1884</small></a><span id="skyTitle" style="display:none;font-size:11px;font-weight:normal;color:#a9c3ff;margin-left:6px"></span><span id="qiTitle" style="font-size:11px;font-weight:normal;color:#9fd8a9;margin-left:6px"><span style="position:relative;display:inline-block"><span id="qiNum" style="position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-size:9px;line-height:1;font-weight:bold;color:#dfffe3"></span>🌫️ 灵气</span></span></h1>
+    <h1 id="title">逍遥修仙 <a href="novel.html" style="text-decoration:none"><small style="font-size:10px;color:#666">v1885</small></a><span id="skyTitle" style="display:none;font-size:11px;font-weight:normal;color:#a9c3ff;margin-left:6px"></span><span id="qiTitle" style="font-size:11px;font-weight:normal;color:#9fd8a9;margin-left:6px"><span style="position:relative;display:inline-block"><span id="qiNum" style="position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-size:9px;line-height:1;font-weight:bold;color:#dfffe3"></span>🌫️ 灵气</span></span></h1>
     <span class="lvl"><span id="lv">凡人 Lv.1</span></span>
     <button class="icon-btn" id="menuBtn">☰</button>
   </div>
@@ -445,18 +458,18 @@ button,.btn,[data-a],[data-mx],.tab,.chip{transition:transform .06s ease,filter 
 
 <!-- ===================== 核心逻辑（无 DOM 依赖，可在 Node 中测试） ===================== -->
 <script>
-(function(){var lang='zh';try{var nl=(navigator.language||'zh').toLowerCase();var auto=nl.indexOf('zh')===0?'zh':(nl.indexOf('ja')===0?'ja':(nl.indexOf('ko')===0?'ko':(nl.indexOf('es')===0?'es':'en')));var host=String(window.__MHXY_ENTRY_HOST__||location.hostname||'').toLowerCase();var entry=(host==='xyxx.feyelo.com'||host==='129.203.162.50'||/^xy[2-5]\.feyelo\.com$/.test(host))?'zh':((host==='game.feyelo.com'||host==='menghuixiaoyao.github.io'||/^game[2-5]\.feyelo\.com$/.test(host))?'en':null);lang=localStorage.getItem('mhxy_lang')||entry||auto;}catch(e){}
-var file={en:'i18n-dict.js?h=dc6a71a910',ja:'i18n-dict-ja.js?h=729376d748',jaw:'i18n-dict-jaw.js?h=acaf4d6c26',ko:'i18n-dict-ko.js?h=76eca70a06',kow:'i18n-dict-kow.js?h=10ed5cc016',es:'i18n-dict-es.js?h=67dad0b66c'}[lang];
+(function(){var lang='zh';try{var nl=(navigator.language||'zh').toLowerCase();var auto=nl.indexOf('zh')===0?'zh':(nl.indexOf('ja')===0?'ja':(nl.indexOf('ko')===0?'ko':(nl.indexOf('es')===0?'es':'en')));var host=String(window.__MHXY_ENTRY_HOST__||location.hostname||'').toLowerCase();var entry=(new URLSearchParams(location.search).get('portal')==='y8')?'en':((host==='xyxx.feyelo.com'||host==='129.203.162.50'||/^xy[2-5]\.feyelo\.com$/.test(host))?'zh':((host==='game.feyelo.com'||host==='menghuixiaoyao.github.io'||/^game[2-5]\.feyelo\.com$/.test(host))?'en':null));lang=localStorage.getItem('mhxy_lang')||entry||auto;}catch(e){}
+var file={en:'i18n-dict.js?h=513fe70c59',ja:'i18n-dict-ja.js?h=729376d748',jaw:'i18n-dict-jaw.js?h=acaf4d6c26',ko:'i18n-dict-ko.js?h=76eca70a06',kow:'i18n-dict-kow.js?h=10ed5cc016',es:'i18n-dict-es.js?h=67dad0b66c'}[lang];
 if(file)document.write('<script src="'+file+'" charset="utf-8"><\/script>');})();
 </script>
-<script src="i18n.js?h=4e7bd12224" defer charset="utf-8"></script>
+<script src="i18n.js?h=122a2997c9" defer charset="utf-8"></script>
 <script id="core" src="core.js?h=9b0b4d5891" defer charset="utf-8" onload="window.__bootStep&&window.__bootStep('核心已加载…')" onerror="window.__loadErr=1"></script>
 
 <!-- ===================== 界面 ===================== -->
 <script src="main.js?h=2d779ca69d" defer charset="utf-8" onload="window.__bootStep&&window.__bootStep('界面加载中…')" onerror="window.__loadErr=1"></script>
 <script src="main-data.js?h=62c8ab32a3" defer charset="utf-8"></script>
 
-<script src="tail.js?h=c0cfb6ca22" defer charset="utf-8" onload="window.__bootStep&&window.__bootStep('正在进入…')" onerror="window.__loadErr=1"></script>
+<script src="tail.js?h=c625644744" defer charset="utf-8" onload="window.__bootStep&&window.__bootStep('正在进入…')" onerror="window.__loadErr=1"></script>
 <div id="loadRetry" style="display:none;position:fixed;inset:0;background:rgba(10,10,20,.93);z-index:99998;align-items:center;justify-content:center;flex-direction:column;color:#eee;font-size:16px;padding:24px;text-align:center">
 <div>游戏加载不完整，可能网络波动截断了文件。</div>
 <button onclick="location.reload()" style="margin-top:16px;font-size:17px;padding:10px 28px;border-radius:8px;border:0;background:#c9a227;color:#111">点此重新加载</button>
@@ -480,5 +493,7 @@ if(file)document.write('<script src="'+file+'" charset="utf-8"><\/script>');})()
 <script>
 (function(){ function lock(){ var i=document.getElementById('cfInput'); if(i && i.tagName!=='INPUT'){ i.removeAttribute('readonly'); i.style.pointerEvents='none'; return; } if(i && document.activeElement!==i){ i.setAttribute('readonly','readonly'); i.style.pointerEvents='none'; } } new MutationObserver(lock).observe(document.body,{childList:true,subtree:true}); document.addEventListener('click',function(e){ var r=document.getElementById('chatInputRow'); var i=document.getElementById('cfInput'); if(r && i && i.tagName==='INPUT' && r.contains(e.target) && !e.target.hasAttribute('data-cfsend')){ i.style.pointerEvents='auto'; i.removeAttribute('readonly'); i.focus(); } },true); document.addEventListener('focusout',function(e){ if(e.target && e.target.id==='cfInput'){ e.target.setAttribute('readonly','readonly'); e.target.style.pointerEvents='none'; } },true); lock(); })();
 </script>
+<button id="y8FsBtn" title="Fullscreen" aria-label="Fullscreen">⛶</button>
+<script>(function(){try{var b=document.getElementById('y8FsBtn');if(b)b.onclick=function(){try{if(document.fullscreenElement){document.exitFullscreen();}else{document.documentElement.requestFullscreen();}}catch(e){}};}catch(e){}})();</script>
 </body>
 </html>
