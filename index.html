@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?h=b241fcde35">
 <link rel="manifest" href="manifest.webmanifest?h=efb6df8c16">
 <script>
-window.__APP_VER = 1901;
+window.__APP_VER = 1902;
 try{ if('serviceWorker' in navigator && /(^|\.)feyelo\.com$/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(function(){}); }catch(_){} // v1878-speed SW 提前注册，首访即开始缓存
 (function () {
   var FLAG = 'mhxy_ver_reload';
@@ -215,7 +215,7 @@ nav#actions.main .act .t{font-size:15px}
 #sheet h2{margin:0 0 4px;font-size:17px;color:var(--gold)}
 #sheet .hint{font-size:12.5px;color:var(--dim);margin-bottom:10px}
 .row{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
-.bagc .row{padding:4px 0;gap:6px}.bagc .btn{padding:4px 10px;font-size:12.5px;border-radius:7px}.bagc h3{margin:7px 0 1px;padding-bottom:2px}.bagc .hint{margin-bottom:5px}.bagc .lab small{font-size:11px}#sheet.bagopen{max-height:calc((100dvh - var(--headh,68px)) / var(--uizoom,1));background:rgba(34,29,46,.98)}#sheet.bagopen [data-close]{position:sticky;bottom:8px;z-index:5;background:#3a3350;box-shadow:0 -6px 14px rgba(0,0,0,.45)}#sheet .btn.full[data-close]{position:sticky;bottom:8px;z-index:5;background:#3a3350;box-shadow:0 -6px 14px rgba(0,0,0,.45)}#sheet .row:has(>.btn.full[data-close]),#sheet .row:has(>.btn.full[data-a="close"]),#sheet .grid2:has(>.btn.full[data-close]){position:sticky;bottom:8px;z-index:5;background:rgba(34,29,46,.98)}#sheet .topbtn1900{position:sticky;bottom:64px;float:right;z-index:6;background:#5a4520;color:var(--gold);border-radius:999px;padding:8px 14px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.5)} /* v1899 Ye定: 别的关闭做成像背包那样(底部粘性全宽关闭) */ /* v1629 Ye 定：背包把游戏名字留出来 */
+.bagc .row{padding:4px 0;gap:6px}.bagc .btn{padding:4px 10px;font-size:12.5px;border-radius:7px}.bagc h3{margin:7px 0 1px;padding-bottom:2px}.bagc .hint{margin-bottom:5px}.bagc .lab small{font-size:11px}#sheet.bagopen{max-height:calc((100dvh - var(--headh,68px)) / var(--uizoom,1));background:rgba(34,29,46,.98)}#sheet.bagopen [data-close]{position:sticky;bottom:8px;z-index:5;background:#3a3350;box-shadow:0 -6px 14px rgba(0,0,0,.45)}#sheet .btn.full[data-close]{position:sticky;bottom:8px;z-index:5;background:#3a3350;box-shadow:0 -6px 14px rgba(0,0,0,.45)}#sheet .row:has(>.btn.full[data-close]),#sheet .row:has(>.btn.full[data-a="close"]),#sheet .grid2:has(>.btn.full[data-close]){position:sticky;bottom:8px;z-index:5;background:rgba(34,29,46,.98)}#sheet .topbtn1900{position:sticky;bottom:72px;float:right;z-index:6;background:#5a4520;color:var(--gold);border-radius:999px;padding:12px 18px;font-size:15px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.5)} /* v1899 Ye定: 别的关闭做成像背包那样(底部粘性全宽关闭) */ /* v1629 Ye 定：背包把游戏名字留出来 */
 .row:last-child{border-bottom:none}
 .row .lab{flex:1}
 .row .lab small{color:var(--dim);display:block;font-size:12px}
@@ -301,7 +301,7 @@ button,.btn,[data-a],[data-mx],.tab,.chip{transition:transform .06s ease,filter 
   // drops, the map cells grow, so content height grows as zoom shrinks.
   // Iterate (max 12 passes, forced reflow between passes) until r <= 1.
   // Pure function of window size, so resize re-runs converge, not oscillate.
-  window.fitSheet1901 = function(){ try { var hd = document.querySelector('header'); if (hd) document.documentElement.style.setProperty('--headh', Math.ceil(hd.getBoundingClientRect().bottom + 2) + 'px'); } catch(_){} };
+  window.fitSheet1901 = function(){ try { var hd = document.querySelector('header'); if (!hd) return; var hb = hd.getBoundingClientRect().bottom + 2; var z = parseFloat(document.documentElement.style.zoom) || parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--uizoom')) || 1; if (!(z > 0)) z = 1; document.documentElement.style.setProperty('--headh', Math.ceil(hb) + 'px'); var sh = document.getElementById('sheet'), mk = document.getElementById('mask'); var avail = Math.max(200, (window.innerHeight || 0) - hb); if (sh) sh.style.maxHeight = Math.floor(avail / z) + 'px'; if (mk) mk.style.paddingTop = Math.ceil(hb / z) + 'px'; } catch(_){} }; // v1902 iOS Safari dvh under zoom does not shrink with zoom, calc sheet height overflowed viewport and covered header; set measured px max-height + mask top padding instead
   window.applyUiScale = function(){
     try {
       var _mk1901 = document.getElementById('mask');
@@ -341,6 +341,7 @@ button,.btn,[data-a],[data-mx],.tab,.chip{transition:transform .06s ease,filter 
   };
   window.applyUiScale();
   window.addEventListener('resize', window.applyUiScale);
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', window.fitSheet1901);
   document.addEventListener('DOMContentLoaded', window.applyUiScale);
   window.addEventListener('load', window.applyUiScale);
 })();
@@ -411,7 +412,7 @@ button,.btn,[data-a],[data-mx],.tab,.chip{transition:transform .06s ease,filter 
 <div id="meritLine" style="display:none;margin:2px 10px 4px;padding:5px 10px;border-radius:6px;background:rgba(200,80,80,.13);color:#ffb3b3;font-size:12px;text-align:center"></div>
 <header>
   <div class="top">
-    <h1 id="title">逍遥修仙 <a href="novel.html" style="text-decoration:none"><small style="font-size:10px;color:#666">v1901</small></a><span id="skyTitle" style="display:none;font-size:11px;font-weight:normal;color:#a9c3ff;margin-left:6px"></span><span id="qiTitle" style="font-size:11px;font-weight:normal;color:#9fd8a9;margin-left:6px"><span style="position:relative;display:inline-block"><span id="qiNum" style="position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-size:9px;line-height:1;font-weight:bold;color:#dfffe3"></span>🌫️ 灵气</span></span></h1>
+    <h1 id="title">逍遥修仙 <a href="novel.html" style="text-decoration:none"><small style="font-size:10px;color:#666">v1902</small></a><span id="skyTitle" style="display:none;font-size:11px;font-weight:normal;color:#a9c3ff;margin-left:6px"></span><span id="qiTitle" style="font-size:11px;font-weight:normal;color:#9fd8a9;margin-left:6px"><span style="position:relative;display:inline-block"><span id="qiNum" style="position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-size:9px;line-height:1;font-weight:bold;color:#dfffe3"></span>🌫️ 灵气</span></span></h1>
     <span class="lvl"><span id="lv">凡人 Lv.1</span></span>
     <button class="icon-btn" id="menuBtn">☰</button>
   </div>
