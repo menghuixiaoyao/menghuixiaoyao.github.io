@@ -12,14 +12,14 @@
 <link rel="preconnect" href="https://mhxy-game-api.yexiong262310.workers.dev">
 <link rel="preload" as="script" fetchpriority="low" href="i18n.js?h=122a2997c9">
 <link rel="preload" as="script" fetchpriority="low" href="core.js?h=5e39440bc9">
-<link rel="preload" as="script" fetchpriority="low" href="main.js?h=36deac2a15">
+<link rel="preload" as="script" fetchpriority="low" href="main.js?h=81b1d0a03b">
 <link rel="preload" as="script" fetchpriority="low" href="tail.js?h=f155491f54">
 <script>(function(){try{var nl=(navigator.language||'zh').toLowerCase();var auto=nl.indexOf('zh')===0?'zh':(nl.indexOf('ja')===0?'ja':(nl.indexOf('ko')===0?'ko':(nl.indexOf('es')===0?'es':'en')));var host=String(window.__MHXY_ENTRY_HOST__||location.hostname||'').toLowerCase();var entry=(new URLSearchParams(location.search).get('portal')==='y8')?'en':((host==='xyxx.feyelo.com'||host==='129.203.162.50'||/^xy[2-5]\.feyelo\.com$/.test(host))?'zh':((host==='game.feyelo.com'||host==='menghuixiaoyao.github.io'||/^game[2-5]\.feyelo\.com$/.test(host))?'en':null));var lang=localStorage.getItem('mhxy_lang')||entry||auto;var file={en:'i18n-dict.js?h=513fe70c59',ja:'i18n-dict-ja.js?h=729376d748',jaw:'i18n-dict-jaw.js?h=acaf4d6c26',ko:'i18n-dict-ko.js?h=76eca70a06',kow:'i18n-dict-kow.js?h=10ed5cc016',es:'i18n-dict-es.js?h=67dad0b66c'}[lang];if(file){var l=document.createElement('link');l.rel='preload';l.as='script';l.href=file;document.head.appendChild(l);}}catch(e){}})();</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?h=8419b156c2">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?h=b241fcde35">
 <link rel="manifest" href="manifest.webmanifest?h=efb6df8c16">
 <script>
-window.__APP_VER = 1896;
+window.__APP_VER = 1897;
 try{ if('serviceWorker' in navigator && /(^|\.)feyelo\.com$/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(function(){}); }catch(_){} // v1878-speed SW 提前注册，首访即开始缓存
 (function () {
   var FLAG = 'mhxy_ver_reload';
@@ -209,17 +209,13 @@ nav#actions.main .act .t{font-size:15px}
 /* sheet */
 #mask{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:10;align-items:flex-end;justify-content:center;overscroll-behavior:contain}
 #mask.on{display:flex}
-#sheet{width:100%;max-width:640px;max-height:calc((100dvh - 132px) / var(--uizoom,1));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;background:rgba(34,29,46,.92);border-radius:18px 18px 0 0;padding:14px 14px calc(16px + var(--safe-b));animation:up .2s ease}
+#sheet{width:100%;max-width:640px;max-height:calc(82vh / var(--uizoom,1));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;background:rgba(34,29,46,.92);border-radius:18px 18px 0 0;padding:14px 14px calc(16px + var(--safe-b));animation:up .2s ease}
 #sheet.full{max-width:100%;max-height:calc(100vh / var(--uizoom,1));height:calc(100vh / var(--uizoom,1));border-radius:0;animation:none;display:flex;flex-direction:column;padding:12px}
-@keyframes up{from{opacity:.5}to{opacity:1}}
-#mask{touch-action:pan-y}
-#sheet button:active{transform:none}
-#charScroll,#blogOp,#blogBat,#chatBox,#mhxyChatBox,#tbLog{touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-#charScroll{height:60vh!important;max-height:60vh!important;height:min(60vh,calc((100dvh - 132px) / var(--uizoom,1) - 92px))!important;max-height:min(60vh,calc((100dvh - 132px) / var(--uizoom,1) - 92px))!important}
+@keyframes up{from{transform:translateY(40px);opacity:.5}to{transform:none;opacity:1}}
 #sheet h2{margin:0 0 4px;font-size:17px;color:var(--gold)}
 #sheet .hint{font-size:12.5px;color:var(--dim);margin-bottom:10px}
 .row{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
-.bagc .row{padding:4px 0;gap:6px}.bagc .btn{padding:4px 10px;font-size:12.5px;border-radius:7px}.bagc h3{margin:7px 0 1px;padding-bottom:2px}.bagc .hint{margin-bottom:5px}.bagc .lab small{font-size:11px}#sheet.bagopen{max-height:calc((100dvh - 132px) / var(--uizoom,1));background:rgba(34,29,46,.98)}#sheet.bagopen [data-close]{position:sticky;bottom:8px;z-index:5;background:#3a3350;box-shadow:0 -6px 14px rgba(0,0,0,.45)} /* v1629 Ye 定：背包把游戏名字留出来 */
+.bagc .row{padding:4px 0;gap:6px}.bagc .btn{padding:4px 10px;font-size:12.5px;border-radius:7px}.bagc h3{margin:7px 0 1px;padding-bottom:2px}.bagc .hint{margin-bottom:5px}.bagc .lab small{font-size:11px}#sheet.bagopen{max-height:calc((100dvh - 64px) / var(--uizoom,1));background:rgba(34,29,46,.98)}#sheet.bagopen [data-close]{position:sticky;bottom:8px;z-index:5;background:#3a3350;box-shadow:0 -6px 14px rgba(0,0,0,.45)} /* v1629 Ye 定：背包把游戏名字留出来 */
 .row:last-child{border-bottom:none}
 .row .lab{flex:1}
 .row .lab small{color:var(--dim);display:block;font-size:12px}
@@ -274,7 +270,7 @@ nav#actions{margin-bottom:92px}
 #chatFloat .cfinput button{padding:6px 12px;border-radius:6px;border:none;background:#b8860b;color:#fff;font-size:12px;cursor:pointer}
 @media (min-width:768px){
   #mask{align-items:center}
-  #sheet{max-width:880px;max-height:calc((100dvh - 132px) / var(--uizoom,1));border-radius:18px}
+  #sheet{max-width:880px;max-height:calc(88vh / var(--uizoom,1));border-radius:18px}
   #chatFloat{width:min(900px,calc(100vw - 16px));max-width:900px}
   nav#actions.main{grid-template-columns:repeat(7,1fr)}
   nav#actions.main .act{grid-column:auto}
@@ -307,9 +303,6 @@ button,.btn,[data-a],[data-mx],.tab,.chip{transition:transform .06s ease,filter 
   // Pure function of window size, so resize re-runs converge, not oscillate.
   window.applyUiScale = function(){
     try {
-      var _mk1895 = document.getElementById('mask');
-      if (_mk1895 && _mk1895.classList.contains('on') && window._uiScaleW1895 === window.innerWidth) return;
-      window._uiScaleW1895 = window.innerWidth;
       var z0 = baseScale() * curScale();
       var de = document.documentElement;
       document.documentElement.style.zoom = String(z0); document.documentElement.style.setProperty('--uizoom', String(z0));
@@ -413,7 +406,7 @@ button,.btn,[data-a],[data-mx],.tab,.chip{transition:transform .06s ease,filter 
 <div id="meritLine" style="display:none;margin:2px 10px 4px;padding:5px 10px;border-radius:6px;background:rgba(200,80,80,.13);color:#ffb3b3;font-size:12px;text-align:center"></div>
 <header>
   <div class="top">
-    <h1 id="title">逍遥修仙 <a href="novel.html" style="text-decoration:none"><small style="font-size:10px;color:#666">v1896</small></a><span id="skyTitle" style="display:none;font-size:11px;font-weight:normal;color:#a9c3ff;margin-left:6px"></span><span id="qiTitle" style="font-size:11px;font-weight:normal;color:#9fd8a9;margin-left:6px"><span style="position:relative;display:inline-block"><span id="qiNum" style="position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-size:9px;line-height:1;font-weight:bold;color:#dfffe3"></span>🌫️ 灵气</span></span></h1>
+    <h1 id="title">逍遥修仙 <a href="novel.html" style="text-decoration:none"><small style="font-size:10px;color:#666">v1897</small></a><span id="skyTitle" style="display:none;font-size:11px;font-weight:normal;color:#a9c3ff;margin-left:6px"></span><span id="qiTitle" style="font-size:11px;font-weight:normal;color:#9fd8a9;margin-left:6px"><span style="position:relative;display:inline-block"><span id="qiNum" style="position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-size:9px;line-height:1;font-weight:bold;color:#dfffe3"></span>🌫️ 灵气</span></span></h1>
     <span class="lvl"><span id="lv">凡人 Lv.1</span></span>
     <button class="icon-btn" id="menuBtn">☰</button>
   </div>
@@ -473,7 +466,7 @@ if(file)document.write('<script src="'+file+'" charset="utf-8"><\/script>');})()
 <script id="core" src="core.js?h=5e39440bc9" defer charset="utf-8" onload="window.__bootStep&&window.__bootStep('核心已加载…')" onerror="window.__loadErr=1"></script>
 
 <!-- ===================== 界面 ===================== -->
-<script src="main.js?h=36deac2a15" defer charset="utf-8" onload="window.__bootStep&&window.__bootStep('界面加载中…')" onerror="window.__loadErr=1"></script>
+<script src="main.js?h=81b1d0a03b" defer charset="utf-8" onload="window.__bootStep&&window.__bootStep('界面加载中…')" onerror="window.__loadErr=1"></script>
 <script src="main-data.js?h=62c8ab32a3" defer charset="utf-8"></script>
 
 <script src="tail.js?h=f155491f54" defer charset="utf-8" onload="window.__bootStep&&window.__bootStep('正在进入…')" onerror="window.__loadErr=1"></script>
