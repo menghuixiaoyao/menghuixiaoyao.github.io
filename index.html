@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?h=b241fcde35">
 <link rel="manifest" href="manifest.webmanifest?h=efb6df8c16">
 <script>
-window.__APP_VER = 1935;
+window.__APP_VER = 1936;
 try{ if('serviceWorker' in navigator && /(^|\.)feyelo\.com$/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(function(){}); }catch(_){} // v1878-speed SW 提前注册，首访即开始缓存
 (function () {
   var FLAG = 'mhxy_ver_reload';
@@ -82,7 +82,7 @@ try{ if('serviceWorker' in navigator && /(^|\.)feyelo\.com$/.test(location.hostn
   --bg:#16131f; --panel:#221d2e; --panel2:#2b2539; --line:#3a3350;
   --text:#ece6d8; --dim:#a39cb3; --gold:#e8c26a; --red:#e8685a; --green:#6fd08c;
   --blue:#6aa8e8; --purple:#b48cf0; --orange:#f0a35a;
-  --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px); --uizoom:1;
+  --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px); --uizoom:1; --sheetTop:68px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--text);
@@ -207,16 +207,16 @@ nav#actions.main .act .t{font-size:15px}
 .tag{font-size:11px;padding:1px 6px;border-radius:6px;background:var(--panel2);color:var(--dim);margin-left:4px}
 .warn{background:#3d1a16;color:#ffb3aa;border-radius:8px;padding:6px 10px;font-size:12.5px;margin-bottom:8px}
 /* sheet */
-#mask{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:10;align-items:flex-end;justify-content:center;overscroll-behavior:contain}
+#mask{position:fixed;left:0;right:0;bottom:0;top:var(--sheetTop,68px);background:rgba(0,0,0,.55);display:none;z-index:10;align-items:stretch;justify-content:center;overscroll-behavior:contain} /* v1936 fixed panel: top under hp/mp bars, bottom physical, no vv calc */
 #mask.on{display:flex}
-#sheet{flex:none;width:100%;max-width:640px;height:calc((100dvh - var(--headh,68px)) / var(--uizoom,1));max-height:calc((100dvh - var(--headh,68px)) / var(--uizoom,1));display:flex;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;background:rgba(34,29,46,.92);border-radius:18px 18px 0 0;padding:14px 14px calc(16px + var(--safe-b));animation:up .2s ease}
-#sheet.full{max-width:100%;max-height:calc((100dvh - var(--headh,68px)) / var(--uizoom,1));border-radius:18px 18px 0 0;display:flex;flex-direction:column;padding:12px} /* v1899 Ye定: 每栏绝不全屏, 留名字等级天气行+生命蓝条 */
+#sheet{flex:none;width:100%;max-width:640px;height:100%;max-height:100%;display:flex;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;background:rgba(34,29,46,.92);border-radius:18px 18px 0 0;padding:14px 14px calc(16px + var(--safe-b));animation:up .2s ease}
+#sheet.full{max-width:100%;max-height:100%;border-radius:18px 18px 0 0;display:flex;flex-direction:column;padding:12px} /* v1899 Ye定: 每栏绝不全屏, 留名字等级天气行+生命蓝条 */
 @keyframes up{from{opacity:.5}to{opacity:1}}
 #sheet>*{flex:none}#sheet>.btn.full[data-close],#sheet>.btn.full[data-a="close"],#sheet>.row:has(>.btn.full[data-close]),#sheet>.row:has(>.btn.full[data-a="close"]),#sheet>.grid2:has(>.btn.full[data-close]){margin-top:auto}#sheet:has(>.topbtn1900)>.topbtn1900{margin-top:auto;align-self:flex-end}#sheet:has(>.topbtn1900)>.btn.full[data-close]{margin-top:10px}#sheet>#charScroll{flex:1 1 0;min-height:0;height:auto!important;max-height:none!important} /* v1903 统一面板高度: 关闭贴底, 人物内滚填满 */
 #sheet h2{margin:0 0 4px;font-size:17px;color:var(--gold)}
 #sheet .hint{font-size:12.5px;color:var(--dim);margin-bottom:10px}
 .row{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
-.bagc .row{padding:4px 0;gap:6px}.bagc .btn{padding:4px 10px;font-size:12.5px;border-radius:7px}.bagc h3{margin:7px 0 1px;padding-bottom:2px}.bagc .hint{margin-bottom:5px}.bagc .lab small{font-size:11px}#sheet.bagopen{max-height:calc((100dvh - var(--headh,68px)) / var(--uizoom,1));background:rgba(34,29,46,.98)}#sheet.bagopen [data-close]{position:sticky;bottom:8px;z-index:5;background:#3a3350;box-shadow:0 -6px 14px rgba(0,0,0,.45)}#sheet .btn.full[data-close]{position:sticky;bottom:8px;z-index:5;background:#3a3350;box-shadow:0 -6px 14px rgba(0,0,0,.45)}#sheet .row:has(>.btn.full[data-close]),#sheet .row:has(>.btn.full[data-a="close"]),#sheet .grid2:has(>.btn.full[data-close]){position:sticky;bottom:8px;z-index:5;background:rgba(34,29,46,.98)}#sheet .topbtn1900{position:sticky;bottom:72px;float:right;z-index:6;background:#5a4520;color:var(--gold);border-radius:999px;padding:12px 18px;font-size:15px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.5)} /* v1899 Ye定: 别的关闭做成像背包那样(底部粘性全宽关闭) */ /* v1629 Ye 定：背包把游戏名字留出来 */
+.bagc .row{padding:4px 0;gap:6px}.bagc .btn{padding:4px 10px;font-size:12.5px;border-radius:7px}.bagc h3{margin:7px 0 1px;padding-bottom:2px}.bagc .hint{margin-bottom:5px}.bagc .lab small{font-size:11px}#sheet.bagopen{max-height:100%;background:rgba(34,29,46,.98)}#sheet.bagopen [data-close]{position:sticky;bottom:8px;z-index:5;background:#3a3350;box-shadow:0 -6px 14px rgba(0,0,0,.45)}#sheet .btn.full[data-close]{position:sticky;bottom:8px;z-index:5;background:#3a3350;box-shadow:0 -6px 14px rgba(0,0,0,.45)}#sheet .row:has(>.btn.full[data-close]),#sheet .row:has(>.btn.full[data-a="close"]),#sheet .grid2:has(>.btn.full[data-close]){position:sticky;bottom:8px;z-index:5;background:rgba(34,29,46,.98)}#sheet .topbtn1900{position:sticky;bottom:72px;float:right;z-index:6;background:#5a4520;color:var(--gold);border-radius:999px;padding:12px 18px;font-size:15px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.5)} /* v1899 Ye定: 别的关闭做成像背包那样(底部粘性全宽关闭) */ /* v1629 Ye 定：背包把游戏名字留出来 */
 .row:last-child{border-bottom:none}
 .row .lab{flex:1}
 .row .lab small{color:var(--dim);display:block;font-size:12px}
@@ -271,7 +271,7 @@ nav#actions{margin-bottom:92px}
 #chatFloat .cfinput button{padding:6px 12px;border-radius:6px;border:none;background:#b8860b;color:#fff;font-size:12px;cursor:pointer}
 @media (min-width:768px){
   #mask{align-items:flex-end}
-  #sheet{max-width:880px;max-height:calc((100dvh - var(--headh,68px)) / var(--uizoom,1));border-radius:18px}
+  #sheet{max-width:880px;max-height:100%;border-radius:18px}
   #chatFloat{width:min(900px,calc(100vw - 16px));max-width:900px}
   nav#actions.main{grid-template-columns:repeat(7,1fr)}
   nav#actions.main .act{grid-column:auto}
@@ -302,9 +302,25 @@ button,.btn,[data-a],[data-mx],.tab,.chip{transition:transform .06s ease,filter 
   // drops, the map cells grow, so content height grows as zoom shrinks.
   // Iterate (max 12 passes, forced reflow between passes) until r <= 1.
   // Pure function of window size, so resize re-runs converge, not oscillate.
-  window.fitSheet1901 = function(){ try { var hd = document.querySelector('header'); if (!hd) return; var hp = document.getElementById('hpBar'), mp = document.getElementById('mpBar'); hp = hp && hp.parentElement; mp = mp && mp.parentElement; var hb = 0; if (hp) hb = Math.max(hb, hp.getBoundingClientRect().bottom); if (mp) hb = Math.max(hb, mp.getBoundingClientRect().bottom); if (!(hb > 0)) { var bars = hd.querySelector('.bars'); hb = bars ? bars.getBoundingClientRect().bottom : hd.getBoundingClientRect().bottom; } var z = parseFloat(document.documentElement.style.zoom) || parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--uizoom')) || 1; if (!(z > 0)) z = 1; document.documentElement.style.setProperty('--headh', Math.ceil(hb) + 'px'); var sh = document.getElementById('sheet'), mk = document.getElementById('mask'); var vv = window.visualViewport; var vTop = vv ? (vv.offsetTop || 0) : 0; var vH = vv && vv.height ? vv.height : (window.innerHeight || 0); var vBot = vTop + vH; var layBot = Math.max(document.documentElement.clientHeight || 0, window.innerHeight || 0); if (layBot > vBot && layBot - vBot <= 240) vBot = layBot; var _cir1910 = document.getElementById('chatInputRow'), _nav1910 = document.querySelector('nav#actions'), _need1910 = 0; if (_cir1910) _need1910 = Math.max(_need1910, _cir1910.getBoundingClientRect().bottom); if (_nav1910) _need1910 = Math.max(_need1910, _nav1910.getBoundingClientRect().bottom); if (_need1910 > vBot && _need1910 - vBot <= 260) vBot = _need1910; var avail = Math.max(200, vBot - hb); if (sh) { sh.style.height = Math.floor(avail / z) + 'px'; sh.style.maxHeight = Math.floor(avail / z) + 'px'; } if (mk) { mk.style.paddingTop = '0px'; mk.style.top = Math.floor(vTop / z) + 'px'; mk.style.height = Math.floor((vBot - vTop) / z) + 'px'; mk.style.bottom = 'auto'; }
-    if (sh && mk && mk.classList.contains('on')) { for (var i = 0; i < 6; i++) { var r = sh.getBoundingClientRect(); if (!(r.height > 0)) break; var cssH = parseFloat(sh.style.height) || r.height; var ratio = r.height / cssH; if (!(ratio > 0)) break; var errTop = r.top - hb; var errBot = r.bottom - vBot; if (Math.abs(errTop) <= 1 && Math.abs(errBot) <= 1) break; mk.style.top = ((parseFloat(mk.style.top) || 0) - errBot / ratio) + 'px'; var nh = cssH + (errTop - errBot) / ratio; if (nh > 0) { sh.style.height = nh + 'px'; sh.style.maxHeight = nh + 'px'; } } }
-  } catch(_){} }; // v1905 panel top = HP/MP bar bottom only (.bars also holds xp/alc/mana/breakthrough rows, its bottom sat below the gear row on Ye phone); then self-calibrate sheet top/bottom from measured rect so iOS zoom fixed-position math cannot drift
+  window.fitSheet1936 = function(){ try {
+    var hd = document.querySelector('header'); if (!hd) return;
+    var hp = document.getElementById('hpBar'), mp = document.getElementById('mpBar');
+    hp = hp && hp.parentElement; mp = mp && mp.parentElement;
+    var hb = 0;
+    if (hp) hb = Math.max(hb, hp.getBoundingClientRect().bottom);
+    if (mp) hb = Math.max(hb, mp.getBoundingClientRect().bottom);
+    if (!(hb > 0)) { var bars = hd.querySelector('.bars'); hb = bars ? bars.getBoundingClientRect().bottom : hd.getBoundingClientRect().bottom; }
+    var z = parseFloat(document.documentElement.style.zoom) || parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--uizoom')) || 1;
+    if (!(z > 0)) z = 1;
+    document.documentElement.style.setProperty('--headh', Math.ceil(hb) + 'px');
+    var topCss = hb / z;
+    var curTop = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sheetTop')) || 0;
+    if (Math.abs(curTop - topCss) > 0.5) document.documentElement.style.setProperty('--sheetTop', topCss + 'px');
+    var sh = document.getElementById('sheet'), mk = document.getElementById('mask');
+    if (sh) { sh.style.height = ''; sh.style.maxHeight = ''; }
+    if (mk) { mk.style.top = ''; mk.style.height = ''; mk.style.bottom = ''; mk.style.paddingTop = ''; }
+  } catch(_){} };
+  window.fitSheet1901 = window.fitSheet1936;
   window.applyUiScale = function(){
     try {
       var _mk1901 = document.getElementById('mask');
@@ -344,7 +360,7 @@ button,.btn,[data-a],[data-mx],.tab,.chip{transition:transform .06s ease,filter 
   };
   window.applyUiScale();
   window.addEventListener('resize', window.applyUiScale);
-  if (window.visualViewport) { window.visualViewport.addEventListener('resize', window.fitSheet1901); window.visualViewport.addEventListener('scroll', window.fitSheet1901); } setInterval(function(){ var mk = document.getElementById('mask'); if (mk && mk.classList.contains('on')) window.fitSheet1901(); }, 600);
+  setInterval(function(){ var mk = document.getElementById('mask'); if (mk && mk.classList.contains('on')) window.fitSheet1901(); }, 600);
   document.addEventListener('DOMContentLoaded', window.applyUiScale);
   window.addEventListener('load', window.applyUiScale);
 })();
@@ -415,7 +431,7 @@ button,.btn,[data-a],[data-mx],.tab,.chip{transition:transform .06s ease,filter 
 <div id="meritLine" style="display:none;margin:2px 10px 4px;padding:5px 10px;border-radius:6px;background:rgba(200,80,80,.13);color:#ffb3b3;font-size:12px;text-align:center"></div>
 <header>
   <div class="top">
-    <h1 id="title">逍遥修仙 <a href="novel.html" style="text-decoration:none"><small style="font-size:10px;color:#666">v1935</small></a><span id="skyTitle" style="display:none;font-size:11px;font-weight:normal;color:#a9c3ff;margin-left:6px"></span><span id="qiTitle" style="font-size:11px;font-weight:normal;color:#9fd8a9;margin-left:6px"><span style="position:relative;display:inline-block"><span id="qiNum" style="position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-size:9px;line-height:1;font-weight:bold;color:#dfffe3"></span>🌫️ 灵气</span></span></h1>
+    <h1 id="title">逍遥修仙 <a href="novel.html" style="text-decoration:none"><small style="font-size:10px;color:#666">v1936</small></a><span id="skyTitle" style="display:none;font-size:11px;font-weight:normal;color:#a9c3ff;margin-left:6px"></span><span id="qiTitle" style="font-size:11px;font-weight:normal;color:#9fd8a9;margin-left:6px"><span style="position:relative;display:inline-block"><span id="qiNum" style="position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-size:9px;line-height:1;font-weight:bold;color:#dfffe3"></span>🌫️ 灵气</span></span></h1>
     <span class="lvl"><span id="lv">凡人 Lv.1</span></span>
     <button class="icon-btn" id="menuBtn">☰</button>
   </div>
