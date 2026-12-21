@@ -12,14 +12,14 @@
 <link rel="preconnect" href="https://mhxy-game-api.yexiong262310.workers.dev">
 <link rel="preload" as="script" fetchpriority="low" href="i18n.js?h=122a2997c9">
 <link rel="preload" as="script" fetchpriority="low" href="core.js?h=02a3c0c130">
-<link rel="preload" as="script" fetchpriority="low" href="main.js?h=923b8dc8c7">
+<link rel="preload" as="script" fetchpriority="low" href="main.js?h=612649eb09">
 <link rel="preload" as="script" fetchpriority="low" href="tail.js?h=ca53ef7467">
 <script>(function(){try{var nl=(navigator.language||'zh').toLowerCase();var auto=nl.indexOf('zh')===0?'zh':(nl.indexOf('ja')===0?'ja':(nl.indexOf('ko')===0?'ko':(nl.indexOf('es')===0?'es':'en')));var host=String(window.__MHXY_ENTRY_HOST__||location.hostname||'').toLowerCase();var entry=(new URLSearchParams(location.search).get('portal')==='y8')?'en':((host==='xyxx.feyelo.com'||host==='129.203.162.50'||/^xy[2-5]\.feyelo\.com$/.test(host))?'zh':((host==='game.feyelo.com'||host==='menghuixiaoyao.github.io'||/^game[2-5]\.feyelo\.com$/.test(host))?'en':null));var lang=localStorage.getItem('mhxy_lang')||entry||auto;var file={en:'i18n-dict.js?h=513fe70c59',ja:'i18n-dict-ja.js?h=729376d748',jaw:'i18n-dict-jaw.js?h=acaf4d6c26',ko:'i18n-dict-ko.js?h=76eca70a06',kow:'i18n-dict-kow.js?h=10ed5cc016',es:'i18n-dict-es.js?h=67dad0b66c'}[lang];if(file){var l=document.createElement('link');l.rel='preload';l.as='script';l.href=file;document.head.appendChild(l);}}catch(e){}})();</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?h=8419b156c2">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?h=b241fcde35">
 <link rel="manifest" href="manifest.webmanifest?h=efb6df8c16">
 <script>
-window.__APP_VER = 1948;
+window.__APP_VER = 1949;
 try{ if('serviceWorker' in navigator && /(^|\.)feyelo\.com$/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(function(){}); }catch(_){} // v1878-speed SW 提前注册，首访即开始缓存
 (function () {
   var FLAG = 'mhxy_ver_reload';
@@ -309,13 +309,24 @@ button,.btn,[data-a],[data-mx],.tab,.chip{transition:transform .06s ease,filter 
     var hb = 0;
     if (hp) hb = Math.max(hb, hp.getBoundingClientRect().bottom);
     if (mp) hb = Math.max(hb, mp.getBoundingClientRect().bottom);
-    if (!(hb > 0)) { var bars = hd.querySelector('.bars'); hb = bars ? bars.getBoundingClientRect().bottom : hd.getBoundingClientRect().bottom; }
+    if (!(hb > 0)) { var top1949 = hd.querySelector('.top'); hb = top1949 ? top1949.getBoundingClientRect().bottom : hd.getBoundingClientRect().bottom; }
     var z = parseFloat(document.documentElement.style.zoom) || parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--uizoom')) || 1;
     if (!(z > 0)) z = 1;
     document.documentElement.style.setProperty('--headh', Math.ceil(hb) + 'px');
+    var gear1949 = document.getElementById('msgFilterBtn') || document.getElementById('chatToggleBtn');
+    if (gear1949) { var gt1949 = gear1949.getBoundingClientRect().top; if (gt1949 > 0 && hb > gt1949) hb = gt1949; }
     var topCss = hb / z;
     var curTop = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sheetTop')) || 0;
     if (Math.abs(curTop - topCss) > 0.5) document.documentElement.style.setProperty('--sheetTop', topCss + 'px');
+    var mk1949 = document.getElementById('mask');
+    if (mk1949 && mk1949.classList.contains('on')) {
+      for (var i1949 = 0; i1949 < 3; i1949++) {
+        var mt1949 = mk1949.getBoundingClientRect().top;
+        if (!(mt1949 > 0) || Math.abs(mt1949 - hb) <= 1) break;
+        topCss += (hb - mt1949) / z;
+        document.documentElement.style.setProperty('--sheetTop', topCss + 'px');
+      }
+    }
     var sh = document.getElementById('sheet'), mk = document.getElementById('mask');
     if (sh) { sh.style.height = ''; sh.style.maxHeight = ''; }
     if (mk) { mk.style.top = ''; mk.style.height = ''; mk.style.bottom = ''; mk.style.paddingTop = ''; }
@@ -431,7 +442,7 @@ button,.btn,[data-a],[data-mx],.tab,.chip{transition:transform .06s ease,filter 
 <div id="meritLine" style="display:none;margin:2px 10px 4px;padding:5px 10px;border-radius:6px;background:rgba(200,80,80,.13);color:#ffb3b3;font-size:12px;text-align:center"></div>
 <header>
   <div class="top">
-    <h1 id="title">逍遥修仙 <a href="novel.html" style="text-decoration:none"><small style="font-size:10px;color:#666">v1948</small></a><span id="skyTitle" style="display:none;font-size:11px;font-weight:normal;color:#a9c3ff;margin-left:6px"></span><span id="qiTitle" style="font-size:11px;font-weight:normal;color:#9fd8a9;margin-left:6px"><span style="position:relative;display:inline-block"><span id="qiNum" style="position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-size:9px;line-height:1;font-weight:bold;color:#dfffe3"></span>🌫️ 灵气</span></span></h1>
+    <h1 id="title">逍遥修仙 <a href="novel.html" style="text-decoration:none"><small style="font-size:10px;color:#666">v1949</small></a><span id="skyTitle" style="display:none;font-size:11px;font-weight:normal;color:#a9c3ff;margin-left:6px"></span><span id="qiTitle" style="font-size:11px;font-weight:normal;color:#9fd8a9;margin-left:6px"><span style="position:relative;display:inline-block"><span id="qiNum" style="position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-size:9px;line-height:1;font-weight:bold;color:#dfffe3"></span>🌫️ 灵气</span></span></h1>
     <span class="lvl"><span id="lv">凡人 Lv.1</span></span>
     <button class="icon-btn" id="menuBtn">☰</button>
   </div>
@@ -470,7 +481,7 @@ button,.btn,[data-a],[data-mx],.tab,.chip{transition:transform .06s ease,filter 
     <div id="msgFilterPop" style="display:none;position:absolute;right:8px;top:120px;z-index:60;background:#1a1a2e;border:1px solid #444;border-radius:8px;padding:8px;box-shadow:0 2px 12px rgba(0,0,0,0.5)"></div>
   </div>
   <div style="display:flex;gap:6px;margin-bottom:6px;align-items:center;justify-content:flex-start"><button class="icon-btn" data-a="mail" style="font-size:16px" title="邮箱">📬<span id="mailMainCount"></span></button><span id="rpMainBtns" style="display:inline-flex;gap:6px;flex-wrap:nowrap;white-space:nowrap"></span></div>
-  <div id="fenshenRow" style="display:flex;justify-content:flex-start;align-items:center;width:100%;margin-bottom:2px;position:relative;min-height:0px"><button class="icon-btn" id="hiddenMapBtn" style="font-size:16px;padding:4px 8px" onclick="window._hiddenMapBtn()"><img src="icon-512.webp?h=6ac6022464" decoding="async" fetchpriority="low" style="width:20px;height:20px;object-fit:cover;border-radius:4px;display:block"></button><button class="icon-btn" id="fenshenBtn" style="font-size:16px;width:36px;height:28px;box-sizing:border-box;padding:4px 10px;display:inline-flex;align-items:center;justify-content:center" title="元神出窍" onclick="window._fenshenBtn()">👥</button><button class="icon-btn" id="teamStatusBtn" style="font-size:16px;width:36px;height:28px;box-sizing:border-box;padding:4px 10px;display:inline-flex;align-items:center;justify-content:center" title="组队" onclick="window.teamPanel()">👥</button><button class="btn" id="specMainBtn" style="display:none;padding:3px 7px;font-size:11px;margin-left:6px;flex:none;position:relative;top:-6px" onclick="sheetSpectateList()">👀 观礼</button></div> <!-- v1615 Ye 定：邮箱移到齿轮下方 -->
+  <div id="fenshenRow" style="display:flex;justify-content:flex-start;align-items:center;width:100%;margin-bottom:2px;position:relative;min-height:0px"><button class="icon-btn" id="hiddenMapBtn" style="font-size:16px;padding:4px 8px" onclick="window._hiddenMapBtn()"><img src="icon-512.webp?h=6ac6022464" decoding="async" fetchpriority="low" style="width:20px;height:20px;object-fit:cover;border-radius:4px;display:block"></button><button class="icon-btn" id="fenshenBtn" style="font-size:22px;width:44px;height:36px;box-sizing:border-box;padding:2px 6px;display:inline-flex;align-items:center;justify-content:center" title="元神出窍" onclick="window._fenshenBtn()">👥</button><button class="icon-btn" id="teamStatusBtn" style="font-size:16px;width:36px;height:28px;box-sizing:border-box;padding:4px 10px;display:inline-flex;align-items:center;justify-content:center" title="组队" onclick="window.teamPanel()">👥</button><button class="btn" id="specMainBtn" style="display:none;padding:3px 7px;font-size:11px;margin-left:6px;flex:none;position:relative;top:-6px" onclick="sheetSpectateList()">👀 观礼</button></div> <!-- v1615 Ye 定：邮箱移到齿轮下方 -->
   <div id="mapGrid" style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;max-width:640px;margin:32px auto 0"> <!-- v505 再缩小 --></div>
 </div>
 <main id="log" style="display:none"></main> <!-- v313 隐藏小日志条，只留地图+📜 -->
@@ -491,7 +502,7 @@ if(file)document.write('<script src="'+file+'" charset="utf-8"><\/script>');})()
 <script id="core" src="core.js?h=02a3c0c130" defer charset="utf-8" onload="window.__bootStep&&window.__bootStep('核心已加载…')" onerror="window.__loadErr=1"></script>
 
 <!-- ===================== 界面 ===================== -->
-<script src="main.js?h=923b8dc8c7" defer charset="utf-8" onload="window.__bootStep&&window.__bootStep('界面加载中…')" onerror="window.__loadErr=1"></script>
+<script src="main.js?h=612649eb09" defer charset="utf-8" onload="window.__bootStep&&window.__bootStep('界面加载中…')" onerror="window.__loadErr=1"></script>
 <script src="main-data.js?h=62c8ab32a3" defer charset="utf-8"></script>
 
 <script src="tail.js?h=ca53ef7467" defer charset="utf-8" onload="window.__bootStep&&window.__bootStep('正在进入…')" onerror="window.__loadErr=1"></script>
