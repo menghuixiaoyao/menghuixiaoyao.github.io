@@ -1,5 +1,5 @@
 // v1898: dict persistent cache (only download when missing); index SWR; hashed assets cache-first.
-var CACHE='mhxy-assets-v33', DICT='mhxy-dict-v1', PAGE='mhxy-page-v35'; // v1927 强制换新，防 index/main 版本错配面板变坏
+var CACHE='mhxy-assets-v34', DICT='mhxy-dict-v1', PAGE='mhxy-page-v36'; // v1927 强制换新，防 index/main 版本错配面板变坏
 self.addEventListener('install',function(e){self.skipWaiting();e.waitUntil(fetch('index.html').then(function(r){return r.text();}).then(function(t){var urls=[];var re=/(?:src|href)="([^"]+\.(?:js|webp|png)\?h=[0-9a-f]+)"/g,m;while((m=re.exec(t))){urls.push(m[1]);}return Promise.all([caches.open(PAGE).then(function(c){return c.put('/index.html',new Response(t,{headers:{'Content-Type':'text/html'}}));}),caches.open(CACHE).then(function(c){return c.addAll(urls.filter(function(u){return u.indexOf('.js?h=')>=0;})).catch(function(){});})]);}).catch(function(){}));}); // v1878-speed 安装时预缓存首页与哈希脚本，二次打开直接出壳
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return (k===CACHE||k===DICT||k===PAGE)?null:caches.delete(k);}));}).then(function(){return self.clients.claim();}));});
 self.addEventListener('fetch',function(e){
