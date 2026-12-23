@@ -19,8 +19,8 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?h=b241fcde35">
 <link rel="manifest" href="manifest.webmanifest?h=efb6df8c16">
 <script>
-window.__APP_VER = 1969;
-try{ if('serviceWorker' in navigator && /(^|\.)feyelo\.com$/.test(location.hostname)) navigator.serviceWorker.register('sw.js?v=1969',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){}); }catch(_){} // v1878-speed SW 提前注册，首访即开始缓存
+window.__APP_VER = 1970;
+try{ if('serviceWorker' in navigator && /(^|\.)feyelo\.com$/.test(location.hostname)) navigator.serviceWorker.register('sw.js?v=1970',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){}); }catch(_){} // v1878-speed SW 提前注册，首访即开始缓存
 (function () {
   var FLAG = 'mhxy_ver_reload';
   var NOTE = 'mhxy_ver_note';
@@ -444,7 +444,7 @@ button,.btn,[data-a],[data-mx],.tab,.chip{transition:transform .06s ease,filter 
 <div id="meritLine" style="display:none;margin:2px 10px 4px;padding:5px 10px;border-radius:6px;background:rgba(200,80,80,.13);color:#ffb3b3;font-size:12px;text-align:center"></div>
 <header>
   <div class="top">
-    <h1 id="title">逍遥修仙 <a href="novel.html" style="text-decoration:none"><small style="font-size:10px;color:#666">v1969</small></a><span id="skyTitle" style="display:none;font-size:11px;font-weight:normal;color:#a9c3ff;margin-left:6px"></span><span id="qiTitle" style="font-size:11px;font-weight:normal;color:#9fd8a9;margin-left:6px"><span style="position:relative;display:inline-block"><span id="qiNum" style="position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-size:9px;line-height:1;font-weight:bold;color:#dfffe3"></span>🌫️ 灵气</span></span></h1>
+    <h1 id="title">逍遥修仙 <a href="novel.html" style="text-decoration:none"><small style="font-size:10px;color:#666">v1970</small></a><span id="skyTitle" style="display:none;font-size:11px;font-weight:normal;color:#a9c3ff;margin-left:6px"></span><span id="qiTitle" style="font-size:11px;font-weight:normal;color:#9fd8a9;margin-left:6px"><span style="position:relative;display:inline-block"><span id="qiNum" style="position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-size:9px;line-height:1;font-weight:bold;color:#dfffe3"></span>🌫️ 灵气</span></span></h1>
     <span class="lvl"><span id="lv">凡人 Lv.1</span></span>
     <button class="icon-btn" id="menuBtn">☰</button>
   </div>
@@ -515,7 +515,7 @@ if(file)document.write('<script src="'+file+'" charset="utf-8"><\/script>');})()
 <script>
 (function(){
   function chk(){
-    if (!window.__loadErr && window.__ok_core && window.__ok_main && window.__ok_tail) { var sp=document.getElementById('bootSplash'); if (sp) sp.remove(); return; }
+    if (window.__ok_core && window.__ok_main && window.__ok_tail) { var sp=document.getElementById('bootSplash'); if (sp) sp.remove(); var d0=document.getElementById('loadRetry'); if (d0) d0.style.display='none'; return; }
     if (window.__loadErr || !window.__ok_core || !window.__ok_main || !window.__ok_tail) {
       var d = document.getElementById('loadRetry');
       if (d) d.style.display = 'flex';
@@ -523,9 +523,9 @@ if(file)document.write('<script src="'+file+'" charset="utf-8"><\/script>');})()
   }
   window.addEventListener('error', function(){ if (window.__loadErr) setTimeout(chk, 300); }, true);
   window.addEventListener('load', function(){ setTimeout(chk, 1500); });
-  var _bootPoll=setInterval(function(){ if(window.__ok_core&&window.__ok_main&&window.__ok_tail){ clearInterval(_bootPoll); var sp=document.getElementById('bootSplash'); if(sp) sp.remove(); } },400);
-  setTimeout(chk, 6000);
-  try { if ('serviceWorker' in navigator && /(^|\.)feyelo\.com$/.test(location.hostname)) navigator.serviceWorker.register('sw.js?v=1969',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){}); } catch(_){}
+  var _bootPoll=setInterval(function(){ if(window.__ok_core&&window.__ok_main&&window.__ok_tail){ clearInterval(_bootPoll); var sp=document.getElementById('bootSplash'); if(sp) sp.remove(); var d0=document.getElementById('loadRetry'); if(d0) d0.style.display='none'; } },400);
+  setTimeout(chk, 20000);
+  try { if ('serviceWorker' in navigator && /(^|\.)feyelo\.com$/.test(location.hostname)) navigator.serviceWorker.register('sw.js?v=1970',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){}); } catch(_){}
 })();
 </script>
 <script>
