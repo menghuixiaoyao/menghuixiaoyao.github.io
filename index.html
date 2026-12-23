@@ -13,72 +13,17 @@
 <link rel="preload" as="script" fetchpriority="low" href="i18n.js?h=9be4301490">
 <link rel="preload" as="script" fetchpriority="high" href="core.js?h=3efd1e33b7">
 <link rel="preload" as="script" fetchpriority="high" href="main.js?h=9ac2927dc0">
-<link rel="preload" as="script" fetchpriority="low" href="tail.js?h=880cb0589a">
+<link rel="preload" as="script" fetchpriority="low" href="tail.js?h=95bf8e6128">
 <script>(function(){try{var nl=(navigator.language||'zh').toLowerCase();var auto=nl.indexOf('zh')===0?'zh':(nl.indexOf('ja')===0?'ja':(nl.indexOf('ko')===0?'ko':(nl.indexOf('es')===0?'es':'en')));var host=String(window.__MHXY_ENTRY_HOST__||location.hostname||'').toLowerCase();var entry=(new URLSearchParams(location.search).get('portal')==='y8')?'en':((host==='xyxx.feyelo.com'||host==='129.203.162.50'||/^xy[2-5]\.feyelo\.com$/.test(host))?'zh':((host==='game.feyelo.com'||host==='menghuixiaoyao.github.io'||/^game[2-5]\.feyelo\.com$/.test(host))?'en':null));var lang=localStorage.getItem('mhxy_lang')||entry||auto;var file={en:'i18n-dict.js?h=513fe70c59',ja:'i18n-dict-ja.js?h=729376d748',jaw:'i18n-dict-jaw.js?h=acaf4d6c26',ko:'i18n-dict-ko.js?h=76eca70a06',kow:'i18n-dict-kow.js?h=10ed5cc016',es:'i18n-dict-es.js?h=67dad0b66c'}[lang];if(file){var l=document.createElement('link');l.rel='preload';l.as='script';l.href=file;document.head.appendChild(l);}}catch(e){}})();</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?h=8419b156c2">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?h=b241fcde35">
 <link rel="manifest" href="manifest.webmanifest?h=efb6df8c16">
 <script>
-window.__APP_VER = 2003;
+window.__APP_VER = 2004;
 window.__bootT0 = Date.now(); window.__bootLast = Date.now(); window.__bootStepTxt = ''; window.__bootErrs = [];
 try { window.addEventListener('error', function(e){ try { if (window.__bootErrs.length < 5) window.__bootErrs.push(e && e.message ? String(e.message).slice(0,160) + ' @' + String(e.filename || '').split('/').pop() + ':' + (e.lineno || 0) : 'res:' + String((e && e.target && (e.target.tagName + ':' + String(e.target.src || e.target.href || '').split('/').pop())) || 'unknown')); } catch(_){} }, true); } catch(_){}
-try{ if('serviceWorker' in navigator && /(^|\.)feyelo\.com$/.test(location.hostname)) navigator.serviceWorker.register('sw.js?v=2003',{updateViaCache:'none'}).catch(function(){}); }catch(_){} // v1990 刷新快: 不再每次强制update拉sw.js抢带宽
-(function () {
-  var FLAG = 'mhxy_ver_reload';
-  var NOTE = 'mhxy_ver_note';
-  function liveVer(t) {
-    var m = /__APP_VER\s*=\s*(\d+)/.exec(t || '') || />v(\d+)</.exec(t || '');
-    return m ? parseInt(m[1], 10) : 0;
-  }
-  function getFlag() {
-    try { return sessionStorage.getItem(FLAG); } catch (_) { return null; }
-  }
-  function setFlag() {
-    try { sessionStorage.setItem(FLAG, '1'); } catch (_) {}
-  }
-  function setNote() {
-    try { sessionStorage.setItem(NOTE, '1'); } catch (_) {}
-  }
-  function clearCaches(done) {
-    try {
-      if (window.caches && caches.keys) {
-        caches.keys().then(function (ks) {
-          return Promise.all(ks.map(function (k) { return (k==='mhxy-dict-v1'||k==='mhxy-assets-v1')?null:caches.delete(k); })); // v1878-speed 版本切换只清页面缓存，哈希资源与词典保留
-        }).then(function () { done(); }).catch(function () { done(); });
-        return;
-      }
-    } catch (_) {}
-    done();
-  }
-  try {
-    if (typeof fetch !== 'function') return;
-    try { localStorage.setItem('mhxy_ver_check', String(Date.now())); } catch (_) {} // v1962 版本检查不节流, 新版立即强制更新缓存
-    try { window.addEventListener('pointerdown', function(){ window.__mhxyUserActed1973 = true; }, { passive: true }); } catch(_){}
-    var _go=function(){ if (window.__mhxyUserActed1973) return; fetch('index.html?_v=' + Date.now(), { cache: 'no-store' }).then(function (r) {
-      return r.text();
-    }).then(function (t) {
-      var live = liveVer(t);
-      var mine = window.__APP_VER || 0;
-      if (!live || live <= mine) { try { sessionStorage.removeItem(FLAG); } catch (_) {} return; }
-      if (getFlag()) {
-        window.__mhxyVerStuck = { loaded: mine, live: live };
-        return;
-      }
-      if (window.__mhxyUserActed1973) return;
-      window.__mhxyReloading = true;
-      setFlag();
-      setNote();
-      clearCaches(function () {
-        var u = location.pathname + '?_v=' + live + '&_r=' + Date.now();
-        window.__mhxyVerTried = u;
-        setTimeout(function () {
-          try { location.replace(u); } catch (_) {}
-        }, 300);
-      });
-    }).catch(function () {}); };
-    if (document.readyState === 'complete') setTimeout(_go, 8000); else window.addEventListener('load', function(){ setTimeout(_go, 8000); }); // v1990 版本检查延后不抢首屏
-  } catch (_) {}
-})();
+try{ if('serviceWorker' in navigator && /(^|\.)feyelo\.com$/.test(location.hostname)) navigator.serviceWorker.register('sw.js?v=2004',{updateViaCache:'none'}).catch(function(){}); }catch(_){} // v1990 刷新快: 不再每次强制update拉sw.js抢带宽
+/* v2004 Ye令: 网页不许自己刷新。删版本自检自动整页重载(原: 加载8秒后发现新版就清缓存location.replace, 做数量时被打断)。新版下次手动刷新/重开时由SW后台更新带入。 */
 </script>
 <title>逍遥修仙 · 文字修仙</title>
 <meta name="description" content="《逍遥修仙》魔法与剑的奇幻养成文字游戏：放置穿越修仙、自创功法、规则自由交易，玩家参与设计打造自己的修仙世界。免费畅玩，浏览器打开就能玩。">
@@ -459,7 +404,7 @@ body.combating nav#actions:not(.main) .act .s{font-size:10px}
 <div id="meritLine" style="display:none;margin:2px 10px 4px;padding:5px 10px;border-radius:6px;background:rgba(200,80,80,.13);color:#ffb3b3;font-size:12px;text-align:center"></div>
 <header>
   <div class="top">
-    <h1 id="title">逍遥修仙 <a href="novel.html" style="text-decoration:none"><small style="font-size:10px;color:#666">v2003</small></a><span id="skyTitle" style="display:none;font-size:11px;font-weight:normal;color:#a9c3ff;margin-left:6px"></span><span id="qiTitle" style="font-size:11px;font-weight:normal;color:#9fd8a9;margin-left:6px"><span style="position:relative;display:inline-block"><span id="qiNum" style="position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-size:9px;line-height:1;font-weight:bold;color:#dfffe3"></span>🌫️ 灵气</span></span></h1>
+    <h1 id="title">逍遥修仙 <a href="novel.html" style="text-decoration:none"><small style="font-size:10px;color:#666">v2004</small></a><span id="skyTitle" style="display:none;font-size:11px;font-weight:normal;color:#a9c3ff;margin-left:6px"></span><span id="qiTitle" style="font-size:11px;font-weight:normal;color:#9fd8a9;margin-left:6px"><span style="position:relative;display:inline-block"><span id="qiNum" style="position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-size:9px;line-height:1;font-weight:bold;color:#dfffe3"></span>🌫️ 灵气</span></span></h1>
     <span class="lvl"><span id="lv">凡人 Lv.1</span></span>
     <button class="icon-btn" id="menuBtn">☰</button>
   </div>
@@ -522,7 +467,7 @@ if(file)document.write('<script src="'+file+'" charset="utf-8"><\/script>');})()
 <script src="main.js?h=9ac2927dc0" defer charset="utf-8" onload="window.__bootStep&&window.__bootStep('界面加载中…')" onerror="window.__loadErr=1"></script>
 <script src="main-data.js?h=62c8ab32a3" defer charset="utf-8"></script>
 
-<script src="tail.js?h=880cb0589a" defer charset="utf-8" onload="window.__bootStep&&window.__bootStep('正在进入…')" onerror="window.__loadErr=1"></script>
+<script src="tail.js?h=95bf8e6128" defer charset="utf-8" onload="window.__bootStep&&window.__bootStep('正在进入…')" onerror="window.__loadErr=1"></script>
 <div id="loadRetry" style="display:none;position:fixed;inset:0;background:rgba(10,10,20,.93);z-index:99998;align-items:center;justify-content:center;flex-direction:column;color:#eee;font-size:16px;padding:24px;text-align:center">
 <div>游戏加载不完整，可能网络波动截断了文件。</div>
 <div id="loadRetryInfo" style="font-size:12px;color:#999;margin-top:8px;max-width:90%;word-break:break-all"></div>
@@ -535,7 +480,7 @@ if(file)document.write('<script src="'+file+'" charset="utf-8"><\/script>');})()
   var _triedRender = 0;
   function _heal(clearCache){
     try { sessionStorage.setItem('mhxy_boot_heal1990', '1'); } catch(_){}
-    var go = function(){ try { location.replace(location.pathname + '?_v=1990&_r=' + Date.now()); } catch(_){} };
+    var go = function(){ try { location.replace(location.pathname + '?_v=2004&_r=' + Date.now()); } catch(_){} };
     if (clearCache && window.caches && caches.keys) { caches.keys().then(function(ks){ return Promise.all(ks.map(function(k){ return k==='mhxy-dict-v1' ? null : caches.delete(k); })); }).then(go).catch(go); setTimeout(go, 1500); return; }
     go();
   }
@@ -565,9 +510,7 @@ if(file)document.write('<script src="'+file+'" charset="utf-8"><\/script>');})()
     try { healed = !!sessionStorage.getItem('mhxy_boot_heal1990'); } catch(_){}
     // 文件真坏（下载报错/脚本报错）才清缓存重载；慢网络有进度就继续等，不清缓存越清越慢
     if ((window.__loadErr || (window.__bootErrs && window.__bootErrs.length && window.__bootStepTxt !== '正在进入…')) && !healed) { _heal(true); return; }
-    if (sinceStep < 15000 && elapsed < 45000) return;
-    if (elapsed < 45000 && !window.__loadErr) return;
-    if (!healed) { _heal(false); return; }
+    if (elapsed < 45000) return; // v2004 慢加载不自动整页刷新, 等满45秒只出手动重新加载按钮
     _retry(elapsed);
   }
   var _bootPoll=setInterval(function(){ if (_rendered()) { _hide(); clearInterval(_bootPoll); return; } chk(); },200);
