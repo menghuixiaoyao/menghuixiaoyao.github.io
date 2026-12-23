@@ -1,5 +1,5 @@
 // v1898: dict persistent cache (only download when missing); index SWR; hashed assets cache-first.
-var CACHE='mhxy-assets-v56', DICT='mhxy-dict-v1', PAGE='mhxy-page-v58'; // v2011 // v1927 强制换新，防 index/main 版本错配面板变坏
+var CACHE='mhxy-assets-v57', DICT='mhxy-dict-v1', PAGE='mhxy-page-v59'; // v2012 // v1927 强制换新，防 index/main 版本错配面板变坏
 self.addEventListener('install',function(e){self.skipWaiting();e.waitUntil(fetch('index.html',{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){return caches.open(PAGE).then(function(c){return c.put('/index.html',new Response(t,{headers:{'Content-Type':'text/html'}}));});}).catch(function(){}));}); // v1990 安装只缓存首页, 不再addAll重下全部脚本抢刷新带宽; 缓存名不变保留已缓存哈希脚本
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return (k===CACHE||k===DICT||k===PAGE)?null:caches.delete(k);}));}).then(function(){return self.clients.claim();}));});
 self.addEventListener('fetch',function(e){
