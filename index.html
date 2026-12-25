@@ -11,18 +11,18 @@
 <style>html,body{background:#16131f;color:#ece6d8}</style>
 <link rel="preconnect" href="https://mhxy-game-api.yexiong262310.workers.dev">
 <link rel="preload" as="script" fetchpriority="low" href="i18n.js?h=9be4301490">
-<link rel="preload" as="script" fetchpriority="high" href="core.js?h=c28ebdf78c">
-<link rel="preload" as="script" fetchpriority="high" href="main.js?h=0381f77193">
+<link rel="preload" as="script" fetchpriority="high" href="core.js?h=4ceec67222">
+<link rel="preload" as="script" fetchpriority="high" href="main.js?h=44a1c7a597">
 <link rel="preload" as="script" fetchpriority="low" href="tail.js?h=c66f39374b">
 <script>(function(){try{var nl=(navigator.language||'zh').toLowerCase();var auto=nl.indexOf('zh')===0?'zh':(nl.indexOf('ja')===0?'ja':(nl.indexOf('ko')===0?'ko':(nl.indexOf('es')===0?'es':'en')));var host=String(window.__MHXY_ENTRY_HOST__||location.hostname||'').toLowerCase();var entry=(new URLSearchParams(location.search).get('portal')==='y8')?'en':((host==='xyxx.feyelo.com'||host==='129.203.162.50'||/^xy[2-5]\.feyelo\.com$/.test(host))?'zh':((host==='game.feyelo.com'||host==='menghuixiaoyao.github.io'||/^game[2-5]\.feyelo\.com$/.test(host))?'en':null));var lang=localStorage.getItem('mhxy_lang')||entry||auto;var file={en:'i18n-dict.js?h=513fe70c59',ja:'i18n-dict-ja.js?h=729376d748',jaw:'i18n-dict-jaw.js?h=acaf4d6c26',ko:'i18n-dict-ko.js?h=76eca70a06',kow:'i18n-dict-kow.js?h=10ed5cc016',es:'i18n-dict-es.js?h=67dad0b66c'}[lang];if(file){var l=document.createElement('link');l.rel='preload';l.as='script';l.href=file;document.head.appendChild(l);}}catch(e){}})();</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?h=8419b156c2">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?h=b241fcde35">
 <link rel="manifest" href="manifest.webmanifest?h=efb6df8c16">
 <script>
-window.__APP_VER = 2057;
+window.__APP_VER = 2058;
 window.__bootT0 = Date.now(); window.__bootLast = Date.now(); window.__bootStepTxt = ''; window.__bootErrs = [];
 try { window.addEventListener('error', function(e){ try { if (window.__bootErrs.length < 5) window.__bootErrs.push(e && e.message ? String(e.message).slice(0,160) + ' @' + String(e.filename || '').split('/').pop() + ':' + (e.lineno || 0) : 'res:' + String((e && e.target && (e.target.tagName + ':' + String(e.target.src || e.target.href || '').split('/').pop())) || 'unknown')); } catch(_){} }, true); } catch(_){}
-try{ if('serviceWorker' in navigator && /(^|\.)feyelo\.com$/.test(location.hostname)) navigator.serviceWorker.register('sw.js?v=2057',{updateViaCache:'none'}).catch(function(){}); }catch(_){} // v1990 刷新快: 不再每次强制update拉sw.js抢带宽
+try{ if('serviceWorker' in navigator && /(^|\.)feyelo\.com$/.test(location.hostname)) navigator.serviceWorker.register('sw.js?v=2058',{updateViaCache:'none'}).catch(function(){}); }catch(_){} // v1990 刷新快: 不再每次强制update拉sw.js抢带宽
 /* v2004 Ye令: 网页不许自己刷新。删版本自检自动整页重载(原: 加载8秒后发现新版就清缓存location.replace, 做数量时被打断)。新版下次手动刷新/重开时由SW后台更新带入。 */
 </script>
 <title>逍遥修仙 · 文字修仙</title>
@@ -172,7 +172,7 @@ nav#actions.main .act .t{font-size:15px}
 #sheet h2{margin:0 0 4px;font-size:17px;color:var(--gold)}
 #sheet .hint{font-size:12.5px;color:var(--dim);margin-bottom:10px}
 .row{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);content-visibility:auto;contain-intrinsic-size:auto 44px}
-.bagc .row{padding:4px 0;gap:6px}.bagc .btn{padding:4px 10px;font-size:12.5px;border-radius:7px}.bagc h3{margin:7px 0 1px;padding-bottom:2px}.bagc .hint{margin-bottom:5px}.bagc .lab small{font-size:11px}#sheet.bagopen{max-height:100%;background:rgba(34,29,46,.98)}#sheet.bagopen [data-close]{position:sticky;bottom:8px;z-index:5;background:#3a3350;box-shadow:0 -6px 14px rgba(0,0,0,.45)}#sheet .btn.full[data-close]{position:sticky;bottom:8px;z-index:5;background:#3a3350;box-shadow:0 -6px 14px rgba(0,0,0,.45)}#sheet .row:has(>.btn.full[data-close]),#sheet .row:has(>.btn.full[data-a="close"]),#sheet .grid2:has(>.btn.full[data-close]){position:sticky;bottom:8px;z-index:5;background:rgba(34,29,46,.98)}#sheet .topbtn1900{position:sticky;bottom:72px;float:right;z-index:6;background:#5a4520;color:var(--gold);border-radius:999px;padding:12px 18px;font-size:15px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.5)} /* v1899 Ye定: 别的关闭做成像背包那样(底部粘性全宽关闭) */ /* v1629 Ye 定：背包把游戏名字留出来 */
+.bagc .row{padding:4px 0;gap:6px}.bagc .btn{padding:4px 10px;font-size:12.5px;border-radius:7px}.bagc h3{margin:7px 0 1px;padding-bottom:2px}.bagc .hint{margin-bottom:5px}.bagc .lab small{font-size:11px}#sheet.bagopen{max-height:100%;background:rgba(34,29,46,.98)}#sheet.bagopen [data-close]{position:sticky;bottom:8px;z-index:5;background:#3a3350;box-shadow:0 -6px 14px rgba(0,0,0,.45)}#sheet .btn.full[data-close]{position:sticky;bottom:8px;z-index:5;background:#3a3350;box-shadow:0 -6px 14px rgba(0,0,0,.45)}#sheet>.btn.full.arrclose{margin-top:auto;position:sticky;bottom:8px;z-index:5;background:#3a3350;box-shadow:0 -6px 14px rgba(0,0,0,.45)} /* v2058 采集阵里面栏关闭同背包: 底部粘性全宽 */#sheet .row:has(>.btn.full[data-close]),#sheet .row:has(>.btn.full[data-a="close"]),#sheet .grid2:has(>.btn.full[data-close]){position:sticky;bottom:8px;z-index:5;background:rgba(34,29,46,.98)}#sheet .topbtn1900{position:sticky;bottom:72px;float:right;z-index:6;background:#5a4520;color:var(--gold);border-radius:999px;padding:12px 18px;font-size:15px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.5)} /* v1899 Ye定: 别的关闭做成像背包那样(底部粘性全宽关闭) */ /* v1629 Ye 定：背包把游戏名字留出来 */
 .row:last-child{border-bottom:none}
 .row .lab{flex:1}
 .row .lab small{color:var(--dim);display:block;font-size:12px}
@@ -191,7 +191,7 @@ nav#actions{margin-bottom:92px}
 .chat-msg b{color:#ffd700}
 .chat-sys{padding:4px 2px;font-size:13px;color:#ff9f43;text-align:center}
 .agrid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;max-width:320px;margin:8px auto}
-.acell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:22px;background:#16161e;border:1px solid #333;border-radius:8px}
+.acell{position:relative;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:22px;background:#16161e;border:1px solid #333;border-radius:8px}
 .acell.me{background:#3a2f10;border-color:#ffd700;box-shadow:0 0 6px #ffd70066}
 .acell.exit{background:#0e2f1a;border-color:#22c55e}
 .dpad{display:flex;flex-direction:column;align-items:center;gap:6px;margin:10px 0}
@@ -404,7 +404,7 @@ body.combating nav#actions:not(.main) .act .s{font-size:10px}
 <div id="meritLine" style="display:none;margin:2px 10px 4px;padding:5px 10px;border-radius:6px;background:rgba(200,80,80,.13);color:#ffb3b3;font-size:12px;text-align:center"></div>
 <header>
   <div class="top">
-    <h1 id="title">逍遥修仙 <a href="novel.html" style="text-decoration:none"><small style="font-size:10px;color:#666">v2057</small></a><span id="skyTitle" style="display:none;font-size:11px;font-weight:normal;color:#a9c3ff;margin-left:6px"></span><span id="qiTitle" style="font-size:11px;font-weight:normal;color:#9fd8a9;margin-left:6px"><span style="position:relative;display:inline-block"><span id="qiNum" style="position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-size:9px;line-height:1;font-weight:bold;color:#dfffe3"></span>🌫️ 灵气</span></span></h1>
+    <h1 id="title">逍遥修仙 <a href="novel.html" style="text-decoration:none"><small style="font-size:10px;color:#666">v2058</small></a><span id="skyTitle" style="display:none;font-size:11px;font-weight:normal;color:#a9c3ff;margin-left:6px"></span><span id="qiTitle" style="font-size:11px;font-weight:normal;color:#9fd8a9;margin-left:6px"><span style="position:relative;display:inline-block"><span id="qiNum" style="position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-size:9px;line-height:1;font-weight:bold;color:#dfffe3"></span>🌫️ 灵气</span></span></h1>
     <span class="lvl"><span id="lv">凡人 Lv.1</span></span>
     <button class="icon-btn" id="menuBtn">☰</button>
   </div>
@@ -461,10 +461,10 @@ var file={en:'i18n-dict.js?h=513fe70c59',ja:'i18n-dict-ja.js?h=729376d748',jaw:'
 if(file)document.write('<script src="'+file+'" charset="utf-8"><\/script>');})();
 </script>
 <script src="i18n.js?h=9be4301490" defer charset="utf-8"></script>
-<script id="core" src="core.js?h=c28ebdf78c" defer charset="utf-8" onload="window.__bootStep&&window.__bootStep('核心已加载…')" onerror="window.__loadErr=1"></script>
+<script id="core" src="core.js?h=4ceec67222" defer charset="utf-8" onload="window.__bootStep&&window.__bootStep('核心已加载…')" onerror="window.__loadErr=1"></script>
 
 <!-- ===================== 界面 ===================== -->
-<script src="main.js?h=0381f77193" defer charset="utf-8" onload="window.__bootStep&&window.__bootStep('界面加载中…')" onerror="window.__loadErr=1"></script>
+<script src="main.js?h=44a1c7a597" defer charset="utf-8" onload="window.__bootStep&&window.__bootStep('界面加载中…')" onerror="window.__loadErr=1"></script>
 <script src="main-data.js?h=62c8ab32a3" defer charset="utf-8"></script>
 
 <script src="tail.js?h=c66f39374b" defer charset="utf-8" onload="window.__bootStep&&window.__bootStep('正在进入…')" onerror="window.__loadErr=1"></script>
