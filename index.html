@@ -12,17 +12,17 @@
 <link rel="preconnect" href="https://mhxy-game-api.yexiong262310.workers.dev">
 <link rel="preload" as="script" fetchpriority="low" href="i18n.js?h=9be4301490">
 <link rel="preload" as="script" fetchpriority="high" href="core.js?h=4355f927f3">
-<link rel="preload" as="script" fetchpriority="high" href="main.js?h=4727ab1862">
+<link rel="preload" as="script" fetchpriority="high" href="main.js?h=2451cd449a">
 <link rel="preload" as="script" fetchpriority="low" href="tail.js?h=ac2fe52f40">
 <script>(function(){try{var nl=(navigator.language||'zh').toLowerCase();var auto=nl.indexOf('zh')===0?'zh':(nl.indexOf('ja')===0?'ja':(nl.indexOf('ko')===0?'ko':(nl.indexOf('es')===0?'es':'en')));var host=String(window.__MHXY_ENTRY_HOST__||location.hostname||'').toLowerCase();var entry=(new URLSearchParams(location.search).get('portal')==='y8')?'en':((host==='xyxx.feyelo.com'||host==='129.203.162.50'||/^xy[2-5]\.feyelo\.com$/.test(host))?'zh':((host==='game.feyelo.com'||host==='menghuixiaoyao.github.io'||/^game[2-5]\.feyelo\.com$/.test(host))?'en':null));var lang=localStorage.getItem('mhxy_lang')||entry||auto;var file={en:'i18n-dict.js?h=513fe70c59',ja:'i18n-dict-ja.js?h=729376d748',jaw:'i18n-dict-jaw.js?h=acaf4d6c26',ko:'i18n-dict-ko.js?h=76eca70a06',kow:'i18n-dict-kow.js?h=10ed5cc016',es:'i18n-dict-es.js?h=67dad0b66c'}[lang];if(file){var l=document.createElement('link');l.rel='preload';l.as='script';l.href=file;document.head.appendChild(l);}}catch(e){}})();</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?h=8419b156c2">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?h=b241fcde35">
 <link rel="manifest" href="manifest.webmanifest?h=efb6df8c16">
 <script>
-window.__APP_VER = 2034;
+window.__APP_VER = 2035;
 window.__bootT0 = Date.now(); window.__bootLast = Date.now(); window.__bootStepTxt = ''; window.__bootErrs = [];
 try { window.addEventListener('error', function(e){ try { if (window.__bootErrs.length < 5) window.__bootErrs.push(e && e.message ? String(e.message).slice(0,160) + ' @' + String(e.filename || '').split('/').pop() + ':' + (e.lineno || 0) : 'res:' + String((e && e.target && (e.target.tagName + ':' + String(e.target.src || e.target.href || '').split('/').pop())) || 'unknown')); } catch(_){} }, true); } catch(_){}
-try{ if('serviceWorker' in navigator && /(^|\.)feyelo\.com$/.test(location.hostname)) navigator.serviceWorker.register('sw.js?v=2034',{updateViaCache:'none'}).catch(function(){}); }catch(_){} // v1990 刷新快: 不再每次强制update拉sw.js抢带宽
+try{ if('serviceWorker' in navigator && /(^|\.)feyelo\.com$/.test(location.hostname)) navigator.serviceWorker.register('sw.js?v=2035',{updateViaCache:'none'}).catch(function(){}); }catch(_){} // v1990 刷新快: 不再每次强制update拉sw.js抢带宽
 /* v2004 Ye令: 网页不许自己刷新。删版本自检自动整页重载(原: 加载8秒后发现新版就清缓存location.replace, 做数量时被打断)。新版下次手动刷新/重开时由SW后台更新带入。 */
 </script>
 <title>逍遥修仙 · 文字修仙</title>
@@ -404,7 +404,7 @@ body.combating nav#actions:not(.main) .act .s{font-size:10px}
 <div id="meritLine" style="display:none;margin:2px 10px 4px;padding:5px 10px;border-radius:6px;background:rgba(200,80,80,.13);color:#ffb3b3;font-size:12px;text-align:center"></div>
 <header>
   <div class="top">
-    <h1 id="title">逍遥修仙 <a href="novel.html" style="text-decoration:none"><small style="font-size:10px;color:#666">v2034</small></a><span id="skyTitle" style="display:none;font-size:11px;font-weight:normal;color:#a9c3ff;margin-left:6px"></span><span id="qiTitle" style="font-size:11px;font-weight:normal;color:#9fd8a9;margin-left:6px"><span style="position:relative;display:inline-block"><span id="qiNum" style="position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-size:9px;line-height:1;font-weight:bold;color:#dfffe3"></span>🌫️ 灵气</span></span></h1>
+    <h1 id="title">逍遥修仙 <a href="novel.html" style="text-decoration:none"><small style="font-size:10px;color:#666">v2035</small></a><span id="skyTitle" style="display:none;font-size:11px;font-weight:normal;color:#a9c3ff;margin-left:6px"></span><span id="qiTitle" style="font-size:11px;font-weight:normal;color:#9fd8a9;margin-left:6px"><span style="position:relative;display:inline-block"><span id="qiNum" style="position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-size:9px;line-height:1;font-weight:bold;color:#dfffe3"></span>🌫️ 灵气</span></span></h1>
     <span class="lvl"><span id="lv">凡人 Lv.1</span></span>
     <button class="icon-btn" id="menuBtn">☰</button>
   </div>
@@ -464,7 +464,7 @@ if(file)document.write('<script src="'+file+'" charset="utf-8"><\/script>');})()
 <script id="core" src="core.js?h=4355f927f3" defer charset="utf-8" onload="window.__bootStep&&window.__bootStep('核心已加载…')" onerror="window.__loadErr=1"></script>
 
 <!-- ===================== 界面 ===================== -->
-<script src="main.js?h=4727ab1862" defer charset="utf-8" onload="window.__bootStep&&window.__bootStep('界面加载中…')" onerror="window.__loadErr=1"></script>
+<script src="main.js?h=2451cd449a" defer charset="utf-8" onload="window.__bootStep&&window.__bootStep('界面加载中…')" onerror="window.__loadErr=1"></script>
 <script src="main-data.js?h=62c8ab32a3" defer charset="utf-8"></script>
 
 <script src="tail.js?h=ac2fe52f40" defer charset="utf-8" onload="window.__bootStep&&window.__bootStep('正在进入…')" onerror="window.__loadErr=1"></script>
