@@ -1,0 +1,26 @@
+# Workers Static Assets cache rules (GitHub Pages ignores this file).
+# Hashed scripts (?h=) and stable art: immutable. Index/sw: revalidate.
+/*.js
+  Cache-Control: public, max-age=31536000, immutable
+/sw.js
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+/*.html
+  Cache-Control: public, max-age=600
+/index.html
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+/av/*
+  Cache-Control: public, max-age=31536000, immutable
+/star/*
+  Cache-Control: public, max-age=31536000, immutable
+/novel-img/*
+  Cache-Control: public, max-age=31536000, immutable
+/*.png
+  Cache-Control: public, max-age=31536000, immutable
+/manifest.webmanifest
+  Cache-Control: public, max-age=86400
+/robots.txt
+  Cache-Control: public, max-age=3600
+/sitemap.xml
+  Cache-Control: public, max-age=3600
