@@ -15,14 +15,14 @@
 <link rel="preconnect" href="https://mhxy-game-api.yexiong262310.workers.dev">
 <link rel="preload" as="script" fetchpriority="high" href="i18n.js?h=8bad533061">
 <link rel="preload" as="script" fetchpriority="high" href="core.js?h=f10f5123a2">
-<link rel="preload" as="script" fetchpriority="high" href="main.js?h=cf42f2e145">
-<link rel="preload" as="script" fetchpriority="high" href="tail.js?h=7c119ed306">
+<link rel="preload" as="script" fetchpriority="high" href="main.js?h=ec04b92754">
+<link rel="preload" as="script" fetchpriority="high" href="tail.js?h=a9bdcc9244">
 <script>(function(){try{var a=(navigator.language||"zh").toLowerCase(),n=a.indexOf("zh")===0?"zh":a.indexOf("ja")===0?"ja":a.indexOf("ko")===0?"ko":a.indexOf("es")===0?"es":"en",i=String(window.__MHXY_ENTRY_HOST__||location.hostname||"").toLowerCase(),t=new URLSearchParams(location.search).get("portal")==="y8"?"en":i==="xyxx.feyelo.com"||i==="129.203.162.50"||/^xy[2-5]\.feyelo\.com$/.test(i)?"zh":null,o=localStorage.getItem("mhxy_lang")||t||n;["zh","en","ja","jaw","ko","kow","es"].indexOf(o)<0&&(o=t||n);var c={en:"i18n-dict.js?h=9ccd6a70fa",ja:"i18n-dict-ja.js?h=f0e5e760ba",jaw:"i18n-dict-jaw.js?h=f0db8fc8e2",ko:"i18n-dict-ko.js?h=f0423a5746",kow:"i18n-dict-kow.js?h=38debbf36a",es:"i18n-dict-es.js?h=37e5335fd2"}[o];if(c){var e=document.createElement("link");e.rel="preload",e.as="script",e.fetchPriority="high",e.href=c,document.head.appendChild(e)}}catch{}})();
 </script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?h=8419b156c2">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?h=b241fcde35">
 <link rel="manifest" href="manifest.webmanifest?h=efb6df8c16">
-<script>window.__APP_VER=2089,window.__bootT0=Date.now(),window.__bootLast=Date.now(),window.__bootStepTxt="",window.__bootErrs=[];try{window.addEventListener("error",function(t){try{window.__bootErrs.length<5&&window.__bootErrs.push(t&&t.message?String(t.message).slice(0,160)+" @"+String(t.filename||"").split("/").pop()+":"+(t.lineno||0):"res:"+String(t&&t.target&&t.target.tagName+":"+String(t.target.src||t.target.href||"").split("/").pop()||"unknown"))}catch{}},!0)}catch{}try{"serviceWorker"in navigator&&/(^|\.)feyelo\.com$/.test(location.hostname)&&navigator.serviceWorker.register("sw.js?v=2089",{updateViaCache:"none"}).catch(function(){})}catch{}
+<script>window.__APP_VER=2090,window.__bootT0=Date.now(),window.__bootLast=Date.now(),window.__bootStepTxt="",window.__bootErrs=[];try{window.addEventListener("error",function(t){try{window.__bootErrs.length<5&&window.__bootErrs.push(t&&t.message?String(t.message).slice(0,160)+" @"+String(t.filename||"").split("/").pop()+":"+(t.lineno||0):"res:"+String(t&&t.target&&t.target.tagName+":"+String(t.target.src||t.target.href||"").split("/").pop()||"unknown"))}catch{}},!0)}catch{}try{"serviceWorker"in navigator&&/(^|\.)feyelo\.com$/.test(location.hostname)&&navigator.serviceWorker.register("sw.js?v=2090",{updateViaCache:"none"}).catch(function(){})}catch{}
 </script>
 <title>逍遥修仙 · 文字修仙</title>
 <meta name="description" content="《逍遥修仙》魔法与剑的奇幻养成文字游戏：放置穿越修仙、自创功法、规则自由交易，玩家参与设计打造自己的修仙世界。免费畅玩，浏览器打开就能玩。">
@@ -59,7 +59,7 @@
 <div id="meritLine" style="display:none;margin:2px 10px 4px;padding:5px 10px;border-radius:6px;background:rgba(200,80,80,.13);color:#ffb3b3;font-size:12px;text-align:center"></div>
 <header>
   <div class="top">
-    <h1 id="title">逍遥修仙 <a href="novel.html" style="text-decoration:none"><small style="font-size:10px;color:#666">v2089</small></a><span id="skyTitle" style="display:none;font-size:11px;font-weight:normal;color:#a9c3ff;margin-left:6px"></span><span id="qiTitle" style="font-size:11px;font-weight:normal;color:#9fd8a9;margin-left:6px"><span style="position:relative;display:inline-block"><span id="qiNum" style="position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-size:9px;line-height:1;font-weight:bold;color:#dfffe3"></span>🌫️ 灵气</span></span></h1>
+    <h1 id="title">逍遥修仙 <a href="novel.html" style="text-decoration:none"><small style="font-size:10px;color:#666">v2090</small></a><span id="skyTitle" style="display:none;font-size:11px;font-weight:normal;color:#a9c3ff;margin-left:6px"></span><span id="qiTitle" style="font-size:11px;font-weight:normal;color:#9fd8a9;margin-left:6px"><span style="position:relative;display:inline-block"><span id="qiNum" style="position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-size:9px;line-height:1;font-weight:bold;color:#dfffe3"></span>🌫️ 灵气</span></span></h1>
     <span class="lvl"><span id="lv">凡人 Lv.1</span></span>
     <button class="icon-btn" id="menuBtn">☰</button>
   </div>
@@ -117,9 +117,9 @@
 <script id="core" src="core.js?h=f10f5123a2" defer charset="utf-8" onload="window.__bootStep&&window.__bootStep('核心已加载…')" onerror="window.__loadErr=1"></script>
 
 <!-- ===================== 界面 ===================== -->
-<script src="main.js?h=cf42f2e145" defer charset="utf-8" onload="window.__bootStep&&window.__bootStep('界面加载中…')" onerror="window.__loadErr=1"></script>
+<script src="main.js?h=ec04b92754" defer charset="utf-8" onload="window.__bootStep&&window.__bootStep('界面加载中…')" onerror="window.__loadErr=1"></script>
 
-<script src="tail.js?h=7c119ed306" defer charset="utf-8" onload="window.__bootStep&&window.__bootStep('正在进入…')" onerror="window.__loadErr=1"></script>
+<script src="tail.js?h=a9bdcc9244" defer charset="utf-8" onload="window.__bootStep&&window.__bootStep('正在进入…')" onerror="window.__loadErr=1"></script>
 <div id="loadRetry" style="display:none;position:fixed;inset:0;background:rgba(10,10,20,.93);z-index:99998;align-items:center;justify-content:center;flex-direction:column;color:#eee;font-size:16px;padding:24px;text-align:center">
 <div>游戏加载不完整，可能网络波动截断了文件。</div>
 <div id="loadRetryInfo" style="font-size:12px;color:#999;margin-top:8px;max-width:90%;word-break:break-all"></div>
