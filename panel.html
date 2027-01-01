@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<script>if(location.protocol==="http:"&&/(^|\.)feyelo\.com$/.test(location.hostname))location.replace("https://"+location.host+location.pathname+location.search+location.hash);</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<script>(function(){try{if(new URLSearchParams(location.search).get('portal')==='y8'){document.documentElement.classList.add('y8-portal');document.documentElement.lang='en';window.__y8PortalMode=true;}}catch(e){}})();</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#16131f">
+<style>html,body{background:#16131f;color:#ece6d8}</style>
+<link rel="preconnect" href="https://mhxy-game-api.yexiong262310.workers.dev">
+<link rel="preload" as="script" fetchpriority="high" href="i18n.js?h=3be1c37d61">
+<link rel="preload" as="script" fetchpriority="high" href="core.js?h=6232e68d9f">
+<link rel="preload" as="script" fetchpriority="high" href="main.js?h=0292d0a5ec">
+<link rel="preload" as="script" fetchpriority="high" href="tail.js?h=869babddcf">
+<script>(function(){try{var nl=(navigator.language||'zh').toLowerCase();var auto=nl.indexOf('zh')===0?'zh':(nl.indexOf('ja')===0?'ja':(nl.indexOf('ko')===0?'ko':(nl.indexOf('es')===0?'es':'en')));var host=String(window.__MHXY_ENTRY_HOST__||location.hostname||'').toLowerCase();var entry=(new URLSearchParams(location.search).get('portal')==='y8')?'en':((host==='xyxx.feyelo.com'||host==='129.203.162.50'||/^xy[2-5]\.feyelo\.com$/.test(host))?'zh':null);var lang=localStorage.getItem('mhxy_lang')||entry||auto;if(['zh','en','ja','jaw','ko','kow','es'].indexOf(lang)<0)lang=entry||auto;var file={en:'i18n-dict.js?h=338e90087c',ja:'i18n-dict-ja.js?h=5adedd8598',jaw:'i18n-dict-jaw.js?h=0c8cdb7f45',ko:'i18n-dict-ko.js?h=1159e75e7e',kow:'i18n-dict-kow.js?h=1f34cb7315',es:'i18n-dict-es.js?h=d02c02d119'}[lang];if(file){var l=document.createElement('link');l.rel='preload';l.as='script';l.fetchPriority='high';l.href=file;document.head.appendChild(l);}}catch(e){}})();</script>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?h=8419b156c2">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?h=b241fcde35">
+<link rel="manifest" href="manifest.webmanifest?h=efb6df8c16">
+<script>
+window.__APP_VER = 2098;
+window.__bootT0 = Date.now(); window.__bootLast = Date.now(); window.__bootStepTxt = ''; window.__bootErrs = [];
+try { window.addEventListener('error', function(e){ try { if (window.__bootErrs.length < 5) window.__bootErrs.push(e && e.message ? String(e.message).slice(0,160) + ' @' + String(e.filename || '').split('/').pop() + ':' + (e.lineno || 0) : 'res:' + String((e && e.target && (e.target.tagName + ':' + String(e.target.src || e.target.href || '').split('/').pop())) || 'unknown')); } catch(_){} }, true); } catch(_){}
+try{ if('serviceWorker' in navigator && /(^|\.)feyelo\.com$/.test(location.hostname)) navigator.serviceWorker.register('sw.js?v=2098',{updateViaCache:'none'}).catch(function(){}); }catch(_){} // v1990 刷新快: 不再每次强制update拉sw.js抢带宽
+/* v2004 Ye令: 网页不许自己刷新。删版本自检自动整页重载(原: 加载8秒后发现新版就清缓存location.replace, 做数量时被打断)。新版下次手动刷新/重开时由SW后台更新带入。 */
+</script>
+<title>逍遥修仙 · 文字修仙</title>
+<meta name="description" content="《逍遥修仙》魔法与剑的奇幻养成文字游戏：放置穿越修仙、自创功法、规则自由交易，玩家参与设计打造自己的修仙世界。免费畅玩，浏览器打开就能玩。">
+<link rel="canonical" href="https://game.feyelo.com/">
+<style>
+:root{
+  --bg:#16131f; --panel:#221d2e; --panel2:#2b2539; --line:#3a3350;
+  --text:#ece6d8; --dim:#a39cb3; --gold:#e8c26a; --red:#e8685a; --green:#6fd08c;
+  --blue:#6aa8e8; --purple:#b48cf0; --orange:#f0a35a;
+  --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px); --uizoom:1; --sheetTop:68px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  font-size:15px;line-height:1.55;overscroll-behavior:none}
+body{display:flex;flex-direction:column;height:100vh;height:100dvh;max-width:640px;margin:0 auto}
+@media (min-width:768px){html{zoom:1.12}body{max-width:960px}}
+@media (min-width:1200px){html{zoom:1.25}body{max-width:1240px}}
+html.y8-portal,html.y8-portal body{overflow:hidden;scrollbar-width:none}
+html.y8-portal::-webkit-scrollbar,html.y8-portal body::-webkit-scrollbar{display:none;width:0;height:0}
+html.y8-portal #log,html.y8-portal #sheet,html.y8-portal .cfmsgs{scrollbar-width:none}
+html.y8-portal #log::-webkit-scrollbar,html.y8-portal #sheet::-webkit-scrollbar,html.y8-portal .cfmsgs::-webkit-scrollbar{display:none;width:0;height:0}
+html.y8-portal{zoom:1}
+html.y8-portal body{max-width:960px;width:100%}
+#y8FsBtn{display:none}
+html.y8-portal #y8FsBtn{display:flex;position:fixed;right:10px;bottom:calc(10px + var(--safe-b));z-index:100002;width:40px;height:40px;border-radius:50%;align-items:center;justify-content:center;background:rgba(34,29,46,.85);border:1px solid var(--line);color:var(--gold);font-size:18px;cursor:pointer}
+@media (max-width:480px){.top h1{font-size:16px;letter-spacing:1px}.attr b{font-size:14px}.attr small{font-size:10px}header{padding-left:8px;padding-right:8px}.bars{gap:4px 6px}}
+@media (max-width:360px){.attrs{gap:3px}.top h1{font-size:15px}}
+button{font:inherit;color:inherit;border:none;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.4;cursor:default}
+header{padding:calc(8px + var(--safe-t)) 12px 8px;background:linear-gradient(180deg,#2a2238,#1d1828);border-bottom:1px solid var(--line);flex:none}
+.top{display:flex;align-items:center;gap:8px}
+.top h1{font-size:18px;margin:0;color:var(--gold);letter-spacing:2px;flex:1;user-select:none}
+.lvl{font-weight:700;color:var(--gold)}
+.icon-btn{background:var(--panel2);border-radius:8px;padding:4px 10px;font-size:14px;color:var(--dim)}
+.bars{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;margin-top:6px}
+.bar{position:relative;height:16px;background:#130f1b;border-radius:8px;overflow:hidden;font-size:11px}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:8px;transition:width .3s}
+.bar span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-shadow:0 1px 2px #000;white-space:nowrap}
+.bar.hp i{background:linear-gradient(90deg,#2a8a3a,#4ac05a)}
+.bar.mp i{background:linear-gradient(90deg,#3c6fb0,#6aa8e8)}
+.bar.mp.xian i{background:linear-gradient(90deg,#7b2ff7,#b388ff)}
+@keyframes pkshake{0%,100%{transform:translate(0,0)}20%{transform:translate(-6px,3px)}40%{transform:translate(5px,-4px)}60%{transform:translate(-4px,-3px)}80%{transform:translate(4px,3px)}}
+#combat.shake{animation:pkshake .3s}
+#tbPanel.shake{animation:pkshake .3s}
+@keyframes hithurt{0%{filter:brightness(2)}100%{filter:brightness(1)}}
+.bar.hp.hurt i{animation:hithurt .4s}
+.bl .critdmg{font-size:16px;font-weight:bold;color:#ff5252}
+.bar.hp{position:relative;overflow:visible}
+.bar.hp .ghost{position:absolute;top:0;left:0;height:100%;background:rgba(255,80,80,.65);transition:width .8s ease-out;pointer-events:none}
+@keyframes dmgup{0%{opacity:0;transform:translateY(4px) scale(.7)}12%{opacity:1;transform:translateY(0) scale(1.2)}25%{transform:translateY(-4px) scale(1);opacity:1}65%{opacity:1;transform:translateY(-26px)}100%{opacity:0;transform:translateY(-46px) scale(.92)}}
+.dmgnum{position:absolute;right:8px;top:0;font-size:16px;font-weight:bold;color:#ff5252;text-shadow:0 1px 3px rgba(0,0,0,.6);animation:dmgup 1.8s ease-out forwards;pointer-events:none;z-index:2}
+.floatxt{position:absolute;left:50%;top:-2px;transform:translateX(-50%);font-size:15px;font-weight:bold;pointer-events:none;z-index:3;white-space:nowrap}
+@keyframes dodgeSlide{0%{opacity:0;transform:translateX(-50%) translateX(0)}15%{opacity:1}60%{opacity:1;transform:translateX(-50%) translateX(22px)}100%{opacity:0;transform:translateX(-50%) translateX(36px)}}
+.floatxt.dodge{color:#7ec8ff;text-shadow:0 1px 3px rgba(0,0,0,.6);animation:dodgeSlide 1.6s ease-out forwards}
+@keyframes dodgeMove{0%{transform:translateX(0)}25%{transform:translateX(28px)}55%{transform:translateX(28px)}100%{transform:translateX(0)}}
+.turnbanner{text-align:center;padding:8px;margin:6px 0;border-radius:8px;font-weight:bold;font-size:16px}.turnbanner.me{background:#1a3a6a;color:#9ed0ff;border:2px solid #4287f5}.turnbanner.foe{background:#6a1a1a;color:#ffb3b3;border:2px solid #f54242}
+.dodging{animation:dodgeMove .95s ease-out}
+@keyframes lungeUp{0%{transform:translateY(0)}35%{transform:translateY(-24px)}100%{transform:translateY(0)}}
+@keyframes lungeDown{0%{transform:translateY(0)}35%{transform:translateY(24px)}100%{transform:translateY(0)}}
+.cf.lunge-up{animation:lungeUp .5s ease-out}
+.cf.lunge-down{animation:lungeDown .5s ease-out}
+@keyframes critPop{0%{opacity:0;transform:translateX(-50%) scale(.4)}16%{opacity:1;transform:translateX(-50%) scale(1.45)}32%{transform:translateX(-50%) scale(1);opacity:1}68%{opacity:1;transform:translateX(-50%) translateY(-16px)}100%{opacity:0;transform:translateX(-50%) translateY(-30px) scale(1.05)}}
+.floatxt.crit{color:#ff9800;font-size:19px;text-shadow:0 2px 5px rgba(0,0,0,.7);animation:critPop 1.8s ease-out forwards}
+@keyframes blockShake{0%{opacity:0;transform:translateX(-50%)}12%{opacity:1;transform:translateX(calc(-50% - 5px))}24%{transform:translateX(calc(-50% + 5px))}36%{transform:translateX(calc(-50% - 3px))}48%{transform:translateX(-50%);opacity:1}72%{opacity:1;transform:translateX(-50%) translateY(-8px)}100%{opacity:0;transform:translateX(-50%) translateY(-18px)}}
+.floatxt.block{color:#ffd700;text-shadow:0 1px 3px rgba(0,0,0,.6);animation:blockShake 1.7s ease-out forwards}
+.bar.mp.over i{background:linear-gradient(90deg,#1a3a6c,#2a6ab0)}
+.bar.mp.xian.over i{background:linear-gradient(90deg,#8a1a1a,#e04040)}
+.bar.vig i{background:linear-gradient(90deg,#a67c52,#d4a574)}
+.bar.xp i{background:linear-gradient(90deg,#b8860b,#ffd700)}
+#manaNeedWrap.xp i,.bar.xp i{background:linear-gradient(90deg,#b8860b,#ffd700)}
+.bar.xp i{background:linear-gradient(90deg,#a8862e,#e8c26a)}
+.bar.alc i{background:linear-gradient(90deg,#6d4fb0,#b48cf0)}
+.rk1{color:#d6d3dc}.rk2{color:#4f9dff;font-weight:600}.rk3{color:#5fe07a;font-weight:700}.rk4{color:#ff9a2e;font-weight:700}.rk5{color:#ff4d4d;font-weight:800;text-shadow:0 0 6px rgba(255,80,80,.5)}
+.scene{background:#1a1424;border:1px solid #3a2d52;border-radius:10px;padding:10px 12px;line-height:1.7;margin:6px 0 10px;font-size:14px}
+.bar.mana i{background:linear-gradient(90deg,#2a8f9a,#5fd8e0)}
+.attrs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:7px}
+.attr{background:var(--panel2);border-radius:8px;text-align:center;padding:3px 0 2px}
+.attr small{display:block;font-size:11px;color:var(--dim);line-height:1.2}
+.attr b{font-size:16px}
+.meta{display:flex;justify-content:space-between;margin-top:6px;font-size:13px;color:var(--dim)}
+.meta b{color:var(--text)}
+.stam b{color:var(--green);font-size:15px}
+#log{flex:1;overflow-y:auto;padding:10px 12px 16px;-webkit-overflow-scrolling:touch}
+.e{margin:0 0 8px;padding:8px 10px;background:var(--panel);border-radius:10px;border-left:3px solid var(--line);animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.e.sys{border-left-color:var(--dim);color:var(--dim);font-size:13px}
+.e.good{border-left-color:var(--green)} .e.bad{border-left-color:var(--red)}
+.e.gold{border-left-color:var(--gold)} .e.alc{border-left-color:var(--purple)} .e.pk{border-left-color:var(--orange)}
+.e .ts{float:right;font-size:11px;color:#6d6680;margin-left:6px}
+.e details{margin-top:4px;font-size:12.5px;color:#cfc8dc}
+.e summary{color:var(--dim);cursor:pointer}
+.bl{padding:1px 0}
+.bl.rd{color:#7d7592;font-size:11px;margin-top:3px}
+b.p{color:var(--blue)} b.x{color:var(--red)} .g{color:var(--green)} .r{color:var(--red)} .y{color:var(--gold)} .pu{color:var(--purple)}
+.q3{color:#f0a35a;font-weight:700}.q2{color:#6aa8e8}.q1{color:#a39cb3}.gq1{color:#e6e3ea}.gq2{color:#4fd06a}.gq3{color:#4f9dff;font-weight:600}.gq4{color:#b77cff;font-weight:700}.gq5{color:#ff9a2e;font-weight:700}.toolRainbow{background:linear-gradient(90deg,#ff5f57,#ff9f43,#ffd93d,#6bcb77,#4d96ff,#9b5de5);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
+#bcBanner{display:none;position:fixed;top:0;left:0;right:0;z-index:99;background:linear-gradient(90deg,#3a2410,#6b4210,#3a2410);border-bottom:2px solid #ff9a2e;color:#ffe9c4;text-align:center;font-size:13px;font-weight:700;padding:8px 40px;animation:bcIn .3s ease-out}
+@keyframes bcIn{from{transform:translateY(-100%)}to{transform:translateY(0)}}
+#combat{flex:none;background:var(--panel);border-top:1px solid var(--line);padding:8px 12px;display:none}
+#combat.on{display:block}
+body.combating .bars{display:none} /* v837 战斗时隐藏顶部血条法条 */
+.cf{display:grid;grid-template-columns:64px 1fr 1fr;gap:4px 8px;align-items:center;font-size:12px;margin-bottom:4px;position:relative}
+.cf .bar span{font-size:10px}
+.cf .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+.cf .shield{color:var(--gold);font-size:11px}
+nav#actions{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 12px 6px;background:#1d1828;border-top:1px solid var(--line);margin-top:auto} /* v489 主界面也贴底 */
+.act{background:var(--panel2);border-radius:12px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:1px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)}
+.act:active:not(:disabled){transform:scale(.97);background:#342d45}
+.act .t{font-size:16px;font-weight:700}
+.act .s{font-size:11px;color:var(--dim)}
+.act.primary{background:linear-gradient(180deg,#5a4520,#3d2f18);color:var(--gold)}
+.act.white{background:linear-gradient(180deg,#f0f0f0,#c8c8c8);color:#222}
+.act.gold{background:linear-gradient(180deg,#a8842a,#6b5518);color:#ffe9a8}
+/* 战斗界面紧凑化：大幅减小占屏 */
+nav#actions:not(.main){gap:2px;padding:2px 4px 2px;margin-top:auto} /* v476 再缩小贴底；v826 还原v822/v825的遮挡，日志可见 */
+nav#actions:not(.main) .act{padding:2px 1px;border-radius:6px}
+nav#actions:not(.main) .act .t{font-size:11px}
+nav#actions:not(.main) .act .s{font-size:8px}
+/* v1972 Ye报战斗按钮灰看不清: 普通按钮底色#2b2539太暗+副字dim太灰, 与白色普通攻击反差过大像禁用。只提亮颜色, 布局/字号/位置不动; gold/white/danger/skill/primary保持原色, disabled仍opacity.4 */
+nav#actions:not(.main) .act:not(.gold):not(.white):not(.danger):not(.skill):not(.primary){background:linear-gradient(180deg,#4d4268,#3a3252);color:#fff8ec;border:1px solid #71639a}
+nav#actions:not(.main) .act .s{color:#d9d1ea}
+nav#actions:not(.main) .act.white .s{color:#444}
+nav#actions:not(.main) .act.gold .s{color:#ffe9a8}
+#combat .cf{padding:2px 0}
+#combat{font-size:12px}
+.act.danger{background:linear-gradient(180deg,#5a2620,#3d1a16)}
+.act.skill{background:linear-gradient(180deg,#2c3a5c,#1f2940)}
+/* 主界面 7 个按钮：上排 4 个、下排 3 个（12 栅格） */
+nav#actions.main{grid-template-columns:repeat(12,1fr);gap:7px}
+nav#actions.main .act{grid-column:span 3;padding:8px 2px}
+#mainMenuDrop2 .act,#mainMenuDrop .act{grid-column:auto !important}
+nav#actions.main .act:nth-child(n+5){grid-column:span 4}
+nav#actions.main .act .t{font-size:15px}
+.meta .gold b{color:var(--gold)}
+#sheet h3{margin:12px 0 2px;font-size:13px;color:var(--dim);font-weight:600;border-bottom:1px solid var(--line);padding-bottom:4px}
+.btn.on{background:#2f5a3a;color:#bff0c8}
+.tag{font-size:11px;padding:1px 6px;border-radius:6px;background:var(--panel2);color:var(--dim);margin-left:4px}
+.warn{background:#3d1a16;color:#ffb3aa;border-radius:8px;padding:6px 10px;font-size:12.5px;margin-bottom:8px}
+/* sheet */
+#mask{position:fixed;left:0;right:0;bottom:0;top:var(--sheetTop,68px);background:rgba(0,0,0,.55);display:none;z-index:10;align-items:stretch;justify-content:center;overscroll-behavior:contain} /* v1936 fixed panel: top under hp/mp bars, bottom physical, no vv calc */
+#mask.on{display:flex}
+#sheet{flex:none;width:100%;max-width:640px;height:100%;max-height:100%;display:flex;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;background:rgba(34,29,46,.92);border-radius:18px 18px 0 0;padding:14px 14px calc(16px + var(--safe-b));animation:up .2s ease}
+#sheet.full{max-width:100%;max-height:100%;border-radius:18px 18px 0 0;display:flex;flex-direction:column;padding:12px} /* v1899 Ye定: 每栏绝不全屏, 留名字等级天气行+生命蓝条 */
+@keyframes up{from{opacity:.5}to{opacity:1}}
+#sheet>*{flex:none}#sheet>.btn.full[data-close],#sheet>.btn.full[data-a="close"],#sheet>.row:has(>.btn.full[data-close]),#sheet>.row:has(>.btn.full[data-a="close"]),#sheet>.grid2:has(>.btn.full[data-close]){margin-top:auto}#sheet:has(>.topbtn1900)>.topbtn1900{margin-top:auto;align-self:flex-end}#sheet:has(>.topbtn1900)>.btn.full[data-close]{margin-top:10px}#sheet>#charScroll{flex:1 1 0;min-height:0;height:auto!important;max-height:none!important} /* v1903 统一面板高度: 关闭贴底, 人物内滚填满 */
+#sheet h2{margin:0 0 4px;font-size:17px;color:var(--gold)}
+#sheet .hint{font-size:12.5px;color:var(--dim);margin-bottom:10px}
+.row{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);content-visibility:auto;contain-intrinsic-size:auto 44px}
+.bagc .row{padding:4px 0;gap:6px}.bagc .btn{padding:4px 10px;font-size:12.5px;border-radius:7px}.bagc h3{margin:7px 0 1px;padding-bottom:2px}.bagc .hint{margin-bottom:5px}.bagc .lab small{font-size:11px}#sheet.bagopen{max-height:100%;background:rgba(34,29,46,.98)}#sheet.bagopen [data-close]{position:sticky;bottom:8px;z-index:5;background:#3a3350;box-shadow:0 -6px 14px rgba(0,0,0,.45)}#sheet .btn.full[data-close]{position:sticky;bottom:8px;z-index:5;background:#3a3350;box-shadow:0 -6px 14px rgba(0,0,0,.45)}#sheet>.btn.full.arrclose{margin-top:auto;position:sticky;bottom:8px;z-index:5;background:#3a3350;box-shadow:0 -6px 14px rgba(0,0,0,.45)} /* v2058 采集阵里面栏关闭同背包: 底部粘性全宽 */#sheet .row:has(>.btn.full[data-close]),#sheet .row:has(>.btn.full[data-a="close"]),#sheet .grid2:has(>.btn.full[data-close]){position:sticky;bottom:8px;z-index:5;background:rgba(34,29,46,.98)}#sheet .topbtn1900{position:sticky;bottom:72px;float:right;z-index:6;background:#5a4520;color:var(--gold);border-radius:999px;padding:12px 18px;font-size:15px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.5)} /* v1899 Ye定: 别的关闭做成像背包那样(底部粘性全宽关闭) */ /* v1629 Ye 定：背包把游戏名字留出来 */
+.row:last-child{border-bottom:none}
+.row .lab{flex:1}
+.row .lab small{color:var(--dim);display:block;font-size:12px}
+.btn{background:var(--panel2);border-radius:10px;padding:8px 14px;font-size:14px}
+.btn.gold{background:#5a4520;color:var(--gold)} .btn.red{background:#5a2620;color:#ffb3aa}
+.btn.full{width:100%;margin-top:10px;padding:11px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.empty{color:var(--dim);text-align:center;padding:20px 0}
+/* leave room for host badge (aired.sh) if injected */
+body:has(#__aired-bar) nav#actions{padding-bottom:6px}
+body:has(#__aired-bar) #sheet{padding-bottom:calc(50px + var(--safe-b))}
+nav#actions{margin-bottom:92px}
+#worldMapSec{padding-bottom:150px}
+#mapGrid button{touch-action:manipulation} /* v1636 Ye 定：地图与发送栏上移一格避开 aired 角标（无条件，aired 不在 DOM 里） */
+.chat-msg{padding:4px 2px;font-size:14px;line-height:1.4}
+.chat-msg b{color:#ffd700}
+.chat-sys{padding:4px 2px;font-size:13px;color:#ff9f43;text-align:center}
+.agrid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;max-width:320px;margin:8px auto}
+.acell{position:relative;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:22px;background:#16161e;border:1px solid #333;border-radius:8px}
+.acell.me{background:#3a2f10;border-color:#ffd700;box-shadow:0 0 6px #ffd70066}
+.acell.exit{background:#0e2f1a;border-color:#22c55e}
+.dpad{display:flex;flex-direction:column;align-items:center;gap:6px;margin:10px 0}
+.dpad>div{display:flex;gap:6px}
+.dpad .btn{min-width:60px;min-height:46px;font-size:20px}
+.chat-announce{padding:8px 6px;font-size:14px;font-weight:bold;color:#ffd700;text-align:center;background:linear-gradient(90deg,transparent,#4a3200,transparent);border-top:1px solid #8a6d00;border-bottom:1px solid #8a6d00;margin:4px 0}
+/* v446 日记已并入聊天窗tab，移除独立悬浮窗样式 */
+#chatFloat{position:fixed;left:50%;right:auto;transform:translateX(-50%);width:min(624px,calc(100vw - 16px));bottom:calc(88px + var(--safe-b));z-index:41;pointer-events:none;font-size:10px;display:none} /* v502 底部固定；v506 取中 */
+#chatFloat.on{display:block;pointer-events:none}
+#chatFloat .cfclose{pointer-events:auto}
+#chatFloat *{pointer-events:none}
+#chatFloat .cfclose{pointer-events:auto}
+#chatFloat .cftop,#chatFloat .cfresize,#chatFloat input[data-cfbg]{pointer-events:auto} /* v1689 拉手可拉起，消息区仍穿透不挡地图 */
+#chatFloat .cfbox{background:rgba(20,16,32,var(--cfbg,0));border:none;border-radius:0;overflow:hidden} /* v515 全透明去框；v1612 背景透明度玩家可调 */
+#chatFloat .cfbox{position:relative;display:flex;flex-direction:column;min-height:0;height:122px} /* v502 默认高220；v1165 Ye 定固定8行：行高11.5x8=92+拉手14+内边距16=122 */
+#chatFloat .cfresize{position:absolute;right:2px;bottom:2px;width:22px;height:22px;cursor:nwse-resize;touch-action:none;z-index:5}
+#chatFloat .cftop{height:14px;cursor:ns-resize;touch-action:none;display:flex;align-items:center;justify-content:center;flex:none;position:relative} /* v502 顶部拉手 */
+#chatFloat .cfclose{position:absolute;right:2px;top:50%;transform:translateY(-50%);background:none;border:none;color:#aaa;font-size:20px;cursor:pointer;padding:6px 10px} /* v516 放大 */
+#chatFloat .cftop::after{content:'';width:40px;height:4px;border-radius:2px;background:#666}
+#chatFloat .cfresize::after{content:'';position:absolute;right:4px;bottom:4px;width:10px;height:10px;border-right:3px solid #888;border-bottom:3px solid #888;border-bottom-right-radius:4px}
+#chatFloat .cftabs{display:flex;border-bottom:1px solid #444}
+#chatFloat .cftabs button{flex:1;padding:6px 4px;background:none;border:none;color:#888;font-size:11px;cursor:pointer} /* v496 */
+#chatFloat .cftabs button.cur{color:#ffd700;border-bottom:2px solid #ffd700;font-weight:bold}
+#chatFloat .cficons{display:flex;gap:2px;padding:4px 6px;border-top:1px solid #333} /* v500 左下角小图标 */
+#chatFloat .cficons button{background:none;border:none;font-size:16px;padding:2px 6px;cursor:pointer;opacity:.45;border-radius:6px}
+#chatFloat .cficons button.cur{opacity:1;background:#2a2a3a}
+#chatFloat .cfmsgs{flex:1;overflow-y:auto;padding:8px;min-height:60px;background:transparent}
+#chatFloat .cfmsgs .chat-msg{border-left:3px solid #7ec8ff;padding:0 6px;margin:0;font-size:10px;line-height:1.15;color:#d8d8e8} /* v514 紧贴不空行 */
+#chatFloat .cfmsgs .de{border-left:3px solid var(--dim);padding:0 6px;margin:0;font-size:10px;line-height:1.15;color:#d8d8e8} /* v514 */
+#chatFloat .cfmsgs .de.good{border-left-color:var(--green)} #chatFloat .cfmsgs .de.bad{border-left-color:var(--red)} #chatFloat .cfmsgs .de.warn{border-left-color:var(--gold)}
+#chatFloat .cfinput{display:flex;gap:6px;padding:8px;border-top:1px solid #444}
+#chatFloat .cfinput input{flex:1;padding:6px 8px;border-radius:6px;border:1px solid #555;background:#222;color:#fff;font-size:12px}
+#chatFloat .cfinput button{padding:6px 12px;border-radius:6px;border:none;background:#b8860b;color:#fff;font-size:12px;cursor:pointer}
+body.sheet-open2072 #chatFloat{z-index:9}
+#bcBanner .bcClose2072{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:none;color:#ffe9c4;font-size:16px;line-height:1;padding:8px 10px;cursor:pointer}
+#sheet [data-close]{position:relative}
+#sheet [data-close]::after{content:'';position:absolute;inset:-8px}
+#sheet [data-bagcat],#sheet [data-mktcat],#sheet [data-shoptab],#sheet [data-consigntab],#sheet [data-consignsec],#sheet [data-charpage]{position:relative}
+#sheet [data-bagcat]::after,#sheet [data-mktcat]::after,#sheet [data-shoptab]::after,#sheet [data-consigntab]::after,#sheet [data-consignsec]::after,#sheet [data-charpage]::after{content:'';position:absolute;inset:-6px -2px}
+.qtyStepBtn{position:relative}
+.qtyStepBtn::after{content:'';position:absolute;inset:-8px -4px}
+@media (min-width:768px){
+  #mask{align-items:flex-end}
+  #sheet{max-width:880px;max-height:100%;border-radius:18px}
+  #chatFloat{width:min(900px,calc(100vw - 16px));max-width:900px}
+  nav#actions.main{grid-template-columns:repeat(7,1fr)}
+  nav#actions.main .act{grid-column:auto}
+  nav#actions.main .act:nth-child(n+5){grid-column:auto}
+  .act:hover,.btn:hover{filter:brightness(1.15)}
+}
+@media (min-width:1200px){
+  #sheet{max-width:980px}
+  #chatFloat{left:auto;right:max(16px,calc(50vw - 604px));transform:none;width:520px;max-width:520px;margin:0}
+  #log{padding:14px 20px 20px}
+  nav#actions:not(.main){grid-template-columns:repeat(6,1fr);gap:6px;padding:8px 12px calc(8px + var(--safe-b))}
+  nav#actions:not(.main) .act{padding:6px 2px}
+  nav#actions:not(.main) .act .t{font-size:13px}
+  nav#actions:not(.main) .act .s{font-size:10px}
+}
+button,.btn,[data-a],[data-mx],.tab,.chip{transition:transform .06s ease,filter .06s ease;-webkit-tap-highlight-color:transparent}button:active:not(:disabled),.btn:active,[data-a]:active,[data-mx]:active,.tab:active,.chip:active{transform:scale(.88);filter:brightness(1.45);box-shadow:inset 0 2px 8px rgba(0,0,0,.45)}
+/* v1992 Ye定: 所有单人战斗改成组队战斗那样(上下各一排5个/单人站中间/按钮两列/日志在下), 只战斗时生效, 主界面不动 */
+body.combating #combat{flex:1;min-height:0;overflow-y:auto;background:#141a26;padding:14px;box-sizing:border-box;color:#dbe6f5;font-size:13px}
+body.combating nav#actions:not(.main){grid-template-columns:1fr 1fr;gap:6px;padding:10px 14px calc(10px + var(--safe-b));margin-top:0;margin-bottom:0;background:#141a26;max-height:48dvh;overflow-y:auto}
+body.combating nav#actions:not(.main) .act{padding:8px 4px;border-radius:10px}
+body.combating nav#actions:not(.main) .act .t{font-size:14px}
+body.combating nav#actions:not(.main) .act .s{font-size:10px}
+</style>
+<script>
+(function(){
+  function baseScale(){ var w = window.innerWidth || 0; return w >= 1200 ? 1.25 : (w >= 768 ? 1.12 : 1); }
+  function curScale(){ var v = parseFloat(localStorage.getItem('mhxy_uiscale') || '1'); return [0.9, 1, 1.15, 1.3].indexOf(v) >= 0 ? v : 1; }
+  // v1838 fit: short windows clip the fixed column (header+map+nav) and the
+  // gate, because scale only looked at width. Shrink until the document fits,
+  // floor 0.55. Real-browser probe proved innerWidth/innerHeight do NOT move
+  // with zoom while content height scales linearly with zoom, so the overflow
+  // ratio is linear in zoom: shrink by z/r. One pass is NOT enough when the
+  // map is uncapped (narrow window): the layout viewport widens as zoom
+  // drops, the map cells grow, so content height grows as zoom shrinks.
+  // Iterate (max 12 passes, forced reflow between passes) until r <= 1.
+  // Pure function of window size, so resize re-runs converge, not oscillate.
+  window.fitSheet1936 = function(){ try {
+    var hd = document.querySelector('header'); if (!hd) return;
+    var hp = document.getElementById('hpBar'), mp = document.getElementById('mpBar');
+    hp = hp && hp.parentElement; mp = mp && mp.parentElement;
+    var hb = 0;
+    if (hp) hb = Math.max(hb, hp.getBoundingClientRect().bottom);
+    if (mp) hb = Math.max(hb, mp.getBoundingClientRect().bottom);
+    if (!(hb > 0)) { var top1949 = hd.querySelector('.top'); hb = top1949 ? top1949.getBoundingClientRect().bottom : hd.getBoundingClientRect().bottom; }
+    var z = parseFloat(document.documentElement.style.zoom) || parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--uizoom')) || 1;
+    if (!(z > 0)) z = 1;
+    document.documentElement.style.setProperty('--headh', Math.ceil(hb) + 'px');
+    var gear1949 = document.getElementById('msgFilterBtn') || document.getElementById('chatToggleBtn');
+    if (gear1949) { var gt1949 = gear1949.getBoundingClientRect().top; if (gt1949 > 0 && hb > gt1949) hb = gt1949; }
+    var topCss = hb / z;
+    var curTop = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sheetTop')) || 0;
+    if (Math.abs(curTop - topCss) > 0.5) document.documentElement.style.setProperty('--sheetTop', topCss + 'px');
+    var mk1949 = document.getElementById('mask');
+    if (mk1949 && mk1949.classList.contains('on')) {
+      for (var i1949 = 0; i1949 < 3; i1949++) {
+        var mt1949 = mk1949.getBoundingClientRect().top;
+        if (!(mt1949 > 0) || Math.abs(mt1949 - hb) <= 1) break;
+        topCss += (hb - mt1949) / z;
+        document.documentElement.style.setProperty('--sheetTop', topCss + 'px');
+      }
+    }
+    var sh = document.getElementById('sheet'), mk = document.getElementById('mask');
+    if (sh) { sh.style.height = ''; sh.style.maxHeight = ''; }
+    if (mk) { mk.style.top = ''; mk.style.height = ''; mk.style.bottom = ''; mk.style.paddingTop = ''; }
+  } catch(_){} };
+  window.fitSheet1901 = window.fitSheet1936;
+  window.applyUiScale = function(){
+    try {
+      var _mk1901 = document.getElementById('mask');
+      if (_mk1901 && _mk1901.classList.contains('on')) { window.fitSheet1901(); return; }
+      window._uiScaleW1901 = window.innerWidth;
+      var z0 = baseScale() * curScale();
+      var de = document.documentElement;
+      document.documentElement.style.zoom = String(z0); document.documentElement.style.setProperty('--uizoom', String(z0));
+      if (!de || !document.body) return;
+      var z = z0;
+      for (var i = 0; i < 12; i++) {
+        void de.offsetHeight;
+        var ih = window.innerHeight || 0, iw = window.innerWidth || 0;
+        var sh = de.scrollHeight || 0, sw = de.scrollWidth || 0;
+        var r = 1;
+        if (ih > 0 && sh > ih) r = Math.max(r, sh / ih);
+        if (iw > 0 && sw > iw) r = Math.max(r, sw / iw);
+        if (r <= 1.0001) break;
+        var fz = z / r;
+        if (fz < 0.55) fz = 0.55;
+        if (fz >= z) break;
+        document.documentElement.style.zoom = String(fz); document.documentElement.style.setProperty('--uizoom', String(fz));
+        z = fz;
+        if (fz <= 0.55) break;
+      }
+      window.fitSheet1901();
+      try { if (typeof window.alignAfkFsBtns === 'function') window.alignAfkFsBtns(); } catch(_){}
+    } catch(_){}
+  };
+  window.setUiScale = function(v){ try { localStorage.setItem('mhxy_uiscale', String(v)); } catch(_){} window.applyUiScale(); };
+  window.uiScaleHtml = function(){
+    var c = curScale();
+    var opts = [[0.9, '小'], [1, '标准'], [1.15, '大'], [1.3, '特大']];
+    var h = '';
+    for (var i = 0; i < opts.length; i++) h += '<button class="btn' + (c === opts[i][0] ? ' gold' : '') + '" style="padding:4px 8px;font-size:13px" data-uiscale="' + opts[i][0] + '">' + opts[i][1] + '</button>';
+    return h;
+  };
+  window.applyUiScale();
+  window.addEventListener('resize', window.applyUiScale);
+  setInterval(function(){ var mk = document.getElementById('mask'); if (mk && mk.classList.contains('on')) window.fitSheet1901(); }, 600);
+  document.addEventListener('DOMContentLoaded', window.applyUiScale);
+  window.addEventListener('load', window.applyUiScale);
+})();
+</script>
+
+
+  <!-- aired OG tags -->
+  <meta property="og:title" content="逍遥修仙 · 文字修仙" />
+  <meta property="og:description" content="放置穿越修仙、自创功法、规则自由交易，玩家参与设计打造自己的修仙世界。免费畅玩。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://game.feyelo.com/icon-512.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://game.feyelo.com/icon-512.png" />
+</head>
+<body>
+<div id="bootSplash" style="position:fixed;inset:0;z-index:99990;pointer-events:none;background:#16131f;color:#e8c468;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px"><div style="font-size:42px">🌙</div><div style="font-size:22px;letter-spacing:2px">逍遥修仙</div><div style="color:#999;font-size:13px">加载中…</div></div>
+<script>(function(){try{if(window.__y8PortalMode){var sp=document.getElementById('bootSplash');if(sp&&sp.children[1]){sp.children[1].textContent='Xiaoyao Immortal';sp.children[2].textContent='Loading…';}}}catch(e){}})();</script>
+<script>
+(function(){ try{
+  window.__bootStep=function(t){ window.__bootLast=Date.now(); window.__bootStepTxt=t; var p=document.getElementById('bootPill'); if(p) p.textContent=t; };
+  if(!localStorage.getItem('mhxy_token')) return;
+  var sp=document.getElementById('bootSplash');
+  if(sp){ sp.innerHTML='<div style="font-size:42px">🌙</div><div style="font-size:22px;letter-spacing:2px">逍遥修仙</div><div id="bootPill" style="background:rgba(20,16,32,.85);border:1px solid #3a3350;border-radius:999px;padding:6px 14px;font-size:13px;color:#e8c468">正在进入游戏…</div>'; }
+  try{ var raw=localStorage.getItem('fushengwendao_save_v1'); if(raw){ var sv=JSON.parse(raw); var lv=document.getElementById('lv'); if(lv) lv.textContent='Lv.'+(((sv.realm|0)*10)+(sv.level|0)); var a=sv.attrs||{}; var peak=Math.max(Math.floor(+sv.vitPeak||0),(a.str|0)+(a.def|0)+(a.vit|0)); var hpMax=peak*5; var hpFull=((a.str|0)+(a.def|0)+(a.vit|0))*5; var hp=sv.hpCur!=null?Math.max(0,Math.min(hpMax,Math.floor(sv.hpCur))):hpFull; var fmt=function(n){ n=Math.floor(n); return n>=10000?(Math.floor(n/100)/10)+'k':''+n; }; var hb=document.getElementById('hpBar'), ht=document.getElementById('hpTxt'); if(hb) hb.style.width=(hpMax>0?Math.max(0,Math.min(100,hp/hpMax*100)):0)+'%'; if(ht) ht.textContent='生命 '+fmt(hp)+'/'+fmt(hpMax); } }catch(_){}
+}catch(e){} })();
+</script>
+<script>
+(function(){
+ try{
+  if(localStorage.getItem('mhxy_token'))return;
+  var y8=false; try{y8=new URLSearchParams(location.search).get('portal')==='y8';}catch(e){}
+  var lang=''; try{lang=localStorage.getItem('mhxy_lang')||'';}catch(e){}
+  var opts=[['zh','中文'],['en','English'],['ja','日本語・修仙'],['jaw','日本語・剣と魔法'],['ko','한국어・수선'],['kow','한국어・검과 마법'],['es','Español']];
+  var lh='<div data-noi18n style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center">';
+  for(var i=0;i<opts.length;i++){var cur=opts[i][0]===lang;lh+='<button onclick="try{localStorage.setItem(\'mhxy_lang\',\''+opts[i][0]+'\')}catch(e){}location.reload()" style="padding:6px 10px;border:1px solid '+(cur?'#e8c468':'#555')+';border-radius:999px;background:'+(cur?'#e8c468':'#222')+';color:'+(cur?'#1a1a2e':'#fff')+';font-size:13px;cursor:pointer'+(cur?';font-weight:bold':'')+'">'+opts[i][1]+'</button>';}
+  lh+='</div>';
+  var g=document.createElement('div');g.id='loginGate';g.setAttribute('data-boot','1');
+  g.style.cssText='position:fixed;inset:0;z-index:100001;background:#0f0f1a;display:flex;align-items:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:20px;box-sizing:border-box';
+  var gt=y8?['Xiaoyao Immortal','A fantasy text game of magic and swords, grown over a lifetime','Idle. Reborn into a world of swords and sorcery. Forge your own spells. Trade freely by your own rules. Build a realm of your own','Players can help design and build their own world']:['逍遥修仙','魔法与剑的奇幻养成文字游戏','放置.穿越修仙 自创功法.规则自由交易.打造你自己的修仙世界','玩家可以参与设计打造自己的修仙世界'];
+  g.innerHTML='<div style="width:100%;max-width:340px;text-align:center;margin:auto;flex-shrink:0">'
+   +'<div style="font-size:42px;margin-bottom:8px">🌙</div>'
+   +'<h2 style="color:#e8c468;margin:0 0 6px;font-size:22px">'+gt[0]+'</h2>'
+   +'<div style="color:#cbb26a;font-size:14px;margin-bottom:6px">'+gt[1]+'</div>'
+   +'<div style="color:#999;font-size:12px;line-height:1.6;margin-bottom:6px">'+gt[2]+'</div>'
+   +'<div style="color:#999;font-size:12px;line-height:1.6;margin-bottom:16px">'+gt[3]+'</div>'
+   +'<div id="gateLangBlock"><div style="margin-bottom:4px;color:#e8c468;font-size:13px">🌐 语言 / Language</div><div style="margin-bottom:16px">'+lh+'</div></div>'
+   +'<div id="gateAuth" style="display:'+(lang&&!y8?'':'none')+'">'
+   +'<div style="display:flex;gap:8px;margin-bottom:8px"><input id="gateU" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" maxlength="16" placeholder="用户名(中文2-16位/英文3-16位)" style="flex:1;padding:10px;border-radius:8px;border:1px solid #444;background:#1a1a2e;color:#fff;font-size:16px;min-width:0;pointer-events:auto;touch-action:manipulation"><input id="gateP" type="password" autocomplete="current-password" maxlength="128" placeholder="密码(≥6位)" style="flex:1;padding:10px;border-radius:8px;border:1px solid #444;background:#1a1a2e;color:#fff;font-size:16px;min-width:0;pointer-events:auto;touch-action:manipulation"></div>'
+   +'<div id="gateRegFields"><div id="gateSqFields" style="display:none"><select id="gateSqQ" style="width:100%;padding:10px;border-radius:8px;border:1px solid #444;background:#1a1a2e;color:#fff;font-size:16px;margin-bottom:8px;box-sizing:border-box"><option value="">选择密保问题（注册必填，找回密码用）</option><option>我母亲的名字是？</option><option>我出生的城市是？</option><option>我的第一只宠物叫什么？</option><option>我最喜欢的一本书是？</option><option>我的小学叫什么名字？</option></select><input id="gateSqA" maxlength="100" placeholder="密保答案（注册必填，至少2字）" style="width:100%;padding:10px;border-radius:8px;border:1px solid #444;background:#1a1a2e;color:#fff;font-size:16px;margin-bottom:8px;box-sizing:border-box"></div>'
+   +'<div id="gateBdayRow" style="display:none"><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span style="color:#999;font-size:13px">生日</span><input id="gateBday" type="date" style="flex:1;padding:10px;border-radius:8px;border:1px solid #444;background:#1a1a2e;color:#fff;font-size:16px;min-width:0"></div></div></div>'
+   +'<div style="display:flex;gap:8px"><button id="gateLogin" style="flex:1;padding:12px;border:none;border-radius:8px;background:linear-gradient(135deg,#e8c468,#c9962e);color:#1a1a2e;font-size:15px;font-weight:bold;cursor:pointer">登录</button><button id="gateReg" style="flex:1;padding:10px;border:1px solid #555;border-radius:8px;background:#222;color:#fff;font-size:14px;cursor:pointer">注册</button></div>'
+   +'<button id="gateGuest" style="width:100%;margin-top:8px;padding:10px;border:1px solid #555;border-radius:8px;background:#222;color:#fff;font-size:14px;cursor:pointer">一键登录（游客）</button>'
+   +'<div id="gateMsg" style="color:#e88;font-size:13px;margin-top:12px;min-height:18px"></div></div>'
+   +'<div id="gateY8" style="'+(y8?'':'display:none')+'"><button id="gateY8Login" style="width:100%;padding:12px;border:none;border-radius:8px;background:linear-gradient(135deg,#e8c468,#c9962e);color:#1a1a2e;font-size:15px;font-weight:bold;cursor:pointer">Login with Y8</button><div id="gateY8Msg" style="color:#e88;font-size:13px;margin-top:12px;min-height:18px"></div></div></div>';
+  document.body.appendChild(g);
+  window.__bootAct=function(a){window.__bootPending=a;var m=document.getElementById('gateMsg');if(m)m.textContent='加载中…';};
+  ['gateLogin','gateReg','gateGuest'].forEach(function(id){var el=document.getElementById(id);if(el)el.onclick=function(){window.__bootAct(id);};});['gateU','gateP'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener('click',function(){el.focus();});});
+ }catch(e){}
+})();
+</script>
+<div id="bcBanner"></div>
+<button id="encBanner" data-encopen="1" style="display:none;width:calc(100% - 20px);margin:6px 10px;padding:9px 12px;border:1px solid #b8860b;border-radius:8px;background:rgba(184,134,11,.15);color:#ffd75e;font-size:13px;text-align:center;cursor:pointer">🌀 奇遇降临 · 点我处理</button>
+  <button id="dreamBanner" data-dreamopen="1" style="display:none;width:calc(100% - 20px);margin:6px 10px;padding:9px 12px;border:1px solid #6a5acd;border-radius:8px;background:rgba(106,90,205,.15);color:#c9bfff;font-size:13px;text-align:center;cursor:pointer">🌙 昨夜有梦 · 点我入梦</button>
+  <button id="guestUpBanner" data-guestup="1" style="display:none;width:calc(100% - 20px);margin:6px 10px;padding:9px 12px;border:1px solid #b8860b;border-radius:8px;background:rgba(184,134,11,.15);color:#ffd75e;font-size:13px;text-align:center;cursor:pointer">🔑 游客号容易丢进度 · 点此转正式号防丢</button>
+<div id="skyLine" style="display:none;margin:2px 10px 4px;padding:5px 10px;border-radius:6px;background:rgba(90,110,200,.12);color:#a9c3ff;font-size:12px;text-align:center"></div>
+<div id="meritLine" style="display:none;margin:2px 10px 4px;padding:5px 10px;border-radius:6px;background:rgba(200,80,80,.13);color:#ffb3b3;font-size:12px;text-align:center"></div>
+<header>
+  <div class="top">
+    <h1 id="title">逍遥修仙 <a href="novel.html" style="text-decoration:none"><small style="font-size:10px;color:#666">v2098</small></a><span id="skyTitle" style="display:none;font-size:11px;font-weight:normal;color:#a9c3ff;margin-left:6px"></span><span id="qiTitle" style="font-size:11px;font-weight:normal;color:#9fd8a9;margin-left:6px"><span style="position:relative;display:inline-block"><span id="qiNum" style="position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-size:9px;line-height:1;font-weight:bold;color:#dfffe3"></span>🌫️ 灵气</span></span></h1>
+    <span class="lvl"><span id="lv">凡人 Lv.1</span></span>
+    <button class="icon-btn" id="menuBtn">☰</button>
+  </div>
+  <div class="bars">
+    <div class="bar hp"><i id="hpBar"></i><span id="hpTxt"></span></div><div class="bar" id="hpOverWrap" style="height:6px;margin-top:2px;display:none"><i id="hpOverBar" style="background:#eab308"></i></div>
+    <div class="bar mp"><i id="mpBar"></i><span id="mpTxt"></span></div>
+    <div class="bar xp"><i id="xpBar"></i><span id="xpTxt"></span></div>
+    <div id="lvRow" style="grid-column:span 2;display:none;gap:6px;align-items:center;margin-top:4px">
+      <button class="act primary" id="lvUpBtn" data-a="lvup" style="flex:none"><span class="t">⬆️ 升级</span></button>
+      <div class="bar" id="manaNeedWrap" style="margin:0;flex:1;min-width:0"><i id="manaNeedBar"></i><span id="manaNeedTxt"></span></div>
+      <button class="act" id="reincBtn" data-a="reinc" style="display:none;flex:none;margin-left:auto;max-width:90px;width:auto;padding:4px 8px;font-size:11px"><span class="t">🔄 轮回</span></button>
+    </div>
+    <button class="act gold" id="btBtn" data-a="breakthrough" style="display:none;grid-column:span 2;margin-top:4px"><span class="t">⚡ 突破</span></button>
+    <div class="bar alc"><i id="alcBar"></i><span id="alcTxt"></span></div>
+    <div class="bar mana" id="manaBarWrap" style="grid-column:span 2"><i id="manaBar"></i><span id="manaTxt"></span></div>
+  </div>
+  <div class="attrs" id="attrs"></div>
+  <div class="meta" style="display:none">
+    <span class="stam">体力 <b id="stam">0</b></span>
+    <span class="vig">活力 <b id="vig" style="color:#7fd6ff">0</b></span>
+    <span class="gold">金元 <b id="gold">0</b></span>
+    <span>丹药 <b id="invCnt">0</b></span>
+    <span id="ciState"></span>
+  </div>
+  <div id="deathBanner" style="display:none;margin-top:8px;padding:8px 10px;border-radius:10px;background:linear-gradient(180deg,#5a1f1f,#3a1414);border:1px solid #a33;color:#ffd2d2;font-size:13px;line-height:1.5"></div>
+  <div id="realmBanner" style="display:none;margin-top:8px;padding:8px 10px;border-radius:10px;background:linear-gradient(180deg,#2a3a5a,#1a2a4a);border:1px solid #5a7;color:#d2e2ff;font-size:13px;line-height:1.6"></div>
+  <div id="afkBanner" style="display:none;margin-top:8px;padding:10px;border-radius:10px;background:linear-gradient(180deg,#2a3a4a,#1a2a3a);border:1px solid #5ad;color:#d2f2ff;font-size:13px;line-height:1.6"></div>
+  <div class="meta" id="meta2" style="display:none"><span id="hgState"></span><span id="stState"></span><span id="petState"></span></div>
+</header>
+<div id="worldMapSec" style="padding:8px;border-bottom:1px solid var(--line)">
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+    <span style="font-size:13px;color:var(--dim);flex:none"><u id="swordNameLink" style="cursor:pointer" onclick="var d=document.getElementById('swordIntroPop');if(d)d.style.display='block';">🗺️ 残陨之剑</u></span>
+    <div id="swordIntroPop" style="display:none;position:fixed;top:20%;left:50%;transform:translateX(-50%);width:min(600px,calc(100vw - 32px));z-index:999;background:#1a1a2e;border:1px solid #444;border-radius:12px;padding:16px;box-shadow:0 4px 20px rgba(0,0,0,0.8)"><h2>🗡️ 残陨之剑</h2><div class="hint" style="line-height:1.8;margin:12px 0">在此地四周是时空乱流。一把残剑之上，不知多久孕育万物，但此地除了传送阵能用无法与外界取得联系。据推测应该是上古大能损毁的残剑，一直不停的穿梭在时空乱流之中！在这片时空错乱之中充满机遇和变数，无数的bug玩法等你开采发现利用。抓住自己的机缘冲破界混沌。</div><button class="btn full" onclick="document.getElementById('swordIntroPop').style.display='none'">关闭</button></div>
+    <div id="cellInfo" style="flex:1;padding:5px 9px;background:#1a1a2e;border-radius:6px;font-size:15px;line-height:1.55;color:var(--dim);min-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></div> <!-- v1615 Ye 定：洞府/道友两行字放大 -->
+    <span style="flex:none"><button class="icon-btn" id="shenshiBtn" style="font-size:16px;display:none" title="神识（练气探查/化神外放）" onclick="window.shenshiGo()">👁️</button><button class="icon-btn" id="chatToggleBtn" style="font-size:16px" title="悬浮聊天开/关">💬</button><button class="icon-btn" id="msgFilterBtn" style="font-size:16px" title="消息过滤设置">⚙️</button></span>
+    <div id="msgFilterPop" style="display:none;position:absolute;right:8px;top:120px;z-index:60;background:#1a1a2e;border:1px solid #444;border-radius:8px;padding:8px;box-shadow:0 2px 12px rgba(0,0,0,0.5)"></div>
+  </div>
+  <div style="display:flex;gap:6px;margin-bottom:6px;align-items:center;justify-content:flex-start"><button class="icon-btn" data-a="mail" style="font-size:16px" title="邮箱">📬<span id="mailMainCount"></span></button><span id="rpMainBtns" style="display:inline-flex;gap:6px;flex-wrap:nowrap;white-space:nowrap"></span></div>
+  <div id="fenshenRow" style="display:flex;justify-content:flex-start;align-items:center;width:100%;margin-bottom:2px;position:relative;min-height:0px"><button class="icon-btn" id="hiddenMapBtn" style="font-size:16px;padding:4px 8px" onclick="window._hiddenMapBtn()"><img loading="lazy" src="icon-512.webp?h=6ac6022464" decoding="async" fetchpriority="low" style="width:20px;height:20px;object-fit:cover;border-radius:4px;display:block"></button><button class="icon-btn" id="fenshenBtn" style="font-size:22px;width:44px;height:36px;box-sizing:border-box;padding:2px 6px;display:inline-flex;align-items:center;justify-content:center" title="元神出窍" onclick="window._fenshenBtn()">👥</button><button class="icon-btn" id="teamStatusBtn" style="font-size:16px;width:36px;height:28px;box-sizing:border-box;padding:4px 10px;display:inline-flex;align-items:center;justify-content:center" title="组队" onclick="window.teamPanel()">👥</button><button class="btn" id="specMainBtn" style="display:none;padding:3px 7px;font-size:11px;margin-left:6px;flex:none;position:relative;top:-6px" onclick="sheetSpectateList()">👀 观礼</button></div> <!-- v1615 Ye 定：邮箱移到齿轮下方 -->
+  <div id="mapGrid" style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;max-width:640px;margin:32px auto 0"> <!-- v505 再缩小 --></div>
+  <div id="mapCoord" style="text-align:center;font-size:12px;color:var(--dim);margin-top:2px;line-height:1.4"></div>
+</div>
+<main id="log" style="display:none"></main> <!-- v313 隐藏小日志条，只留地图+📜 -->
+<div id="fullLogStore" style="display:none"></div>
+<div id="combat"></div>
+<div id="devourTip" style="position:fixed;top:12%;left:50%;transform:translateX(-50%);z-index:99;display:none;max-width:92%;background:transparent;border:none;border-radius:0;padding:8px;font-size:14px;line-height:1.5;text-align:center;pointer-events:none;text-shadow:0 1px 3px #000"></div> <!-- v521 透明横幅 -->
+<div id="gatherProg" style="display:none;position:fixed;left:50%;top:40%;transform:translateX(-50%);z-index:999;background:#1a1a2e;border:1px solid #444;border-radius:10px;padding:12px 16px;box-shadow:0 4px 20px rgba(0,0,0,0.6)"><div style="font-size:13px;color:#aaa;margin-bottom:6px" id="gatherProgTxt">采集中……</div><div style="width:220px;height:10px;background:#222;border-radius:5px;overflow:hidden"><div id="gatherProgBar" style="width:0%;height:100%;background:linear-gradient(90deg,#4caf50,#8bc34a);border-radius:5px;transition:width 0.1s"></div></div></div><div id="chatFloat"></div> <!-- v445 悬浮聊天窗；v446 日记并入为tab -->
+<nav id="actions"></nav>
+<div id="mask"><div id="sheet"></div></div>
+
+<!-- ===================== 核心逻辑（无 DOM 依赖，可在 Node 中测试） ===================== -->
+<script>
+(function(){var lang='zh';try{var nl=(navigator.language||'zh').toLowerCase();var auto=nl.indexOf('zh')===0?'zh':(nl.indexOf('ja')===0?'ja':(nl.indexOf('ko')===0?'ko':(nl.indexOf('es')===0?'es':'en')));var host=String(window.__MHXY_ENTRY_HOST__||location.hostname||'').toLowerCase();var entry=(new URLSearchParams(location.search).get('portal')==='y8')?'en':((host==='xyxx.feyelo.com'||host==='129.203.162.50'||/^xy[2-5]\.feyelo\.com$/.test(host))?'zh':null);lang=localStorage.getItem('mhxy_lang')||entry||auto;if(['zh','en','ja','jaw','ko','kow','es'].indexOf(lang)<0)lang=entry||auto;}catch(e){}
+var file={en:'i18n-dict.js?h=338e90087c',ja:'i18n-dict-ja.js?h=5adedd8598',jaw:'i18n-dict-jaw.js?h=0c8cdb7f45',ko:'i18n-dict-ko.js?h=1159e75e7e',kow:'i18n-dict-kow.js?h=1f34cb7315',es:'i18n-dict-es.js?h=d02c02d119'}[lang];
+if(file)document.write('<script src="'+file+'" charset="utf-8"><\/script>');})();
+</script>
+<script src="i18n.js?h=3be1c37d61" defer charset="utf-8"></script>
+<script id="core" src="core.js?h=6232e68d9f" defer charset="utf-8" onload="window.__bootStep&&window.__bootStep('核心已加载…')" onerror="window.__loadErr=1"></script>
+
+<!-- ===================== 界面 ===================== -->
+<script src="main.js?h=0292d0a5ec" defer charset="utf-8" onload="window.__bootStep&&window.__bootStep('界面加载中…')" onerror="window.__loadErr=1"></script>
+
+<script src="tail.js?h=869babddcf" defer charset="utf-8" onload="window.__bootStep&&window.__bootStep('正在进入…')" onerror="window.__loadErr=1"></script>
+<div id="loadRetry" style="display:none;position:fixed;inset:0;background:rgba(10,10,20,.93);z-index:99998;align-items:center;justify-content:center;flex-direction:column;color:#eee;font-size:16px;padding:24px;text-align:center">
+<div>游戏加载不完整，可能网络波动截断了文件。</div>
+<div id="loadRetryInfo" style="font-size:12px;color:#999;margin-top:8px;max-width:90%;word-break:break-all"></div>
+<button onclick="window.__bootRetry&&window.__bootRetry()" style="margin-top:16px;font-size:17px;padding:10px 28px;border-radius:8px;border:0;background:#c9a227;color:#111">点此重新加载</button>
+</div>
+<script>
+(function(){
+  function _rendered(){ var a=document.getElementById('actions'); if (a && a.children.length) return true; var g=document.getElementById('loginGate'); return !!(g && g.getClientRects().length); } // v1990 登录门也算进入, 不再卡正在进入
+  function _hide(){ var sp=document.getElementById('bootSplash'); if (sp) sp.remove(); var d0=document.getElementById('loadRetry'); if (d0) d0.style.display='none'; }
+  var _triedRender = 0;
+  function _heal(clearCache){
+    try { sessionStorage.setItem('mhxy_boot_heal1990', '1'); } catch(_){}
+    var go = function(){ try { location.replace(location.pathname + '?_v=' + (window.__APP_VER || '') + '&_r=' + Date.now()); } catch(_){} };
+    if (clearCache && window.caches && caches.keys) { caches.keys().then(function(ks){ return Promise.all(ks.map(function(k){ return k==='mhxy-dict-v1' ? null : caches.delete(k); })); }).then(go).catch(go); setTimeout(go, 1500); return; }
+    go();
+  }
+  window.__bootRetry=function(){ try{sessionStorage.removeItem('mhxy_boot_heal1990');}catch(_){} _heal(true); };
+  function _retry(elapsed){
+    var d = document.getElementById('loadRetry');
+    if (!d) return;
+    var info = document.getElementById('loadRetryInfo');
+    if (info) info.textContent = '卡在：' + (window.__bootStepTxt || '加载中') + ' · 已等' + Math.round(elapsed/1000) + '秒' + ((window.__bootErrs && window.__bootErrs.length) ? ' · ' + window.__bootErrs[0] : '');
+    d.style.display = 'flex';
+  }
+  function chk(){
+    if (_rendered()) { _hide(); return; }
+    var now = Date.now();
+    var elapsed = now - (window.__bootT0 || now);
+    var sinceStep = now - (window.__bootLast || now);
+    var pill = document.getElementById('bootPill');
+    if (pill && elapsed > 8000) pill.textContent = (window.__bootStepTxt || '正在进入…') + ' ' + Math.round(elapsed/1000) + '秒';
+    // 脚本已加载完但主界面没渲染：多半渲染抛错，主动再渲染一次
+    if (window.__bootStepTxt === '正在进入…' && sinceStep > 3000 && Date.now() - _triedRender > 3000) {
+      _triedRender = Date.now();
+      try { if (typeof window.render === 'function') window.render(); } catch(e){ try { window.__bootErrs.push(String((e && e.message) || e).slice(0,160)); } catch(_){} }
+      try { if (!_rendered() && typeof window.renderActions === 'function') window.renderActions(); } catch(_){}
+      if (_rendered()) { _hide(); return; }
+    }
+    var healed = false;
+    try { healed = !!sessionStorage.getItem('mhxy_boot_heal1990'); } catch(_){}
+    // v2080 脚本下载真失败立刻清缓存重载一次，不等45秒（tail已加载会把步骤刷成正在进入，曾掩盖main.js失败卡50秒）；慢网络无报错仍继续等不清缓存
+    if (window.__loadErr && !healed) { _heal(true); return; }
+    if (elapsed < 12000) return;
+    if (window.__bootErrs && window.__bootErrs.length && !healed) { _heal(true); return; }
+    if (elapsed < 15000) return;
+    _retry(elapsed);
+  }
+  var _precached2082=false;
+  function _idlePrecache2082(){ if(_precached2082) return; _precached2082=true; try{
+    var conn=navigator.connection||{}; if(conn.saveData||/^(slow-)?2g$/.test(conn.effectiveType||'')) return; // 省流量/慢网不后台下
+    var urls=[]; document.querySelectorAll('script[src*="?h="]').forEach(function(el){ if(urls.indexOf(el.src)<0) urls.push(el.src); });
+    try{ if(window.S && (window.S.realm|0)>=2 && window.__loadMainData && !window.__mainDataOk) window.__loadMainData(function(){}); }catch(_){} // __speedSplit2085 进游戏后空闲下异象文案, 新手不下
+    var i=0; var step=function(){ if(i>=urls.length||document.hidden) return; var u=urls[i++]; fetch(u,{priority:'low'}).catch(function(){}).then(function(){ if(window.requestIdleCallback) requestIdleCallback(step,{timeout:15000}); else setTimeout(step,2000); }); };
+    if(window.requestIdleCallback) requestIdleCallback(step,{timeout:15000}); else setTimeout(step,5000);
+  }catch(_){} }
+  var _bootPoll=setInterval(function(){ if (_rendered()) { _hide(); clearInterval(_bootPoll); _idlePrecache2082(); return; } chk(); },200);
+})();
+</script>
+<script>
+(function(){ function lock(){ var i=document.getElementById('cfInput'); if(i && i.tagName!=='INPUT'){ i.removeAttribute('readonly'); i.style.pointerEvents='none'; return; } if(i && document.activeElement!==i){ i.setAttribute('readonly','readonly'); i.style.pointerEvents='none'; } } new MutationObserver(lock).observe(document.body,{childList:true,subtree:true}); document.addEventListener('click',function(e){ var r=document.getElementById('chatInputRow'); var i=document.getElementById('cfInput'); if(r && i && i.tagName==='INPUT' && r.contains(e.target) && !e.target.hasAttribute('data-cfsend')){ i.style.pointerEvents='auto'; i.removeAttribute('readonly'); i.focus(); } },true); document.addEventListener('focusout',function(e){ if(e.target && e.target.id==='cfInput'){ e.target.setAttribute('readonly','readonly'); e.target.style.pointerEvents='none'; } },true); lock(); })();
+</script>
+<button id="y8FsBtn" title="Fullscreen" aria-label="Fullscreen">⛶</button>
+<script>(function(){try{var b=document.getElementById('y8FsBtn');if(b)b.onclick=function(){try{if(document.fullscreenElement){document.exitFullscreen();}else{document.documentElement.requestFullscreen();}}catch(e){}};}catch(e){}})();</script>
+</body>
+</html>
