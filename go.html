@@ -210,18 +210,21 @@ function layoutMsg(){let t=document.querySelector('.top');if(t)document.document
 try{new ResizeObserver(()=>layoutMsg()).observe(document.querySelector('.top'))}catch(e){}
 function msg(s){document.getElementById('msg').textContent=s;layoutMsg()}
 function hungerTxt(){return hunger==null?'🍗 饱食 —':`🍗 饱食 ${hunger}/${hungerCap} · 虚拟走100米-1 · 真定位不耗` }
+let _persistAt138=0;function _persist138(){if(token&&typeof agentLeader==='function'&&!agentLeader())return;for(let _id110 in taken)if(Date.now()-Number(taken[_id110])>=10*60*1000)delete taken[_id110];localStorage.goInv=JSON.stringify(inv);localStorage.goRealInv=JSON.stringify(realInv);localStorage.goDist=distWalk;localStorage.goGpsDist=gpsDist;localStorage.goVirtDist=virtDist;savePending();localStorage.goTaken=JSON.stringify(taken)}
+function _persistSoon138(){let _n138=Date.now();if(_n138-_persistAt138>=1000){_persistAt138=_n138;_persist138()}}
+try{window.addEventListener('pagehide',()=>{try{_persist138()}catch(e){}});document.addEventListener('visibilitychange',()=>{if(document.hidden)try{_persist138()}catch(e){}})}catch(e){}
 function updInv(){document.getElementById('inv').innerHTML=`背包<br>铁矿 ${inv.iron}${realTxt('iron')} · 铜矿 ${inv.copper}${realTxt('copper')} · 金矿 ${inv.gold||0}${realTxt('gold')}<br>灵草 ${inv.herb}${realTxt('herb')} · 灵气石 ${inv.ling}${realTxt('ling')} · 灵物 ${inv.lingwu||0}<br>${hungerTxt()}<br>${grabTxt()}<br>${senseTxt()}<br>📍 真定位累积 ${Math.round(gpsDist)} 米${walkRemRealM!=null?'（已攒'+Math.round(walkRemRealM)+'/100）':''} · 🎮 虚拟累积 ${Math.round(virtDist)} 米${walkRemVirtM!=null?'（已攒'+Math.round(walkRemVirtM)+'/100）':''}<br>玩家 ${nearbyOn?nearby.length:'已关'} · 范围 ${rangeLabel()}<br>${petTxt()}<br>${spiritTxt()}<br>${borderTxt()}<br>${encTxt()}<br>${destTxt()}`;
- try{for(let _id110 in taken)if(Date.now()-Number(taken[_id110])>=10*60*1000)delete taken[_id110];localStorage.goInv=JSON.stringify(inv);localStorage.goRealInv=JSON.stringify(realInv);localStorage.goDist=distWalk;localStorage.goGpsDist=gpsDist;localStorage.goVirtDist=virtDist;savePending();localStorage.goTaken=JSON.stringify(taken)}catch(e){}layoutMsg()} // go110 配额满/隐私模式写失败旧版抛错打断采集成功后续+layoutMsg不跑
+ try{_persistSoon138()}catch(e){}layoutMsg()} // go110 配额满/隐私模式写失败旧版抛错打断采集成功后续+layoutMsg不跑
 const API='https://mhxy-game-api.yexiong262310.workers.dev';
-function fetchT108(u,opt,ms){let c=('AbortController' in window)?new AbortController():null;let t=c?setTimeout(()=>{try{c.abort()}catch(e){}},ms||15000):null;let o=Object.assign({},opt||{});if(c)o.signal=c.signal;try{return fetch(u,o)}catch(e){return Promise.reject(e)}} // go108 无超时fetch挂住busy永真(步行/奇遇/抓宠全停),统一15秒超时
+function fetchT108(u,opt,ms){let c=('AbortController' in window)?new AbortController():null;let t=c?setTimeout(()=>{try{c.abort()}catch(e){}},ms||15000):null;let o=Object.assign({},opt||{});if(c)o.signal=c.signal;try{return fetch(u,o).then(r=>{try{let _j138=r.json.bind(r);r.json=()=>_j138().then(v=>{clearTimeout(t);return v},e=>{clearTimeout(t);throw e})}catch(e){}return r},e=>{clearTimeout(t);throw e})}catch(e){clearTimeout(t);return Promise.reject(e)}} // go108 无超时fetch挂住busy永真(步行/奇遇/抓宠全停),统一15秒超时
 function _left132(v,def,hi){let n=+v;return isFinite(n)&&n>0?Math.min(hi,Math.ceil(n)):def}
 function opId108(pre){return pre+Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
 let token='';try{token=localStorage.getItem('mhxy_token')||''}catch(e){}
 let _acctGen118=0,_gpsSeq132=0;function _acctFp118(t){let h=5381;for(let i=0;i<t.length;i++)h=((h*33)^t.charCodeAt(i))>>>0;return t?('a'+h.toString(36)+'_'+t.length):''} // go118 本地态绑账号指纹(不存令牌本身)
 try{let _fp118=localStorage.getItem('goAcctFp118')||'';if(token&&_fp118&&_fp118!==_acctFp118(token)){for(let _k118 of['goPendingReal','goPendingVirt','goPendingWalk','goWalkRetry113','goDest','goInv','goRealInv','goDist','goGpsDist','goVirtDist'])localStorage.removeItem(_k118);inv={iron:0,copper:0,gold:0,herb:0,ling:0,lingwu:0};realInv={iron:0,copper:0,gold:0,herb:0,ling:0};distWalk=0}if(token)localStorage.setItem('goAcctFp118',_acctFp118(token))}catch(e){} // go118 关页期间换号:A号待报米数/重试/目标/背包不再以B号上报显示
-function _tokReread116(){let t='';try{t=localStorage.getItem('mhxy_token')||''}catch(e){}if(t!==token){let _oldTok124=token;token=t;try{if(_oldTok124&&gpsOn)fetchT108(API+'/api/progress/go_nearby',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+_oldTok124},body:JSON.stringify({hide:true})}).catch(()=>{})}catch(e){}try{_gpsSeq132++;if(gpsWatch!=null&&navigator.geolocation){navigator.geolocation.clearWatch(gpsWatch);gpsWatch=null}gpsOn=false;gpsAnchor=null;_gpsFixAt117=0;let _gb124=document.getElementById('gps');if(_gb124)_gb124.textContent='📍 定位'}catch(e){}_acctGen118++;try{if(token)localStorage.setItem('goAcctFp118',_acctFp118(token))}catch(e){}try{pendingRealM=0;pendingVirtM=0;savePending();_walkRetry108=null;_walkRetrySave113();_collectRetry117={};collecting={user:0,pet:0,spirit:0};userNextTry=0;_autoSkip126={};walkBusy=false;mySaveFull=null;mySaveAt=0;myPet=null;petOn=false;spiritOn=false;hunger=null;hungerCap=100;myRealm=null;myShenshi=null;mySsBoostUntil=0;myTotalLv=null;mySword=null;saveLoaded=false;myName='我';myAv=null;fsAvatar='body';myRev=null;petX=petY=spiritX=spiritY=null;petTargetId=spiritTargetId=null;nearby=[];walkRemRealM=walkRemVirtM=null;distWalk=0;gpsDist=0;virtDist=0;dest=null;destWalk=false;try{localStorage.removeItem('goDest')}catch(e){}inv={iron:0,copper:0,gold:0,herb:0,ling:0,lingwu:0};realInv={iron:0,copper:0,gold:0,herb:0,ling:0};updInv()}catch(e){}try{encDayN=null;encPendingId=null;encAccumM=0;encBusy=false;encDoneToday=false;_encOp108=null;_encRollOp108=null;_capOp108={};encHide();try{closeFsPick()}catch(e){}capRings=null;capHp=capHpMax=null;goPenaltyUntil=0;closeCap();textFrameSaveAt=0;try{textFrameReady118=false;if(textFrame)textFrame.src='/panel.html?goPanel=1&v=go92panel&_r='+Date.now()}catch(e){}try{_encResumeBusy109=false;if(goPenaltyTimer)clearInterval(goPenaltyTimer);goPenaltyTimer=null}catch(e){}
+function _tokReread116(){let t='';try{t=localStorage.getItem('mhxy_token')||''}catch(e){}if(t!==token){let _oldTok124=token;token=t;try{if(_oldTok124&&gpsOn)fetchT108(API+'/api/progress/go_nearby',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+_oldTok124},body:JSON.stringify({hide:true})}).catch(()=>{})}catch(e){}try{_gpsSeq132++;if(gpsWatch!=null&&navigator.geolocation){navigator.geolocation.clearWatch(gpsWatch);gpsWatch=null}gpsOn=false;gpsAnchor=null;_gpsFixAt117=0;let _gb124=document.getElementById('gps');if(_gb124)_gb124.textContent='📍 定位'}catch(e){}_acctGen118++;try{if(token)localStorage.setItem('goAcctFp118',_acctFp118(token))}catch(e){}try{pendingRealM=0;pendingVirtM=0;savePending(1);_walkRetry108=null;_walkRetrySave113();_collectRetry117={};try{localStorage.removeItem('goCollectRetry132')}catch(e){}collecting={user:0,pet:0,spirit:0};userNextTry=0;_autoSkip126={};walkBusy=false;mySaveFull=null;mySaveAt=0;myPet=null;petOn=false;spiritOn=false;hunger=null;hungerCap=100;myRealm=null;myShenshi=null;mySsBoostUntil=0;myTotalLv=null;mySword=null;saveLoaded=false;myName='我';myAv=null;fsAvatar='body';myRev=null;petX=petY=spiritX=spiritY=null;petTargetId=spiritTargetId=null;nearby=[];walkRemRealM=walkRemVirtM=null;distWalk=0;gpsDist=0;virtDist=0;dest=null;destWalk=false;try{localStorage.removeItem('goDest')}catch(e){}inv={iron:0,copper:0,gold:0,herb:0,ling:0,lingwu:0};realInv={iron:0,copper:0,gold:0,herb:0,ling:0};updInv()}catch(e){}try{encDayN=null;encPendingId=null;encAccumM=0;encBusy=false;encDoneToday=false;_encOp108=null;_encRollOp108=null;_capOp108={};encHide();try{closeFsPick()}catch(e){}capRings=null;capHp=capHpMax=null;goPenaltyUntil=0;closeCap();textFrameSaveAt=0;try{textFrameReady118=false;window._frameNav137=true;if(textFrame){textFrame.onload=()=>{window._frameNav137=false};textFrame.src='/panel.html?goPanel=1&v=go92panel&_r='+Date.now()}}catch(e){}try{_encResumeBusy109=false;if(goPenaltyTimer)clearInterval(goPenaltyTimer);goPenaltyTimer=null}catch(e){}
 // go119 换号iframe旧号面板失效重载+奇遇resume忙锁/惩罚定时器清,原只清textFrameSaveAt显示旧号背包
-if(panelKind)closePanel();updTopBar();petBtnUi();spiritBtnUi()}catch(e){}try{nearbyBusy=false;claimsBusy=false;_petToggleBusy115=false;try{_spiritRecallBusy124=false}catch(e){}auto=false;stopSim();resetBorderJourney();petCollected=0;spiritCollected=0;wildAggroBusy93=false;_aggroBusy93=false;myAfk=null;joyVec=null;petNextTry=0;spiritNextTry=0;myGender='m';fsEmoji='👥';nearbyAt=0;_walkNextTry115=0;let _wb120=document.getElementById('walk');if(_wb120)_wb120.textContent='🚶 模拟'}catch(e){}
+if(panelKind)closePanel();try{document.getElementById('sub2').textContent='定位未开 · 可模拟走路'}catch(e){}updTopBar();petBtnUi();spiritBtnUi()}catch(e){}try{nearbyBusy=false;claimsBusy=false;_petToggleBusy115=false;try{_spiritRecallBusy124=false}catch(e){}auto=false;stopSim();px=0;py=0;lat0=47.2529;lon0=-122.4443;gpsSet=false;curNodes=[];resetBorderJourney();petCollected=0;spiritCollected=0;wildAggroBusy93=false;_aggroBusy93=false;myAfk=null;joyVec=null;petNextTry=0;spiritNextTry=0;myGender='m';fsEmoji='👥';nearbyAt=0;_walkNextTry115=0;let _wb120=document.getElementById('walk');if(_wb120)_wb120.textContent='🚶 模拟'}catch(e){}
 // go120 换号重置补全:原nearby/claims/petToggle忙锁不重置+模拟走路继续走米数记新号+国境已跨国集合串号
 if(token&&typeof loadSaveInv==='function'){loadSaveInv();if(typeof window.claimSixPets129==='function')window.claimSixPets129(0)}}}
 window.addEventListener('storage',e=>{if(!e||e.key==='mhxy_token'||e.key===null)_tokReread116()});window.addEventListener('pageshow',_tokReread116); // go116 登录/换号后已打开页认新token
@@ -230,7 +233,7 @@ window.addEventListener('storage',e=>{if(!e||e.key==='mhxy_token'||e.key===null)
 // 在地图里走路采集/宠物元神挂机超过30分钟，切回文字版就被清登录、弹账号密码门。
 // 修：寻矿页点按/按键/走路采集/宠物元神自动搜集都算活跃，持续续 mhxy_last_active；点「文字版」切回去前再续一次。
 // 已闲置超过30分钟才打开寻矿页的，不靠点按复活（保留v1272口径），回文字版仍按半小时规则走。
-function goTouchSession(){try{if(!token)return;let last=+(localStorage.getItem('mhxy_last_active')||0);if(last&&Date.now()-last>30*60*1000)return;localStorage.setItem('mhxy_last_active',String(Date.now()))}catch(e){}}
+function goTouchSession(){try{if(!token||token==='demo')return;let last=+(localStorage.getItem('mhxy_last_active')||0);if(last&&Date.now()-last>30*60*1000)return;localStorage.setItem('mhxy_last_active',String(Date.now()))}catch(e){}}
 goTouchSession();
 document.addEventListener('pointerdown',goTouchSession,{passive:true});
 document.addEventListener('keydown',goTouchSession);
@@ -245,21 +248,22 @@ let gpsDist=(v=>isFinite(v)&&v>0?Math.min(v,1e12):0)(+(lsGet112('goGpsDist')||0)
 let virtDist=(v=>isFinite(v)&&v>0?Math.min(v,1e12):0)(lsGet112('goVirtDist')!=null?+(lsGet112('goVirtDist')||0):distWalk-gpsDist);
 let pendingRealM=(v=>isFinite(v)&&v>0?Math.min(v,1e9):0)(+(lsGet112('goPendingReal')||0));
 let pendingVirtM=(v=>isFinite(v)&&v>0?Math.min(v,1e9):0)(lsGet112('goPendingVirt')!=null?+(lsGet112('goPendingVirt')||0):+(lsGet112('goPendingWalk')||0)); // 旧版未分开的待报米数归虚拟
-function savePending(){try{localStorage.goPendingReal=Math.round(pendingRealM*10)/10;localStorage.goPendingVirt=Math.round(pendingVirtM*10)/10;localStorage.removeItem('goPendingWalk')}catch(e){}}
+function savePending(_force138){try{if(!_force138&&token&&typeof agentLeader==='function'&&!agentLeader())return;localStorage.goPendingReal=Math.round(pendingRealM*10)/10;localStorage.goPendingVirt=Math.round(pendingVirtM*10)/10;localStorage.removeItem('goPendingWalk')}catch(e){try{localStorage.goPendingReal=Math.round(pendingRealM*10)/10;localStorage.goPendingVirt=Math.round(pendingVirtM*10)/10}catch(_e138){}}}
 function pendingTotal(){return pendingRealM+pendingVirtM}
 // 宠物自己搜集（Ye 2026-12-31 令不用跟随人物）：出战宠物以自己位置为中心找矿药点、一点接一点独立跑图，主人走主人、它走它的；耗宠物饱食2/次
 const PET_ICON={fox:'🦊',turtle:'🐢',zhuque:'🐦‍🔥',qinglong:'🐉',baihu:'🐯',amaterasu:'☀️',tengu:'👺',gama:'🐸',orochi:'🐍',kyubi:'🦊',tsukuyomi:'🌙',susanoo:'🌊',tamamo:'🦊',shutendoji:'👹',daitengu:'🐦‍⬛',nekomata:'🐈‍⬛',dangunbear:'🐻',samjok:'🐦‍⬛',haetae:'🦄',krkyubi:'🦊',yonggung:'🐢',toro:'🐂',griffin:'🦅',salamandra:'🦎',seadragon:'🐲',olivetree:'🌳',quetzal:'🐍',jaguar:'🐆',azteceagle:'🦅',rainbeast:'💧',cactus:'🌵',kangaroo:'🦘',koala:'🐨',platypus:'🦫',tasdevil:'😈',emu:'🦤',baldeagle:'🦅',bison:'🦬',cougar:'🐆',beaver:'🦫',redwood:'🌲',slime:'🟢',unicorn:'🦄',westerndragon:'🐲',royalgriffin:'🦅',gargoyle:'🗿'},PET_NAME={fox:'灵狐',turtle:'玄龟',zhuque:'朱雀',qinglong:'青龙',baihu:'白虎',amaterasu:'天照',tengu:'天狗',gama:'蛤蟆仙人',orochi:'八岐大蛇',kyubi:'九尾狐',tsukuyomi:'月读',susanoo:'须佐之男',tamamo:'玉藻前',shutendoji:'酒吞童子',daitengu:'大天狗',nekomata:'猫又',dangunbear:'檀君熊',samjok:'三足乌',haetae:'獬豸',krkyubi:'韩国九尾',yonggung:'龙宫龟',toro:'公牛',griffin:'狮鹫',salamandra:'火蜥蜴',seadragon:'海龙',olivetree:'橄榄树精',quetzal:'羽蛇神',jaguar:'美洲豹',azteceagle:'阿兹特克鹰',rainbeast:'雨神水兽',cactus:'仙人掌精',kangaroo:'袋鼠',koala:'考拉',platypus:'鸭嘴兽',tasdevil:'塔斯马尼亚恶魔',emu:'鸸鹋',baldeagle:'白头鹰',bison:'野牛',cougar:'美洲狮',beaver:'海狸',redwood:'红杉精',slime:'史莱姆',unicorn:'独角兽',westerndragon:'巨龙',royalgriffin:'皇家狮鹫',gargoyle:'石像鬼'}; // go89 六区神兽 en10西方奇幻组
 // 五神兽小说插图级图（Ye 2026-12-31「朱雀玄武五只宠物图很难看」重做）：灵狐/玄武/朱雀/青龙/白虎，地图圆图+抓捕大图+背包缩略图共用
 const PET_IMG={fox:'/fanren2d-assets/pet-fox.webp',turtle:'/fanren2d-assets/pet-turtle.webp',zhuque:'/fanren2d-assets/pet-zhuque.webp',qinglong:'/fanren2d-assets/pet-qinglong.webp',baihu:'/fanren2d-assets/pet-baihu.webp',amaterasu:'/fanren2d-assets/pet-amaterasu.webp',tengu:'/fanren2d-assets/pet-tengu.webp',gama:'/fanren2d-assets/pet-gama.webp',orochi:'/fanren2d-assets/pet-orochi.webp',kyubi:'/fanren2d-assets/pet-kyubi.webp',tsukuyomi:'/fanren2d-assets/pet-tsukuyomi.webp',susanoo:'/fanren2d-assets/pet-susanoo.webp',tamamo:'/fanren2d-assets/pet-tamamo.webp',shutendoji:'/fanren2d-assets/pet-shutendoji.webp',daitengu:'/fanren2d-assets/pet-daitengu.webp',nekomata:'/fanren2d-assets/pet-nekomata.webp',dangunbear:'/fanren2d-assets/pet-dangunbear.webp',samjok:'/fanren2d-assets/pet-samjok.webp',haetae:'/fanren2d-assets/pet-haetae.webp',krkyubi:'/fanren2d-assets/pet-krkyubi.webp',yonggung:'/fanren2d-assets/pet-yonggung.webp',toro:'/fanren2d-assets/pet-toro.webp',griffin:'/fanren2d-assets/pet-griffin.webp',salamandra:'/fanren2d-assets/pet-salamandra.webp',seadragon:'/fanren2d-assets/pet-seadragon.webp',olivetree:'/fanren2d-assets/pet-olivetree.webp',quetzal:'/fanren2d-assets/pet-quetzal.webp',jaguar:'/fanren2d-assets/pet-jaguar.webp',azteceagle:'/fanren2d-assets/pet-azteceagle.webp',rainbeast:'/fanren2d-assets/pet-rainbeast.webp',cactus:'/fanren2d-assets/pet-cactus.webp',kangaroo:'/fanren2d-assets/pet-kangaroo.webp',koala:'/fanren2d-assets/pet-koala.webp',platypus:'/fanren2d-assets/pet-platypus.webp',tasdevil:'/fanren2d-assets/pet-tasdevil.webp',emu:'/fanren2d-assets/pet-emu.webp',baldeagle:'/fanren2d-assets/pet-baldeagle.webp',bison:'/fanren2d-assets/pet-bison.webp',cougar:'/fanren2d-assets/pet-cougar.webp',beaver:'/fanren2d-assets/pet-beaver.webp',redwood:'/fanren2d-assets/pet-redwood.webp',slime:'/fanren2d-assets/pet-slime.webp',unicorn:'/fanren2d-assets/pet-unicorn.webp',westerndragon:'/fanren2d-assets/pet-westerndragon.webp',royalgriffin:'/fanren2d-assets/pet-royalgriffin.webp',gargoyle:'/fanren2d-assets/pet-gargoyle.webp'};
+try{Object.setPrototypeOf(PET_ICON,null);Object.setPrototypeOf(PET_NAME,null);Object.setPrototypeOf(PET_IMG,null)}catch(e){}
 const PET_IMGS={};for(let _k in PET_IMG){let _im=new Image();_im._startAt119=Date.now();_im.onerror=()=>{_im._failAt110=Date.now()};_im.src=PET_IMG[_k];PET_IMGS[_k]=_im} // go110 宠物图失败旧版永久emoji/无图,drawPetImg里30秒后重载
 function drawPetImg(k,x,y,r){let im=PET_IMGS[k];if(im&&((im._failAt110&&Date.now()-im._failAt110>30000)||(!im.complete&&im._startAt119&&Date.now()-im._startAt119>30000))){im._failAt110=0;im._startAt119=Date.now();im.src=PET_IMG[k]+'?r='+Date.now()}if(!im||!im.complete||!im.naturalWidth)return false;let sw=Math.min(im.naturalWidth,im.naturalHeight),sx=(im.naturalWidth-sw)/2,sy=(im.naturalHeight-sw)*0.30;ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.clip();ctx.drawImage(im,sx,sy,sw,sw,x-r,y-r,r*2,r*2);ctx.restore();return true}
 let myPet=null,petOn=false,petX=null,petY=null,petSx=null,petSy=null,petTargetId=null,petNextTry=0,petCollected=0,petHead=Math.random()*6.283,petClampUiAt=0;
 function petOriginTxt(p){let s=p&&p.origin==='wild'?(p.originReal?'🌿真野生抓捕':'🌿野生抓捕'):p&&p.origin==='egg'?'🥚蛋孵化':p&&p.origin==='breed'?'🐣繁殖幼崽':'来源未记（旧宠）';if(p&&p.origin==='wild'&&p.originLat!=null&&p.originLon!=null)s+=' @'+(+p.originLat).toFixed(4)+','+(+p.originLon).toFixed(4);return s}
 function petNoTxt(p){return p&&p.no?'编号'+p.no:p&&p.id?'编号#'+p.id:''}
-function petTxt(){return myPet?`🐾 ${PET_NAME[myPet.k]||'灵宠'} Lv${(myPet.lv|0)||1} · ${pEsc(petNoTxt(myPet))} · ${petOriginTxt(myPet)} 饱食${Math.floor(myPet.hunger||0)}${petOn?' · 自己搜集中':''}${petX!=null?' · 离主人'+distFmt(Math.hypot(petX-px,petY-py))+'/神识'+Math.round(senseRadius())+'米内':''}`:'🐾 无宠物（文字版孵化出战）'}
+function petTxt(){return myPet?`🐾 ${PET_NAME[myPet.k]||'灵宠'} Lv${(myPet.lv|0)||1} · ${pEsc(petNoTxt(myPet))} · ${petOriginTxt(myPet)} 饱食${Math.max(0,Math.floor(+myPet.hunger||0))}${petOn?' · 自己搜集中':''}${petX!=null?' · 离主人'+distFmt(Math.hypot(petX-px,petY-py))+'/神识'+Math.round(senseRadius())+'米内':''}`:'🐾 无宠物（文字版孵化出战）'}
 function petBtnUi(){let b=document.getElementById('petBtn');b.textContent=petOn?'⏸ 宠物停':'🐾 宠物跑图';b.style.background=petOn?'#7a3b12':'#1d5c38'}
 // 元神自己搜集（Ye 2026-12-31 令不用跟随人物）：化神(realm>=5)闭关中元神离体，以自己位置为中心找矿药点独立飞采，不跟随本体
-let _goTabId=Math.random().toString(36).slice(2);function agentLeader(){try{let l=JSON.parse(localStorage.getItem('mhxy_go_agent_lock')||'null'),now=Date.now();if(l&&l.id===_goTabId&&now-(l.at||0)<2000)return true;if(!l||l.id===_goTabId||(l.at||0)>now+60000||now-(l.at||0)>8000){localStorage.setItem('mhxy_go_agent_lock',JSON.stringify({id:_goTabId,at:now}));return true}return false}catch(e){return true}} // go87 多标签只许一个跑宠物/元神采集, 防两处位置交替agent_too_fast
+let _goTabId=Math.random().toString(36).slice(2),_leaderMem134={fp:null,leader:false,until:0};function agentLeader(){let now=Date.now(),_fp134=_acctFp118(token||'');try{let l=null;try{l=JSON.parse(localStorage.getItem('mhxy_go_agent_lock')||'null')}catch(_e134){l=null}if(l&&l.fp===_fp134&&l.id===_goTabId&&now-(l.at||0)<2000){_leaderMem134={fp:_fp134,leader:true,until:now+8000};return true}if(!l||l.fp!==_fp134||l.id===_goTabId||(l.at||0)>now+60000||now-(l.at||0)>8000){localStorage.setItem('mhxy_go_agent_lock',JSON.stringify({id:_goTabId,fp:_fp134,at:now}));let _rb139=null;try{_rb139=JSON.parse(localStorage.getItem('mhxy_go_agent_lock')||'null')}catch(_e139){}if(!_rb139||_rb139.id!==_goTabId){_leaderMem134={fp:_fp134,leader:false,until:now+8000};return false}_leaderMem134={fp:_fp134,leader:true,until:now+8000};return true}_leaderMem134={fp:_fp134,leader:false,until:(l.at||0)+8000};return false}catch(e){if(_leaderMem134.fp===_fp134&&_leaderMem134.until>now)return _leaderMem134.leader;_leaderMem134={fp:_fp134,leader:true,until:now+8000};return true}} // go87 多标签只许一个跑宠物/元神采集, 防两处位置交替agent_too_fast
 setInterval(()=>{try{if(!document.hidden&&token&&saveLoaded)agentLeader()}catch(e){}},2000); // go112 锁8秒过期只在采集尝试时续,赶路超8秒领导权两标签来回易主交替上报;跑图期间每2秒心跳续锁
 let spiritOn=false,fsAvatar='body',myGender='m',myRev=null,fsSuppressClick=false,spiritX=null,spiritY=null,spiritSx=null,spiritSy=null,spiritTargetId=null,spiritNextTry=0,spiritCollected=0,myAfk=null,fsEmoji='👥',spiritHead=Math.random()*6.283;
 function spiritOut(){return !!(myAfk&&(myAfk.fenshen||myAfk.type==='fenshen'))}
@@ -295,8 +299,8 @@ async function fetchRoute(seq){if(!dest)return;
  let urls=['https://router.project-osrm.org/route/v1/foot/'+coord+'?overview='+ov+'&geometries=geojson',
   'https://routing.openstreetmap.de/routed-foot/route/v1/driving/'+coord+'?overview='+ov+'&geometries=geojson'];
  for(let u of urls){try{let ctl=new AbortController();let tm=setTimeout(()=>ctl.abort(),15000);
-   let r=await fetch(u,{signal:ctl.signal});if(seq!==routeSeq||!destWalk)return;
-   let j=await r.json();if(seq!==routeSeq||!destWalk)return;
+   let r=await fetch(u,{signal:ctl.signal});if(seq!==routeSeq||!destWalk){clearTimeout(tm);return}
+   let j=await r.json();clearTimeout(tm);if(seq!==routeSeq||!destWalk)return;
    let cs=j&&j.routes&&j.routes[0]&&j.routes[0].geometry&&j.routes[0].geometry.coordinates;
    if(!cs||cs.length<2)continue;
    let pts=[];for(let c of cs){if(!c||!isFinite(+c[0])||!isFinite(+c[1]))continue;let q=llToXY(+c[1],+c[0]);if(!isFinite(q.x)||!isFinite(q.y))continue;if(!pts.length||Math.hypot(q.x-pts[pts.length-1].x,q.y-pts[pts.length-1].y)>2)pts.push(q)}
@@ -336,8 +340,8 @@ async function simPlan(){if(!auto)return;simState='loading';simPts=null;simIdx=0
  let urls=['https://router.project-osrm.org/route/v1/foot/'+coord+'?overview=full&geometries=geojson',
   'https://routing.openstreetmap.de/routed-foot/route/v1/driving/'+coord+'?overview=full&geometries=geojson'];
  for(let u of urls){try{let ctl=new AbortController();let tm=setTimeout(()=>ctl.abort(),15000);
-   let r=await fetch(u,{signal:ctl.signal});if(seq!==simSeq||!auto)return;
-   let j=await r.json();if(seq!==simSeq||!auto)return;
+   let r=await fetch(u,{signal:ctl.signal});if(seq!==simSeq||!auto){clearTimeout(tm);return}
+   let j=await r.json();clearTimeout(tm);if(seq!==simSeq||!auto)return;
    let cs=j&&j.routes&&j.routes[0]&&j.routes[0].geometry&&j.routes[0].geometry.coordinates;
    if(!cs||cs.length<2)continue;
    let pts=[];for(let c of cs){if(!c||!isFinite(+c[0])||!isFinite(+c[1]))continue;let q=llToXY(+c[1],+c[0]);if(!isFinite(q.x)||!isFinite(q.y))continue;if(!pts.length||Math.hypot(q.x-pts[pts.length-1].x,q.y-pts[pts.length-1].y)>2)pts.push(q)}
@@ -356,7 +360,7 @@ function startSim(){auto=true;simFails=0;simPlan()}
 // 一趟行程从出发国算起，能进入的外国数上限=2^(境界-1)；定新坐标/真定位出发重开一趟。国家判定用 Natural Earth 50m 边界（world-atlas CDN，懒加载）
 const REALM_NAMES_GO=['凡人','练气','筑基','金丹','元婴','化神','炼虚','合体','大乘','渡劫','仙人','金仙','尊者','主宰'];
 function borderLimit(){return myRealm==null||myRealm<=0?0:Math.pow(2,myRealm-1)}
-let countries=null,curCountry=null,borderBase=null,borderForeign=new Set(),borderJourney='j'+Date.now().toString(36),lastOkX=null,lastOkY=null,borderCheckX=1e18,borderCheckY=1e18;
+let countries=null,curCountry=null,borderBase=null,_borderBaseLate134=false,borderForeign=new Set(),borderJourney='j'+Date.now().toString(36),lastOkX=null,lastOkY=null,borderCheckX=1e18,borderCheckY=1e18;
 function borderTxt(){let lim=borderLimit(),rn=myRealm==null?'境界未知':(REALM_NAMES_GO[myRealm]||('境界'+myRealm));
  if(!countries)return '🌐 国境数据加载中 · '+rn+(lim===0?' 不能跨国境':' 可跨'+lim+'国');
  return '🌐 '+(curCountry?pEsc(curCountry.name):'海上/无国')+(borderBase&&curCountry&&curCountry.id!==borderBase.id?'（出发国 '+pEsc(borderBase.name)+'）':'')+' · '+rn+(lim===0?' 不能跨国境':' 可跨'+lim+'国')+' · 已跨'+borderForeign.size+'国'}
@@ -380,25 +384,26 @@ let _countriesTry120=0;function loadCountries(){fetchT108('https://cdn.jsdelivr.
  countries=topo.objects.countries.geometries.map(g=>{let polys=(g.type==='Polygon'?[g.arcs]:g.arcs).map(poly=>poly.map(ringOf));
   let bbox=[180,90,-180,-90];for(let poly of polys)for(let pt of poly[0]){if(pt[0]<bbox[0])bbox[0]=pt[0];if(pt[1]<bbox[1])bbox[1]=pt[1];if(pt[0]>bbox[2])bbox[2]=pt[0];if(pt[1]>bbox[3])bbox[3]=pt[1]}
   return{id:String(g.id),name:(g.properties&&g.properties.name)||String(g.id),polys:polys,bbox:bbox}});
- curCountry=countryAt(curLat(),curLon());if(!borderBase)borderBase=curCountry;lastOkX=px;lastOkY=py;updInv();
+ curCountry=countryAt(curLat(),curLon());if(!borderBase){borderBase=countryAt(lat0,lon0)||curCountry;if(curCountry&&borderBase&&curCountry.id!==borderBase.id&&borderForeign.size<borderLimit())borderForeign.add(curCountry.id)}lastOkX=px;lastOkY=py;updInv();
  }).catch(()=>{_countriesTry120=(_countriesTry120||0)+1;if(_countriesTry120===1)msg('🌐 国境数据没加载出来，跨国境暂按服务端校验，稍后自动重试');setTimeout(()=>{if(!countries)loadCountries()},Math.min(30000*Math.pow(2,_countriesTry120-1),300000))})} // go120 原无限30秒重试+每次覆盖消息条,改指数退避封顶5分钟只报第一次 // go119 双源失败原整会话不重试,海上刷点+国境前端失效
-function resetBorderJourney(){borderBase=countryAt(curLat(),curLon())||curCountry;borderForeign=new Set();borderJourney='j'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);lastOkX=px;lastOkY=py;borderCheckX=1e18}
+function resetBorderJourney(){_borderBaseLate134=false;borderBase=countryAt(curLat(),curLon())||curCountry;borderForeign=new Set();borderJourney='j'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);lastOkX=px;lastOkY=py;borderCheckX=1e18}
 function borderBlockMsg(c){let lim=borderLimit(),rn=myRealm==null?'境界未知':(REALM_NAMES_GO[myRealm]||'');
  return '🌐 国境到了：'+rn+(lim===0?'不能跨国境':'一趟只能跨'+lim+'国')+'，进不了'+(c?c.name:'外国')+'，停在国境这边'}
 function checkBorderMove(force){if(!countries)return true;
  if(!force&&Math.hypot(px-borderCheckX,py-borderCheckY)<150)return true;
  borderCheckX=px;borderCheckY=py;
  let c=countryAt(curLat(),curLon());
- if(!borderBase){borderBase=c;curCountry=c;lastOkX=px;lastOkY=py;updInv();return true}
+ if(!borderBase){borderBase=countryAt(lat0,lon0)||c;curCountry=c;lastOkX=px;lastOkY=py;updInv();if(!(c&&borderBase&&c.id!==borderBase.id&&!borderForeign.has(c.id)&&borderForeign.size>=borderLimit())){if(c&&borderBase&&c.id!==borderBase.id)borderForeign.add(c.id);return true}}
  if(c&&c.id!==borderBase.id&&!borderForeign.has(c.id)&&borderForeign.size>=borderLimit()){
   if(lastOkX!=null){px=lastOkX;py=lastOkY}borderCheckX=1e18;
+  try{joyVec=null;let _kn138=document.getElementById('knob');if(_kn138){_kn138.style.left='30px';_kn138.style.top='30px'}}catch(e){}
   if(destWalk)stopDest(false);auto=false;let wb=document.getElementById('walk');if(wb)wb.textContent='🚶 模拟';
   msg(borderBlockMsg(c));updInv();return false}
  if(c&&c.id!==borderBase.id&&!borderForeign.has(c.id)){borderForeign.add(c.id);msg('🌐 跨入'+c.name+'（已跨'+borderForeign.size+'/'+borderLimit()+'国）')}
  curCountry=c;lastOkX=px;lastOkY=py;updInv();return true}
 function destBorderWarn(lat,lon){if(!countries||!borderBase)return '';
  let seen=new Set(),steps=Math.max(10,Math.min(400,Math.round(destDist()/20000)));
- for(let i=1;i<=steps;i++){let la=curLat()+(lat-curLat())*i/steps,lo=curLon()+(lon-curLon())*i/steps;
+ let _dl139=((lon-curLon()+540)%360)-180;for(let i=1;i<=steps;i++){let la=curLat()+(lat-curLat())*i/steps,lo=curLon()+_dl139*i/steps;
   let c=countryAt(la,lo);if(c&&c.id!==borderBase.id)seen.add(c.id)}
  return seen.size>borderLimit()?' · 这趟要跨'+seen.size+'国，超过上限，走到国境会停':(seen.size?' · 这趟跨'+seen.size+'国':'' )}
 
@@ -440,8 +445,8 @@ function reportPresence(){if(!token||!gpsOn)return Promise.resolve(false);let _g
  return fetchT108(API+'/api/progress/go_nearby',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+token},
   body:JSON.stringify(Object.assign({lat:curLat(),lon:curLon(),hiddenReport:!nearbyOn,radiusM:effRadiusM()},goDevice()))},4000)
  .then(r=>r.json()).then(j=>{if(_gen119!==_acctGen118)return false;if(nearbyOn&&j&&j.ok)nearby=(j.players||[]).filter(q=>q&&isFinite(+q.lat)&&isFinite(+q.lon));return !!(j&&j.ok)}).catch(()=>{return false})}
-async function ensureRealPresence(){if(await reportPresence())return true;if(gpsOn&&gpsSet&&navigator.geolocation&&(!_gpsFixAt117||Date.now()-_gpsFixAt117>120000)){await Promise.race([new Promise(r=>navigator.geolocation.getCurrentPosition(p=>{let q=llToXY(p.coords.latitude,p.coords.longitude);if(isFinite(q.x)&&isFinite(q.y)){let _ox123=px,_oy123=py;px=q.x;py=q.y;if(checkBorderMove(true))_gpsFixAt117=Date.now();else{px=_ox123;py=_oy123;_gpsFixAt117=0}}r()},()=>r(),{enableHighAccuracy:true,maximumAge:0,timeout:5000})),new Promise(r=>setTimeout(r,5500))]);if(await reportPresence())return true}await new Promise(r=>setTimeout(r,600));return await reportPresence()}
-function applyHunger(j){if(j&&typeof j.hunger==='number'){if(isFinite(j.hunger))hunger=Math.max(0,Math.min(1000000,j.hunger));hungerCap=Math.max(1,Math.min(1000000,Math.floor(+j.hungerCap)||100));if(typeof j.realm==='number'&&isFinite(j.realm))myRealm=Math.max(0,Math.min(99,Math.floor(j.realm)));
+async function ensureRealPresence(){let _gen133=_acctGen118,_seq133=_gpsSeq132;if(await reportPresence())return true;if(gpsOn&&gpsSet&&navigator.geolocation&&(!_gpsFixAt117||Date.now()-_gpsFixAt117>120000)){await Promise.race([new Promise(r=>navigator.geolocation.getCurrentPosition(p=>{if(_gen133!==_acctGen118||_seq133!==_gpsSeq132||!gpsOn){r();return}let q=llToXY(p.coords.latitude,p.coords.longitude);if(isFinite(q.x)&&isFinite(q.y)){let _ox123=px,_oy123=py;px=q.x;py=q.y;if(checkBorderMove(true)){_gpsFixAt117=Date.now();gpsAnchor={x:q.x,y:q.y,t:Date.now()}}else{px=_ox123;py=_oy123;_gpsFixAt117=0;gpsAnchor=null}}r()},()=>r(),{enableHighAccuracy:true,maximumAge:0,timeout:5000})),new Promise(r=>setTimeout(r,5500))]);if(await reportPresence())return true}await new Promise(r=>setTimeout(r,600));return await reportPresence()}
+function applyHunger(j){if(j&&typeof j.hunger==='number'){if(isFinite(j.hunger)){_localMut113++;hunger=Math.max(0,Math.min(1000000,j.hunger))};hungerCap=Math.max(1,Math.min(1000000,Math.floor(+j.hungerCap)||100));if(typeof j.realm==='number'&&isFinite(j.realm))myRealm=Math.max(0,Math.min(99,Math.floor(j.realm)));
  if(typeof j.walkRemRealM==='number'&&isFinite(j.walkRemRealM))walkRemRealM=Math.max(0,Math.min(1000000,j.walkRemRealM));if(typeof j.walkRemVirtM==='number'&&isFinite(j.walkRemVirtM))walkRemVirtM=Math.max(0,Math.min(1000000,j.walkRemVirtM));
  if(typeof j.walkRealTotalM==='number'&&isFinite(j.walkRealTotalM))gpsDist=Math.max(gpsDist,Math.max(0,Math.min(1e12,j.walkRealTotalM)));
  if(typeof j.walkVirtTotalM==='number'&&isFinite(j.walkVirtTotalM))virtDist=Math.max(virtDist,Math.max(0,Math.min(1e12,j.walkVirtTotalM)));
@@ -463,69 +468,71 @@ let _encOp108=null;function encChoose(i){if(encBusy)return;encBusy=true;let _gen
  if(!token||token==='demo'){encBusy=false;encPendingId=null;document.getElementById('encText').textContent='（演示）奇遇选择落真存档需登录。';let box=document.getElementById('encOpts');box.innerHTML='';let b=document.createElement('button');b.textContent='关闭';b.onclick=encHide;box.appendChild(b);return}
  fetchT108(API+'/api/progress/enc_choose',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+token},
   body:JSON.stringify({i:i,opId:_encOp108.op})})
- .then(r=>r.json()).then(j=>{if(_gen118!==_acctGen118)return;encBusy=false;if(j&&(j.ok||j.error))_encOp108=null;
-  if(j&&j.ok){if(j.encDay)encDayN=j.encDay.n|0;
-   if(j.next){encShow(j.next,j.nextText,(j.nextOpts||[]).map(o=>({t:o.t})),'');msg('🌀 '+(j.msg||'奇遇继续'))}
+ .then(r=>r.json()).then(j=>{if(_gen118!==_acctGen118)return;encBusy=false;if(j&&(j.error==='conflict'||j.error==='too_fast_req')){msg('奇遇状态同步中…');encHide();setTimeout(()=>{if(_gen118===_acctGen118)encResumeGo()},300);return}if(j&&(j.ok||j.error))_encOp108=null;
+  if(j&&j.ok){_localMut113++;if(j.encDay)encDayN=j.encDay.n|0;
+   if(j.next){encShow(j.next,j.nextText,(Array.isArray(j.nextOpts)?j.nextOpts:[]).map(o=>({t:o&&o.t})),'');msg('🌀 '+(j.msg||'奇遇继续'))}
    else{encPendingId=null;document.getElementById('encBy').textContent='';
     document.getElementById('encText').textContent=(j.msg||'奇遇结束。')+(j.fameGain?'（声望 +'+j.fameGain+'）':'')+(j.meritGain?'（功德 +'+j.meritGain+'）':'');
     let box=document.getElementById('encOpts');box.innerHTML='';let b=document.createElement('button');b.textContent='继续跑图';b.onclick=encHide;box.appendChild(b);updInv()}}
   else{msg('奇遇没落账：'+((j&&j.error)||'网络'));document.querySelectorAll('#encOpts button').forEach(b=>b.disabled=false)}})
- .catch(()=>{if(_gen118!==_acctGen118)return;encBusy=false;msg('奇遇没落账：网络');document.querySelectorAll('#encOpts button').forEach(b=>b.disabled=false)})}
-let _encRollOp108=null;function encRollGo(){if(!token||encBusy||_encResumeBusy109||encOpen||encPendingId||encDoneToday)return;encBusy=true;let _gen118=_acctGen118;if(!_encRollOp108)_encRollOp108=opId108('goencr');let _tok124=token,_op124=_encRollOp108;
- Promise.resolve(reportWalk()).then(()=>{if(_gen118!==_acctGen118)return Promise.reject(new Error('acct_switched'));return fetchT108(API+'/api/progress/enc_start',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+_tok124},
-  body:JSON.stringify({roll:1,go:1,opId:_op124})})})
- .then(r=>r.json()).then(j=>{if(_gen118!==_acctGen118)return;encBusy=false;if(j&&(j.ok||j.error||j.notMoved))_encRollOp108=null;
+ .catch(()=>{if(_gen118!==_acctGen118)return;encBusy=false;msg('奇遇没落账：网络，正在同步奇遇状态');encHide();setTimeout(()=>{if(_gen118===_acctGen118)encResumeGo()},300)})}
+let _encRollOp108=null,_encRollTimer138=null,_encResumeTimer138=null;function encRollGo(){if(capWild||panelKind){if(_encRollTimer138)return;let _g137=_acctGen118;_encRollTimer138=setTimeout(()=>{_encRollTimer138=null;if(_g137===_acctGen118&&!encBusy&&!encOpen&&!encPendingId&&!encDoneToday)encRollGo()},3000);return}if(!token||encBusy||_encResumeBusy109||encOpen||encPendingId||encDoneToday)return;encBusy=true;let _gen118=_acctGen118;if(!_encRollOp108)_encRollOp108=opId108('goencr');let _tok124=token,_op124=_encRollOp108;
+ Promise.resolve(reportWalk()).then(_walkOk136=>{if(_gen118!==_acctGen118)return Promise.reject(new Error('acct_switched'));if(_walkOk136===false){encBusy=false;encAccumM=Math.min(encAccumM,120);setTimeout(()=>{if(_gen118===_acctGen118&&!encBusy&&!encOpen&&!encPendingId&&!encDoneToday)encRollGo()},12000);return null}return fetchT108(API+'/api/progress/enc_start',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+_tok124},
+  body:JSON.stringify({roll:1,go:1,opId:_op124})}).then(r=>r.json())})
+ .then(j=>{if(!j)return;if(_gen118!==_acctGen118)return;encBusy=false;if(j&&(j.ok||j.error||j.notMoved))_encRollOp108=null;if(j&&j.ok)_localMut113++;
   if(j&&j.encDay)encDayN=j.encDay.n|0;
   if(j&&j.ok&&j.id&&!j.empty){encAccumM=0;encShow(j.id,j.text,j.opts,j.by)}
   else if(j&&j.notMoved){encAccumM=Math.min(encAccumM,120);setTimeout(()=>{if(_gen118===_acctGen118&&!encBusy&&!encOpen&&!encPendingId&&!encDoneToday)encRollGo()},12000)} // 步行上报还没跟上，攒着再掷，不丢
   else if(j&&j.ok&&j.empty){encAccumM=0}
   else if(j&&j.error==='daily'){encDoneToday=true;encDayN=3;msg('🌀 今日奇遇已满3次，明天跑图再触发')}
   else if(j&&j.error==='pending'){encResumeGo()}
-  else{encAccumM=Math.min(encAccumM,120)} // go116 非预期error退避再攒,防移动中RTT连发
+  else{encAccumM=Math.min(encAccumM,120);if(j&&(j.error==='conflict'||j.error==='too_fast_req'))setTimeout(()=>{if(_gen118===_acctGen118&&!encBusy&&!encOpen&&!encPendingId&&!encDoneToday)encRollGo()},12000)}
   updInv()})
- .catch(()=>{if(_gen118!==_acctGen118)return;encBusy=false;encAccumM=Math.min(encAccumM,120)})} // go119 旧号roll失败不解新号忙锁
+ .catch(()=>{if(_gen118!==_acctGen118)return;encBusy=false;encAccumM=Math.min(encAccumM,120);setTimeout(()=>{if(_gen118===_acctGen118&&!encOpen)encResumeGo()},3000)})} // go119 旧号roll失败不解新号忙锁
 let _encResumeBusy109=false;
-function encResumeGo(){if(!token||encOpen||_encResumeBusy109)return;if(encBusy){let _g131=_acctGen118;setTimeout(()=>{if(_g131===_acctGen118)encResumeGo()},3000);return}_encResumeBusy109=true;let _gen119=_acctGen118; // go119 resume代次守卫
+function encResumeGo(){if(capWild||panelKind||encBusy){if(_encResumeTimer138)return;let _g137=_acctGen118;_encResumeTimer138=setTimeout(()=>{_encResumeTimer138=null;if(_g137===_acctGen118)encResumeGo()},3000);return}if(!token||encOpen||_encResumeBusy109)return;_encResumeBusy109=true;let _gen119=_acctGen118; // go119 resume代次守卫
  fetchT108(API+'/api/progress/enc_start',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({resume:1})})
- .then(r=>r.json()).then(j=>{if(_gen119!==_acctGen118)return;_encResumeBusy109=false;if(encOpen)return;if(j&&j.encDay)encDayN=j.encDay.n|0;
-  if(j&&j.ok&&j.id&&!j.empty)encShow(j.id,j.text,j.opts,j.by);else{encPendingId=null;updInv()}}).catch(()=>{if(_gen119!==_acctGen118)return;_encResumeBusy109=false;if(encPendingId&&!encOpen)setTimeout(encResumeGo,30000)})}
+ .then(r=>r.json()).then(j=>{if(_gen119!==_acctGen118)return;_encResumeBusy109=false;_encRollOp108=null;if(encOpen)return;if(j&&j.ok)_localMut113++;if(j&&j.encDay)encDayN=j.encDay.n|0;
+  if(j&&j.ok&&j.id&&!j.empty)encShow(j.id,j.text,j.opts,j.by);else{encPendingId=null;updInv()}}).catch(()=>{if(_gen119!==_acctGen118)return;_encResumeBusy109=false;if(encPendingId&&!encOpen)setTimeout(()=>{if(_gen119===_acctGen118)encResumeGo()},30000)})}
 function encOnMove(m){if(!(m>0)||!token||encOpen||encPendingId||encDoneToday)return;encAccumM+=m;if(encAccumM>=250)encRollGo()}
-function addWalk(m,kind){if(!(m>0))return;encOnMove(m);
+function addWalk(m,kind){if(!(m>0))return;
  if(kind==='real'){gpsDist+=m;pendingRealM+=m}else{virtDist+=m;pendingVirtM+=m}
+ encOnMove(m);
  distWalk=gpsDist+virtDist;
- try{savePending();localStorage.goDist=distWalk;localStorage.goGpsDist=gpsDist;localStorage.goVirtDist=virtDist}catch(e){}
+ try{_persistSoon138()}catch(e){}
  if(pendingRealM>=100||pendingVirtM>=100)reportWalk()}
 // 真定位计步：以锚点为准累积位移——每步小位移先攒着，离锚点够门槛(按精度4-15米)才把整段计入并移锚点；
 // 精度太差(>50米)不计；允许开车速度<=55米/秒(约198km/h)计入，>55视为瞬移不计、重设锚点。返回本次计入米数。
 function gpsAccumStep(nx,ny,acc,now){now=now||Date.now();acc=isFinite(acc)?acc:10;
  if(!gpsAnchor){gpsAnchor={x:nx,y:ny,t:now};return 0}
  let d=Math.hypot(nx-gpsAnchor.x,ny-gpsAnchor.y),dt=Math.max(0.001,(now-gpsAnchor.t)/1000);
- if(d>2000||d/dt>55){gpsAnchor={x:nx,y:ny,t:now};return 0} // 单段超2000米或超开车速度视为瞬移不计
- if(acc>50)return 0;
+ if(dt>30){gpsAnchor={x:nx,y:ny,t:now};return 0}
+ if(d>2000||d/dt>55){gpsAnchor={x:nx,y:ny,t:now};return 0}
+ if(acc>50){gpsAnchor.t=now;return 0}
  let need=Math.max(4,Math.min(15,acc*0.6));
  if(d<need)return 0;
  gpsAnchor={x:nx,y:ny,t:now};addWalk(d,'real');return d}
 let _walkRetry108=null;try{let _wr113=JSON.parse(lsGet112('goWalkRetry113')||'null');if(_wr113&&isFinite(_wr113.rm)&&isFinite(_wr113.vm)&&_wr113.rm>=0&&_wr113.vm>=0&&typeof _wr113.op==='string'&&_wr113.op)_walkRetry108={rm:Math.min(_wr113.rm,1e9),vm:Math.min(_wr113.vm,1e9),op:_wr113.op}}catch(e){}
 function _walkRetrySave113(){try{if(_walkRetry108)localStorage.setItem('goWalkRetry113',JSON.stringify(_walkRetry108));else localStorage.removeItem('goWalkRetry113')}catch(e){}}
-let _walkTimer115=null,_walkNextTry115=0;
+let _walkTimer115=null,_walkNextTry115=0,_walkPromise135=null;
 function _walkSched115(ms){if(_walkTimer115)return;_walkTimer115=setTimeout(()=>{_walkTimer115=null;reportWalk()},ms)}
-function reportWalk(){if(!token||walkBusy)return Promise.resolve();if(Date.now()<_walkNextTry115){_walkSched115(_walkNextTry115-Date.now()+50);return Promise.resolve()}if(!agentLeader()){_walkSched115(9000);return Promise.resolve()}if(!_walkRetry108&&pendingTotal()<1)return Promise.resolve();
+function reportWalk(){if(walkBusy&&_walkPromise135)return _walkPromise135;if(!token)return Promise.resolve(false);if(Date.now()<_walkNextTry115){_walkSched115(_walkNextTry115-Date.now()+50);return Promise.resolve(false)}if(!agentLeader()){_walkSched115(9000);return Promise.resolve(false)}if(!_walkRetry108&&pendingTotal()<1)return Promise.resolve(true);
  let rm,vm,op;if(_walkRetry108){rm=_walkRetry108.rm;vm=_walkRetry108.vm;op=_walkRetry108.op}else{rm=Math.round(pendingRealM*10)/10;vm=Math.round(pendingVirtM*10)/10;pendingRealM=0;pendingVirtM=0;savePending();op=opId108('gow');_walkRetry108={rm:rm,vm:vm,op:op};_walkRetrySave113()}walkBusy=true;walkAt=Date.now(); // go108 失败只重发原快照同opId(新攒米数留在pending不混入),响应丢失不重复扣饱食/里数
- let _gen118=_acctGen118;return fetchT108(API+'/api/progress/go_walk',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+token},
+ let _gen118=_acctGen118;_walkPromise135=fetchT108(API+'/api/progress/go_walk',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+token},
   body:JSON.stringify({realM:rm,virtM:vm,opId:op})})
- .then(r=>r.json()).then(j=>{if(_gen118!==_acctGen118)return;walkBusy=false;if(!(j&&j.ok)){if(!(j&&j.error==='unauthorized')){_walkNextTry115=Date.now()+8000;_walkSched115(8100)}if(j&&j.error&&j.error!=='conflict'){_walkRetry108=null;_walkRetrySave113();pendingRealM+=rm;pendingVirtM+=vm;savePending()}return}_walkRetry108=null;_walkRetrySave113();applyHunger(j);
+ .then(r=>r.json()).then(j=>{if(_gen118!==_acctGen118)return false;walkBusy=false;if(!(j&&j.ok)){if(j&&j.error==='unauthorized'){_walkNextTry115=Date.now()+30000;_walkSched115(30100)}else{_walkNextTry115=Date.now()+8000;_walkSched115(8100)}if(j&&j.error&&j.error!=='conflict'){_walkRetry108=null;_walkRetrySave113();pendingRealM+=rm;pendingVirtM+=vm;savePending()}return false}_walkRetry108=null;_walkRetrySave113();applyHunger(j);
    if(j&&j.hungerLost>0)msg(`🍗 真定位 ${Math.round(j.countedRealM||0)} 米 · 虚拟 ${Math.round(j.countedVirtM||0)} 米（分开算），饱食 -${j.hungerLost}（剩 ${j.hunger}/${j.hungerCap}）`);
    if(j&&j.ok&&j.hunger<=0)msg('🍗 饱食为0，采不了了，回文字版吃点东西');
    let capped=false;
-   if(j&&j.cappedRealM>0){pendingRealM+=j.cappedRealM;capped=true}
-   if(j&&j.cappedVirtM>0){pendingVirtM+=j.cappedVirtM;capped=true}
-   if(capped){savePending();_walkSched115(16000)} // 被防刷钳下的米数不丢，真/虚各攒各的下轮再报
-   else if(pendingRealM>=100||pendingVirtM>=100)reportWalk()})
- .catch(()=>{if(_gen118!==_acctGen118)return;walkBusy=false;_walkNextTry115=Date.now()+8000;_walkSched115(8100)})} // go120 旧号步行失败不给新号设退避/解忙锁
-let _loadSaveSeq109=0,_localMut113=0;
+   if(j&&isFinite(j.cappedRealM)&&j.cappedRealM>0){pendingRealM+=Math.min(j.cappedRealM,1e9);capped=true}
+   if(j&&isFinite(j.cappedVirtM)&&j.cappedVirtM>0){pendingVirtM+=Math.min(j.cappedVirtM,1e9);capped=true}
+   if(capped){savePending();_walkNextTry115=Date.now()+16000;_walkSched115(16100)} // 被防刷钳下的米数不丢，真/虚各攒各的下轮再报
+   else if(pendingRealM>=100||pendingVirtM>=100)reportWalk();return true})
+ .catch(()=>{if(_gen118!==_acctGen118)return false;walkBusy=false;_walkNextTry115=Date.now()+8000;_walkSched115(8100);return false});return _walkPromise135}
+let _loadSaveSeq109=0,_localMut113=0,_loadSaveOkSeq136=0;
 function loadSaveInv(_try118){if(!_try118&&Date.now()-(window._loadSaveAt122||0)<1500){if(!window._loadSaveTrail123){window._loadSaveTrail123=setTimeout(()=>{window._loadSaveTrail123=null;loadSaveInv()},1600)}return}window._loadSaveAt122=Date.now();if(!token){msg('未登录：先回文字版登录，采集才落真存档');return}const _seq109=++_loadSaveSeq109,_mut113=_localMut113,_gen118=_acctGen118;
  fetchT108(API+'/api/save',{headers:{Authorization:'Bearer '+token}}).then(r=>r.json()).then(j=>{if(_seq109!==_loadSaveSeq109||_gen118!==_acctGen118)return;if(_mut113!==_localMut113){if((_try118||0)<3)setTimeout(()=>{if(_gen118===_acctGen118)loadSaveInv((_try118||0)+1)},1500);else setTimeout(()=>{if(_gen118===_acctGen118)loadSaveInv(0)},5000);return} // go118 本地变更丢弃回包后自动重读,境界/神识/宠物不再停默认值
-  if(j&&j.ok&&j.save_json){let sv=JSON.parse(j.save_json);mySaveFull=sv;mySaveAt=Date.now();updTopBar();if(panelKind&&textPanelFallback){let _k=panelKind;textPanelFallback=false;fallbackNativePanel(_k,'文字版面板加载慢，先显示真存档；文字版好了会自动换回原面板')}else if(panelKind)renderPanel();myRealm=isFinite(+sv.realm)?Math.max(0,Math.min(99,Math.floor(+sv.realm))):0;myTotalLv=totalLvGo(myRealm,sv.level);myShenshi=Math.max(0,sv.shenshi|0);mySsBoostUntil=+sv.ssBoostUntil||0;mySword=sv.sword||null;saveLoaded=true;myName=sv.name||'我';myGender=sv.gender||'m';myRev=(typeof j.rev==='number'?j.rev:myRev);myAfk=sv.afk||null;fsAvatar=(typeof sv.fsAvatar==='string'&&sv.fsAvatar)?sv.fsAvatar:'body';if(fsAvatar!=='body')fsEmoji=fsAvatar;else if(typeof sv.fsEmoji==='string'&&sv.fsEmoji)fsEmoji=sv.fsEmoji;if(myRealm>=5&&spiritOut()){spiritOn=true;try{localStorage.setItem('mhxy_fenshen','1')}catch(e){}}
+  if(j&&j.ok&&j.save_json){let sv=JSON.parse(j.save_json);mySaveFull=sv;mySaveAt=Date.now();_loadSaveOkSeq136++;updTopBar();if(panelKind&&textPanelFallback){let _k=panelKind;textPanelFallback=false;fallbackNativePanel(_k,'文字版面板加载慢，先显示真存档；文字版好了会自动换回原面板')}else if(panelKind)renderPanel();myRealm=isFinite(+sv.realm)?Math.max(0,Math.min(99,Math.floor(+sv.realm))):0;myTotalLv=totalLvGo(myRealm,sv.level);myShenshi=Math.max(0,sv.shenshi|0);mySsBoostUntil=+sv.ssBoostUntil||0;mySword=sv.sword||null;saveLoaded=true;myName=sv.name||'我';myGender=sv.gender||'m';myRev=(typeof j.rev==='number'?j.rev:myRev);myAfk=sv.afk||null;fsAvatar=(typeof sv.fsAvatar==='string'&&sv.fsAvatar)?sv.fsAvatar:'body';if(fsAvatar!=='body')fsEmoji=fsAvatar;else if(typeof sv.fsEmoji==='string'&&sv.fsEmoji)fsEmoji=sv.fsEmoji;if(myRealm>=5&&spiritOut()){spiritOn=true;try{localStorage.setItem('mhxy_fenshen','1')}catch(e){}}
    let _cust=null;try{let _o=JSON.parse(localStorage.getItem('mhxy_avatar_v1')||'null');if(_o&&_o.data)_cust=_o.data}catch(e){}
    myAv={avatar:sv.avatar|0,lib:sv.avatarSet||'r',gender:sv.gender||'m',picked:(sv._avatarPicked||sv.avatarGalleryId||sv.avatarCustom)?1:0,custom:sv.avatarCustom||null};spiritBtnUi();hunger=(typeof sv.hunger==='number'&&isFinite(sv.hunger))?Math.max(0,Math.min(1000000,sv.hunger)):100;hungerCap=Math.min(1000000,100+Math.max(0,isFinite(+sv.hungerCapBonus)?Math.floor(+sv.hungerCapBonus):0));
    walkRemRealM=(typeof sv._goWalkRemReal==='number'&&isFinite(sv._goWalkRemReal))?Math.max(0,Math.min(1000000,sv._goWalkRemReal)):0;
@@ -534,7 +541,7 @@ function loadSaveInv(_try118){if(!_try118&&Date.now()-(window._loadSaveAt122||0)
     if(typeof sv._goStats.walkVirtM==='number'&&isFinite(sv._goStats.walkVirtM))virtDist=Math.max(virtDist,Math.max(0,Math.min(1e12,sv._goStats.walkVirtM)));distWalk=gpsDist+virtDist}
    let _pets=Array.isArray(sv.pets)?sv.pets.filter(x=>x&&typeof x==='object'):[];
    let _ids=(Array.isArray(sv.pet)?sv.pet:(sv.pet!=null?[sv.pet]:[])).map(String);
-   myPet=_pets.find(x=>_ids.includes(String(x.id)))||null;if(!myPet&&petOn){petOn=false;petBtnUi()}let _ag=sv._goAgents||{};if(_ag.pet&&petX==null&&isFinite(+_ag.pet.lat)&&isFinite(+_ag.pet.lon)&&Math.abs(+_ag.pet.lat)<=85&&Math.abs(+_ag.pet.lon)<=180){petX=(+_ag.pet.lon-lon0)*111320*Math.cos(+_ag.pet.lat*Math.PI/180);petY=(+_ag.pet.lat-lat0)*110540}if(_ag.spirit&&spiritX==null&&isFinite(+_ag.spirit.lat)&&isFinite(+_ag.spirit.lon)&&Math.abs(+_ag.spirit.lat)<=85&&Math.abs(+_ag.spirit.lon)<=180){spiritX=(+_ag.spirit.lon-lon0)*111320*Math.cos(+_ag.spirit.lat*Math.PI/180);spiritY=(+_ag.spirit.lat-lat0)*110540}showInv(sv.ores,sv.mats,sv._goRealMats||{},Array.isArray(sv.lingwu)?sv.lingwu.length:0);
+   myPet=_pets.find(x=>_ids.includes(String(x.id)))||null;if(!myPet&&petOn){petOn=false;petBtnUi()}let _ag=sv._goAgents||{};if(_ag.pet&&petX==null&&isFinite(+_ag.pet.lat)&&isFinite(+_ag.pet.lon)&&Math.abs(+_ag.pet.lat)<=85&&Math.abs(+_ag.pet.lon)<=180){let _q135=llToXY(+_ag.pet.lat,+_ag.pet.lon);petX=_q135.x;petY=_q135.y}if(_ag.spirit&&spiritX==null&&isFinite(+_ag.spirit.lat)&&isFinite(+_ag.spirit.lon)&&Math.abs(+_ag.spirit.lat)<=85&&Math.abs(+_ag.spirit.lon)<=180){let _q135=llToXY(+_ag.spirit.lat,+_ag.spirit.lon);spiritX=_q135.x;spiritY=_q135.y}showInv(sv.ores,sv.mats,sv._goRealMats||{},Array.isArray(sv.lingwu)?sv.lingwu.length:0);
    goTouchSession();document.getElementById('sub2').textContent='✅ 已登录 '+(sv.name||'')+' · 采集落真存档';
    if(sv.encDay&&sv.encDay.d===new Date().toLocaleDateString('en-CA',{timeZone:'America/Los_Angeles'}))encDayN=sv.encDay.n|0;else encDayN=0;
    encDoneToday=encDayN>=3; // go118 原只置true:换号/跨夜奇遇永久拦截到刷新
@@ -544,7 +551,7 @@ function loadSaveInv(_try118){if(!_try118&&Date.now()-(window._loadSaveAt122||0)
 function pollNearby(force){if(!token||!nearbyOn)return;if(nearbyBusy){if(force)nearbyPending=true;return}let now=Date.now();if(!force&&now-nearbyAt<12000)return;nearbyAt=now;nearbyBusy=true;let _gen119=_acctGen118;
  
  fetchT108(API+'/api/progress/go_nearby',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+token},
-  body:JSON.stringify({lat:curLat(),lon:curLon(),queryOnly:!gpsOn,radiusM:effRadiusM()})},10000)
+  body:JSON.stringify({lat:curLat(),lon:curLon(),queryOnly:!gpsOn||!_gpsFixAt117||Date.now()-_gpsFixAt117>120000,radiusM:effRadiusM()})},10000)
  .then(r=>r.json()).then(j=>{if(_gen119!==_acctGen118)return;nearbyBusy=false;if(nearbyPending){nearbyPending=false;setTimeout(()=>pollNearby(true),50)}if(!nearbyOn)return;if(j&&j.ok){let before=nearby.length;nearby=(j.players||[]).filter(q=>q&&isFinite(+q.lat)&&isFinite(+q.lon));updInv();
    if(nearby.length>before)msg(`👥 ${rangeLabel()}内有 ${nearby.length} 个玩家，最近 ${nearby[0].name} ${distFmt(nearby[0].dist)}`)}})
  .catch(()=>{if(_gen119!==_acctGen118)return;nearbyBusy=false;if(nearbyPending){nearbyPending=false;setTimeout(()=>pollNearby(true),50)}})} // go120 旧号nearby失败不解新号忙锁
@@ -560,15 +567,15 @@ function pollClaims(){if(!token||claimsBusy||document.hidden)return;if(Date.now(
  try{let _seen=new Set();for(let w of curWilds)if(w&&w.id&&!_seen.has(w.id)){_seen.add(w.id);wildIds.push(w.id)}
   let _wDirty130=false;for(let id in wildTaken){if(Date.now()-wildTaken[id]>=30*60*1000){delete wildTaken[id];_wDirty130=true;continue}if(!_seen.has(id)){_seen.add(id);wildIds.push(id)}}if(_wDirty130){try{localStorage.goWildTaken=JSON.stringify(wildTaken)}catch(e){}}
   wildIds=wildIds.slice(0,2000)}catch(e){wildIds=[]}
- if(!ids.length&&!wildIds.length)return;claimsBusy=true;let _gen120=_acctGen118; // go120 claims代次守卫,旧号回包不写新号taken/wildTaken
+ if(!ids.length&&!wildIds.length)return;claimsBusy=true;let _gen120=_acctGen118,_claimsStart137=Date.now(),_claimsCapSeq137=_capSeq; // go120 claims代次守卫,旧号回包不写新号taken/wildTaken
  
  fetchT108(API+'/api/progress/go_claims',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({nodeIds:ids,nodeEpoch:_ep,wildIds:wildIds})},10000)
  .then(r=>r.json()).then(j=>{if(_gen120!==_acctGen118)return;claimsBusy=false;if(!(j&&j.ok))return;let ch=false,wch=false;
-  if(j.taken&&typeof j.taken==='object'){for(let id in j.taken){let ts=Date.now()-(600-Math.max(1,Math.min(600,Number(j.taken[id])||600)))*1000;if(!taken[id]||Math.abs(taken[id]-ts)>5000){taken[id]=ts;ch=true}}if(!Object.values(collecting).some(t=>t&&Date.now()-t<20000)){for(let id of ids)if(!(id in j.taken)&&taken[id]){delete taken[id];ch=true}}if(ch){try{localStorage.goTaken=JSON.stringify(taken)}catch(e){}}}
+  if(j.taken&&typeof j.taken==='object'){for(let id in j.taken){let ts=Date.now()-(600-Math.max(1,Math.min(600,Number(j.taken[id])||600)))*1000;if(!taken[id]||Math.abs(taken[id]-ts)>5000){taken[id]=ts;ch=true}}if(!Object.values(collecting).some(t=>t&&Date.now()-t<40000)){for(let id of ids)if(!(id in j.taken)&&taken[id]&&taken[id]<_claimsStart137){delete taken[id];ch=true}}if(ch){try{localStorage.goTaken=JSON.stringify(taken)}catch(e){}}}
   try{if(j.wildTaken&&typeof j.wildTaken==='object'){for(let id in j.wildTaken){let left=Math.max(1,Math.min(1800,Number(j.wildTaken[id])||1800)),ts=Date.now()-(1800-left)*1000;if(!wildTaken[id]||Math.abs(wildTaken[id]-ts)>5000){wildTaken[id]=ts;wch=true}}
    for(let id of wildIds)if(!(id in j.wildTaken)&&wildTaken[id]&&Date.now()-wildTaken[id]>20000&&!(capWild&&capWild.id===id)){delete wildTaken[id];wch=true}
    if(wch){try{localStorage.goWildTaken=JSON.stringify(wildTaken)}catch(e){}curWilds=curWilds.filter(w=>!(wildTaken[w.id]&&Date.now()-wildTaken[w.id]<30*60*1000))}}}catch(e){}
-  try{if(j.wildHp&&typeof j.wildHp==='object'){window._wildHpMap106=j.wildHp;if(capWild&&!capBusy&&j.wildHp[capWild.id]){capHp=j.wildHp[capWild.id].hp;capHpMax=j.wildHp[capWild.id].hpMax||capHpMax;capHpUi()}}}catch(e){} // go106 接服务端共享血:此前wildHp回了前端没人读,别人削的血地图/面板看不到
+  try{if(j.wildHp&&typeof j.wildHp==='object'){window._wildHpMap106=j.wildHp;if(capWild&&!capBusy&&_claimsCapSeq137===_capSeq&&j.wildHp[capWild.id]){capHp=j.wildHp[capWild.id].hp;capHpMax=j.wildHp[capWild.id].hpMax||capHpMax;capHpUi()}}}catch(e){} // go106 接服务端共享血:此前wildHp回了前端没人读,别人削的血地图/面板看不到
   if(ch||wch)updInv()}).catch(()=>{if(_gen120!==_acctGen118)return;claimsBusy=false})} // go99 wildIds=视野野宠+本地已隐藏(问服务端是否已释放)上限2000;按wildTaken剩余秒对齐本地30分钟隐藏到期,服务端没报=已释放删本地(20秒内新标记/抓捕中不删防竞态误清),curWilds立即过滤不等下一帧;go95 taken口径不变
 setInterval(pollClaims,5000);setTimeout(pollClaims,800);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollClaims()});window.addEventListener('focus',pollClaims);
 function goRewardTxt127(j){if(!j)return '';let t=j.xpGain>0?'经验+'+j.xpGain:(j.manaGain>0?(j.realm>=10?'仙力':'法力')+'+'+j.manaGain:'');if(t&&mySaveFull){if(j.xp!=null)mySaveFull.xp=j.xp;if(j.mana!=null)mySaveFull.mana=j.mana;updTopBar()}return t?' · '+t:''} // go127
@@ -578,23 +585,24 @@ async function collect(n,byPet,bySpirit,_retry,_snap117){let _gen119=_acctGen118
  if(byPet&&(Math.hypot(petX-px,petY-py)>senseRadius()+1||Math.hypot(n.x-px,n.y-py)>senseRadius())){clampPetToSense();petTargetId=null;msg('🐾 宠物不能超出主人神识范围，已拉回神识圈内');return}
  if(bySpirit&&Math.hypot(n.x-spiritX,n.y-spiritY)>80){spiritTargetId=null;return}
  if(!_snap117&&collecting[_actor]&&Date.now()-collecting[_actor]<40000){if(_actor==='user')msg('采集落账中，等一下再点');return} // go118 conflict重试带快照绕守卫,原先被下一次采集占位吞掉丢米数
+ let _pend137=_collectRetry117[_actor];if(!_snap117&&_pend137&&_pend137.ep!=null&&_pend137.ep<goEpoch()){pendingRealM+=_pend137.rm||0;pendingVirtM+=_pend137.vm||0;savePending();delete _collectRetry117[_actor];_collectRetrySave132();_pend137=null}if(!_snap117&&_pend137&&(!_pend137.at||Date.now()-_pend137.at<=540000)&&(_pend137.nodeId!==n.id||(_pend137.ep!=null&&_pend137.ep!==n.ep))){if(_actor==='user')msg('上一采集还没定案，等它落账或过9分钟再采别的点');return}
  if(!token){msg('未登录：先点「文字版」登录，再回来采');return}
  collecting[_actor]=Date.now();let _ws117=_snap117||_collectRetry117[_actor];if(_ws117&&(_ws117.nodeId!==n.id||(_ws117.ep!=null&&_ws117.ep!==n.ep)||(_ws117.at&&Date.now()-_ws117.at>540000))){pendingRealM+=_ws117.rm||0;pendingVirtM+=_ws117.vm||0;savePending();_ws117=null}if(!_ws117){_ws117={nodeId:n.id,ep:n.ep,at:Date.now(),rm:Math.round(pendingRealM*10)/10,vm:Math.round(pendingVirtM*10)/10,op:opId108('go')};pendingRealM=0;pendingVirtM=0;savePending()}_collectRetry117[_actor]=_ws117;_collectRetrySave132();taken[n.id]=Date.now();try{localStorage.goTaken=JSON.stringify(taken)}catch(e){}updInv();if(_actor==='user')msg('采集落账中…');
  if(gpsOn){try{await Promise.race([ensureRealPresence(),new Promise(r=>setTimeout(()=>r(false),9000))])}catch(e){}}if(_gen119!==_acctGen118){delete taken[n.id];try{localStorage.goTaken=JSON.stringify(taken)}catch(e){}return} // go120 请求没发节点却本地隐藏10分钟,abort删taken // go119 等presence期间换号,旧号预扣快照不以新号落账
- let _ax=byPet?petX:bySpirit?spiritX:px,_ay=byPet?petY:bySpirit?spiritY:py,_alat=lat0+_ay/110540;
+ let _ax=byPet?petX:bySpirit?spiritX:px,_ay=byPet?petY:bySpirit?spiritY:py,_alat=lat0+_ay/110540,_alon=((lon0+_ax/(111320*Math.cos(_alat*Math.PI/180))+540)%360)-180;
  
  let _sentRealM=_ws117.rm,_sentVirtM=_ws117.vm; // go117 快照已在发送前预扣
  let _gen118=_gen119;fetchT108(API+'/api/progress/go_collect',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+token},
-  body:JSON.stringify({lat:curLat(),lon:curLon(),agentLat:_alat,agentLon:lon0+_ax/(111320*Math.cos(_alat*Math.PI/180)),nodeId:n.id,nodeEpoch:n.ep,byPet:!!byPet,bySpirit:!!bySpirit,realGps:!!gpsOn,storeEntity:goStoreEntity(),deviceId:goDevice().deviceId||'',devFp:goDevice().devFp||'',country:(countryAt(_alat,lon0+_ax/(111320*Math.cos(_alat*Math.PI/180)))||{}).id||'',nodeCountry:countries?((n.lat!=null?(countryAt(n.lat,n.lon)||{}).id:'')||''):null,borderBase:borderBase?borderBase.id:'',borderJourney:borderJourney,walkedRealM:_sentRealM,walkedVirtM:_sentVirtM,opId:_ws117.op})},12000)
- .then(r=>r.json()).then(j=>{if(_gen118!==_acctGen118)return;collecting[_actor]=0;if(j&&typeof j==='object'&&!(j.error==='conflict'&&(_retry||0)<3)){delete _collectRetry117[_actor];_collectRetrySave132()}if(_actor==='user'){if(j&&j.ok)userNextTry=Math.max(userNextTry,Date.now()+20100);else if(j&&j.error==='too_fast')userNextTry=Math.max(userNextTry,Date.now()+_left132(j.leftSec,20,120)*1000+100);else if(j&&j.error==='penalty')userNextTry=Math.max(userNextTry,Date.now()+_left132(j.leftSec,300,3600)*1000);else if(j&&(j.error==='too_fast_req'||j.error==='conflict'))userNextTry=Math.max(userNextTry,Date.now()+3000);else if(j&&(j.errorCode==='hunger_empty'||j.error==='bag_full'||j.error==='afk'||j.error==='dead'||j.error==='border_limit'||j.error==='unauthorized'||j.error==='presence_unverified'))userNextTry=Math.max(userNextTry,Date.now()+60000);else if(j&&j.error&&j.error!=='node_taken'&&j.error!=='cooldown')_autoSkip126[n.id]=Date.now()+30000;else if(!j||!j.error)userNextTry=Math.max(userNextTry,Date.now()+30000)}if(!(j&&j.ok)&&j&&j.error!=='conflict'){if(byPet)petNextTry=Math.max(petNextTry,Date.now()+8000);if(bySpirit)spiritNextTry=Math.max(spiritNextTry,Date.now()+8000)}if(j&&j.error==='conflict'){if((_retry||0)<3){collecting[_actor]=Date.now();if(_actor==='user')msg('采集落账中…');setTimeout(()=>{if(_gen118===_acctGen118)collect(n,byPet,bySpirit,(_retry||0)+1,_ws117)},500+(_retry||0)*500);return}pendingRealM+=_sentRealM;pendingVirtM+=_sentVirtM;savePending()}if(!(j&&j.ok)&&!(j&&(j.error==='node_taken'||j.error==='cooldown'))){delete taken[n.id];try{localStorage.goTaken=JSON.stringify(taken)}catch(e){}updInv()}applyHunger(j);if(j&&j.pet&&myPet){myPet.hunger=j.pet.hunger;myPet.lv=j.pet.lv;updInv()}
-  if(j&&(j.ok||j.errorCode==='hunger_empty'||j.errorCode==='pet_hungry')){if(j.cappedRealM>0)pendingRealM+=j.cappedRealM;if(j.cappedVirtM>0)pendingVirtM+=j.cappedVirtM;savePending();if(pendingTotal()>=20)setTimeout(()=>reportWalk(),16000)}else if(j&&j.error!=='conflict'){pendingRealM+=_sentRealM;pendingVirtM+=_sentVirtM;savePending()} // go117 已预扣:成功只加回capped,明确失败整批加回
+  body:JSON.stringify({lat:curLat(),lon:curLon(),agentLat:_alat,agentLon:_alon,nodeId:n.id,nodeEpoch:n.ep,byPet:!!byPet,bySpirit:!!bySpirit,realGps:!!gpsOn,storeEntity:goStoreEntity(),deviceId:goDevice().deviceId||'',devFp:goDevice().devFp||'',country:(countryAt(_alat,_alon)||{}).id||'',nodeCountry:countries?((n.lat!=null?(countryAt(n.lat,n.lon)||{}).id:'')||''):null,borderBase:borderBase?borderBase.id:'',borderJourney:borderJourney,walkedRealM:_sentRealM,walkedVirtM:_sentVirtM,opId:_ws117.op})},12000)
+ .then(r=>r.json()).then(j=>{if(_gen118!==_acctGen118)return;collecting[_actor]=0;if(j&&typeof j==='object'&&!(j.error==='conflict'&&(_retry||0)<3)){delete _collectRetry117[_actor];_collectRetrySave132()}if(_actor==='user'){if(j&&j.ok)userNextTry=Math.max(userNextTry,Date.now()+20100);else if(j&&j.error==='too_fast')userNextTry=Math.max(userNextTry,Date.now()+_left132(j.leftSec,20,120)*1000+100);else if(j&&j.error==='penalty')userNextTry=Math.max(userNextTry,Date.now()+_left132(j.leftSec,300,3600)*1000);else if(j&&(j.error==='too_fast_req'||j.error==='conflict'))userNextTry=Math.max(userNextTry,Date.now()+3000);else if(j&&(j.errorCode==='hunger_empty'||j.error==='bag_full'||j.error==='afk'||j.error==='dead'||j.error==='border_limit'||j.error==='unauthorized'||j.error==='presence_unverified'))userNextTry=Math.max(userNextTry,Date.now()+60000);else if(j&&j.error&&j.error!=='node_taken'&&j.error!=='cooldown')_autoSkip126[n.id]=Date.now()+30000;else if(!j||!j.error)userNextTry=Math.max(userNextTry,Date.now()+30000)}if(!(j&&j.ok)&&j&&j.error!=='conflict'){let _bo135=(j.error==='bag_full'||j.error==='dead'||j.error==='unauthorized'||j.error==='penalty'||j.error==='afk'||j.error==='border_limit'||j.error==='presence_unverified')?60000:8000;if(byPet)petNextTry=Math.max(petNextTry,Date.now()+_bo135);if(bySpirit)spiritNextTry=Math.max(spiritNextTry,Date.now()+_bo135);if(j.error==='dead'){if(byPet){petOn=false;petBtnUi()}if(bySpirit){spiritOn=false;spiritBtnUi()}}}if(j&&j.error==='conflict'){if((_retry||0)<3){collecting[_actor]=Date.now();if(_actor==='user')msg('采集落账中…');setTimeout(()=>{if(_gen118===_acctGen118){collecting[_actor]=0;collect(n,byPet,bySpirit,(_retry||0)+1,_ws117)}},500+(_retry||0)*500);return}pendingRealM+=_sentRealM;pendingVirtM+=_sentVirtM;savePending()}if(!(j&&j.ok)&&!(j&&(j.error==='node_taken'||j.error==='cooldown'))){delete taken[n.id];try{localStorage.goTaken=JSON.stringify(taken)}catch(e){}updInv()}applyHunger(j);if(j&&j.pet&&myPet){myPet.hunger=Math.max(0,Math.floor(+j.pet.hunger||0));myPet.lv=Math.max(0,Math.floor(+j.pet.lv||0));updInv()}
+  if(j&&(j.ok||j.errorCode==='hunger_empty'||j.errorCode==='pet_hungry'||j.error==='bag_full'||j.error==='spirit_cooldown')){if(isFinite(j.cappedRealM)&&j.cappedRealM>0)pendingRealM+=Math.min(j.cappedRealM,1e9);if(isFinite(j.cappedVirtM)&&j.cappedVirtM>0)pendingVirtM+=Math.min(j.cappedVirtM,1e9);savePending();if(pendingTotal()>=20)setTimeout(()=>reportWalk(),16000)}else if(j&&j.error!=='conflict'){pendingRealM+=_sentRealM;pendingVirtM+=_sentVirtM;savePending()} // go117 已预扣:成功只加回capped,明确失败整批加回
   if(j&&j.error==='spirit_realm'){spiritOn=false;spiritBtnUi();msg('👥 化神以上才能元神出窍')}
   else if(j&&j.error==='spirit_afk'){spiritOn=false;spiritBtnUi();updInv();msg('👥 必须先闭关才能元神出窍，回文字版闭关再来')}
   else if(j&&j.errorCode==='pet_hungry'){petOn=false;petBtnUi();updInv();msg('🐾 宠物饿了（饱食<2），回文字版喂它再跑图')}
   else if(j&&j.error==='no_pet'){petOn=false;petBtnUi();msg('🐾 还没有宠物，回文字版孵化并出战')}
   else if(j&&j.errorCode==='hunger_empty')msg('🍗 饱食为0，采不了了（宠物跑图可帮采）');
   else if(j&&j.ok){taken[n.id]=Date.now();try{localStorage.goTaken=JSON.stringify(taken)}catch(e){}showInv(j.ores,j.mats,j.realMats,j.lingwuN);if(mySaveFull&&j.lingwu){mySaveFull.lingwu=(mySaveFull.lingwu||[]).concat([j.lingwu]);mySaveAt=Date.now()}if(byPet){petCollected++;petTargetId=null}if(bySpirit){spiritCollected++;spiritTargetId=null;spiritNextTry=Date.now()+5000;if(myAfk)myAfk.fenshen=true;try{localStorage.setItem('mhxy_fenshen','1')}catch(e){}spiritBtnUi();updInv()}
-   msg((bySpirit?`👥 元神采到 ${j.name} ×${j.gain}，已入真存档背包`:byPet?`🐾 ${PET_NAME[myPet&&myPet.k]||'宠物'}采到 ${j.name} ×${j.gain}（宠物饱食${myPet?Math.floor(myPet.hunger||0):'-'}）`:`✅ 采到 ${j.name} ×${j.gain}，已入真存档背包`)+(gpsOn&&!j.real?'（真定位核验未通，本次按虚拟）':j.real?'（真物品冻结一周，冻结期不能交易也不能使用，只存仓库，解冻后才能交易使用）':'')+((j.xpGain>0)?` · 经验+${j.xpGain}`:(j.manaGain>0)?` · ${(j.realm>=10?'仙力':'法力')}+${j.manaGain}`:'')+` · 饱食 ${hunger}/${hungerCap}`);if(mySaveFull&&(j.xpGain>0||j.manaGain>0)){if(j.xp!=null)mySaveFull.xp=j.xp;if(j.mana!=null)mySaveFull.mana=j.mana;updTopBar()}if(navigator.vibrate)navigator.vibrate(60)}
+   msg((bySpirit?`👥 元神采到 ${j.name} ×${j.gain}，已入真存档背包`:byPet?`🐾 ${PET_NAME[myPet&&myPet.k]||'宠物'}采到 ${j.name} ×${j.gain}（宠物饱食${myPet?Math.max(0,Math.floor(+myPet.hunger||0)):'-'}）`:`✅ 采到 ${j.name} ×${j.gain}，已入真存档背包`)+(gpsOn&&!j.real?'（真定位核验未通，本次按虚拟）':j.real?'（真物品冻结一周，冻结期不能交易也不能使用，只存仓库，解冻后才能交易使用）':'')+((j.xpGain>0)?` · 经验+${j.xpGain}`:(j.manaGain>0)?` · ${(j.realm>=10?'仙力':'法力')}+${j.manaGain}`:'')+` · 饱食 ${hunger}/${hungerCap}`);if(mySaveFull&&(j.xpGain>0||j.manaGain>0)){if(j.xp!=null)mySaveFull.xp=j.xp;if(j.mana!=null)mySaveFull.mana=j.mana;updTopBar()}if(navigator.vibrate)navigator.vibrate(60)}
   else if(j&&j.error==='penalty'){setPenalty(j.leftSec||300)}
   else if(j&&j.error==='node_taken'){taken[n.id]=Date.now()-(600-Math.max(1,Math.min(600,Number(j.leftSec)||600)))*1000;try{localStorage.goTaken=JSON.stringify(taken)}catch(e){}if(byPet)petTargetId=null;if(bySpirit)spiritTargetId=null;updInv();msg('⚡ 这点已被别人抢走，先到先得，10分钟后刷新')}
   else if(j&&j.error==='cooldown'){if(!byPet&&!bySpirit){taken[n.id]=Date.now()-(600-Math.max(1,Math.min(600,Number(j.leftSec)||600)))*1000;updInv();msg('这点刚采过，10分钟后刷新')}}
@@ -624,11 +632,12 @@ function autoCollect126(){let now=Date.now();if(now-_autoCollectAt126<500)return
  let gr=grabRange(),cand=null;
  try{cand=nodes(Math.ceil(gr/120/Math.max(.087,mercAt(px,py).cos))+1,px,py,false,gr)}catch(e){return}
  cand=cand.filter(n=>n.d<=gr&&n.id!==petTargetId&&n.id!==spiritTargetId&&!(_autoSkip126[n.id]>now)&&!(countries&&n.lat!=null&&!countryAt(n.lat,n.lon)));
- if(!cand.length)return;
  if(now-_autoTryAt126<1000)return;
  if(!agentLeader())return;
- let _retry126=_collectRetry117.user;
- let n=(_retry126&&cand.find(x=>x.id===_retry126.nodeId&&(_retry126.ep==null||x.ep===_retry126.ep)&&(!_retry126.at||Date.now()-_retry126.at<=540000)))||cand[0];
+ let _retry126=_collectRetry117.user;if(_retry126&&_retry126.ep!=null&&_retry126.ep<goEpoch()){pendingRealM+=_retry126.rm||0;pendingVirtM+=_retry126.vm||0;savePending();delete _collectRetry117.user;_collectRetrySave132();_retry126=null}
+ let n=null;
+ if(_retry126&&(!_retry126.at||Date.now()-_retry126.at<=540000)){n=cand.find(x=>x.id===_retry126.nodeId&&(_retry126.ep==null||x.ep===_retry126.ep));if(!n){try{n=nodes(Math.ceil(gr/120/Math.max(.087,mercAt(px,py).cos))+1,px,py,true,gr).find(x=>x.id===_retry126.nodeId&&(_retry126.ep==null||x.ep===_retry126.ep)&&x.d<=gr&&x.id!==petTargetId&&x.id!==spiritTargetId&&!(countries&&x.lat!=null&&!countryAt(x.lat,x.lon)))}catch(e){n=null}if(!n)return}}
+ if(!n){if(!cand.length)return;n=cand[0]}
  _autoTryAt126=now;collect(n)}
 // 野生灵宠抓捕（Ye 2026-12-31 令发现宠物打开抓捕像宝可梦）：400米格约20%刷野宠，公式与服务端同一份
 // 品质按人烟（Ye 2026-12-31 定「普通街道刷的宠物都是普通的，人烟稀少的地方刷的才容易是高品的」）：GeoNames cities5000 全球城镇人口压成0.5度人烟格（每格最大城镇人口分档，RLE编码，前后端同一份），3x3格加权算人烟分分四档——人烟旺(普通街道)多普通宠、荒野无人高品大涨；数值暂定等Ye定版
@@ -647,7 +656,7 @@ const TERRAIN_RLE='3ze49.5z8.3z18.5z4.3zd.553z287.5z5.3z8b.553z4.53z7.553z5.553z
 let _terrainGrid=null;
 function terrainGrid(){if(_terrainGrid)return _terrainGrid;let out='',i=0;while(i<TERRAIN_RLE.length){if(TERRAIN_RLE[i+1]==='z'){let j=TERRAIN_RLE.indexOf('.',i);out+=TERRAIN_RLE[i].repeat(parseInt(TERRAIN_RLE.slice(i+2,j),16));i=j+1}else{out+=TERRAIN_RLE[i];i++}}_terrainGrid=out;return out}
 function wildTerrain(nx,ny){let lon=nx/111319.49079327357,lat=Math.atan(Math.sinh(ny/6378137))*180/Math.PI;let cy=Math.max(0,Math.min(359,Math.floor((lat+90)/.5))),cx=((Math.floor((lon+180)/.5)%720)+720)%720;let c=+terrainGrid()[cy*720+cx]||0;let coast=(c===2||c===4||c===7),mtn=(c===3||c===4),near=(c===5);return{c:c,coast:coast,mtn:mtn,near:near,lvAdd:(coast?2:0)+(mtn?3:near?1:0),qMul:(coast?.8:1)*(mtn?.7:near?.9:1),label:coast&&mtn?'海边山川':coast?'海边沙滩':mtn?'山川地形':near?'山川附近':''}}
-let wildTaken=_capTaken130(_goJson110('goWildTaken',{}),30*60*1000);let curWilds=[],wildSeen=new Set(),capWild=null,capFeed=false,capBusy=false,capHp=null,capHpMax=null,capRings=null,wildAggroAt93={},wildAggroBusy93=false;
+let wildTaken=_capTaken130(_goJson110('goWildTaken',{}),30*60*1000);let curWilds=[],wildSeen=new Set(),capWild=null,capFeed=false,capBusy=false,_capSeq=0,capHp=null,capHpMax=null,capRings=null,_capRingsConfirmed136=false,wildAggroAt93={},wildAggroBusy93=false,_mapAggro139=false;
 // go99 野宠全服消失/互斥提示: gone按服务端leftSec对齐本地隐藏到期并立即从curWilds摘掉; busy=别人正在抓(互斥锁)等一下再试
 function wildMarkGone99(id,leftSec){if(!id)return;let left=Math.max(1,Math.min(1800,Number(leftSec)||1800));wildTaken[id]=Date.now()-(1800-left)*1000;try{localStorage.goWildTaken=JSON.stringify(wildTaken)}catch(e){}curWilds=curWilds.filter(w=>w.id!==id)}
 function wildGoneTxt99(leftSec){return '🐾 这只刚被抓走/逃跑/打死，约'+Math.max(1,Math.ceil((Number(leftSec)||1800)/60))+'分钟后这片再刷'}
@@ -698,29 +707,29 @@ function capHpUi(){let f=capHpFrac(),bar=document.getElementById('capHpBar');
  document.getElementById('capHpTxt').textContent='❤️ 血量 '+Math.round(capHp==null?capHpMax:capHp)+'/'+capHpMax+(f<1?' · 血少好抓 +'+Math.round((1-f)*40)+'%':' · 先⚔️削血更好抓')}
 let goPenaltyUntil=0,goPenaltyTimer=null;
 function penaltyTxt(){let left=Math.max(0,Math.ceil((goPenaltyUntil-Date.now())/1000));return left>0?'⏳ 惩罚中：'+Math.floor(left/60)+'分'+(left%60)+'秒内无法获得资源':''}
-function setPenalty(leftSec){leftSec=_left132(leftSec,0,3600);if(!leftSec)return;goPenaltyUntil=Date.now()+leftSec*1000;
+function setPenalty(leftSec){leftSec=_left132(leftSec,0,3600);if(!leftSec)return;goPenaltyUntil=Math.max(goPenaltyUntil,Date.now()+leftSec*1000);
  if(goPenaltyTimer)clearInterval(goPenaltyTimer);
  goPenaltyTimer=setInterval(()=>{let t=penaltyTxt();if(t)msg(t);else{clearInterval(goPenaltyTimer);goPenaltyTimer=null;msg('✅ 惩罚结束，可以获得资源了')}},10000);msg(penaltyTxt())}
 function capRateTxt(w){return 'Lv'+w.lv+'·'+WILD_QNAME[w.q]+'，等级越高越稀有越难抓'+(capFeed?'，已喂灵草':'')+(capHpFrac()<1?'，它受伤了更好抓':'')}
 function capSetHp(j){if(j&&j.wild&&typeof j.wild.hp==='number'){capHp=j.wild.hp;capHpMax=j.wild.hpMax||capHpMax;capHpUi()}if(j&&typeof j.rings==='number'){capRings=j.rings;capRingUi()}}
 function capRingUi(){let b=document.getElementById('capThrow');if(b)b.textContent='⭕ 丢灵兽环'+(capRings!=null?'（剩'+capRings+'）':'')}
-let _capOp108={};async function capFetch(action,extra){let w=capWild,_gen118=_acctGen118;if(gpsOn&&!(await ensureRealPresence()))return{error:'presence_unverified'};if(_gen118!==_acctGen118)return{error:'acct_switched'};if(capWild!==w)return{error:'cap_closed'};let _k=action+'|'+(w&&w.id);if(!_capOp108[_k])_capOp108[_k]=opId108('gocap');let _op=_capOp108[_k];return fetchT108(API+'/api/progress/go_capture',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+token},
+let _capOp108={};async function capFetch(action,extra){let w=capWild,_gen118=_acctGen118;if(gpsOn&&!(await Promise.race([ensureRealPresence(),new Promise(r=>setTimeout(()=>r(false),9000))])))return{error:'presence_unverified'};if(_gen118!==_acctGen118)return{error:'acct_switched'};if(capWild!==w)return{error:'cap_closed'};let _k=action+'|'+(w&&w.id)+(action==='throw'?'|'+(extra&&extra.feed?1:0):'');if(!_capOp108[_k])_capOp108[_k]=opId108('gocap');let _op=_capOp108[_k];return fetchT108(API+'/api/progress/go_capture',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+token},
  body:JSON.stringify(Object.assign({lat:curLat(),lon:curLon(),nodeId:w.id,action:action,realGps:!!gpsOn,storeEntity:goStoreEntity(),deviceId:goDevice().deviceId||'',devFp:goDevice().devFp||'',country:(countryAt(curLat(),curLon())||{}).id||'',borderBase:borderBase?borderBase.id:'',borderJourney:borderJourney,opId:_op},extra||{}))}).then(r=>r.json()).then(j=>{if(_gen118!==_acctGen118)return{error:'acct_switched'};if(j&&(j.ok||j.error))delete _capOp108[_k];return j})} // go108 抓宠超时+同动作重试同opId,丢环/攻击响应丢失不重复耗环扣血;aggro同理
 function openCap(w){if(!token){msg('未登录：先点「文字版」登录，再抓宠物');return}
- capWild=w;capFeed=false;capBusy=false;capHpMax=wildHpMax(w);capHp=capHpMax;{let _sh106=(window._wildHpMap106||{})[w.id];if(_sh106&&_sh106.hp>0){capHp=_sh106.hp;capHpMax=_sh106.hpMax||capHpMax}}capHpUi(); // go106 开面板先显共享血,peek回来再校准
+ capWild=w;let _seq134=++_capSeq;capFeed=false;capBusy=false;capRings=null;_capRingsConfirmed136=false;capRingUi();capHpMax=wildHpMax(w);capHp=capHpMax;{let _sh106=(window._wildHpMap106||{})[w.id];if(_sh106&&_sh106.hp>0){capHp=_sh106.hp;capHpMax=_sh106.hpMax||capHpMax}}capHpUi(); // go106 开面板先显共享血,peek回来再校准
  document.getElementById('capPet').innerHTML=PET_IMG[w.k]?'<img src="'+PET_IMG[w.k]+'" alt="'+(PET_NAME[w.k]||'灵宠')+'">':(PET_ICON[w.k]||'🐾');
  document.getElementById('capName').innerHTML='野生'+(PET_NAME[w.k]||'灵宠')+' <span style="color:'+WILD_QCOLOR[w.q]+'">'+WILD_QNAME[w.q]+'</span>';
  document.getElementById('capInfo').textContent='Lv'+w.lv+' · 距你 '+Math.round(w.d)+' 米 · '+(w.popName||'');
  document.getElementById('capMsg').textContent='⚠️ 它会主动攻击你！先⚔️攻击削血，血越少越好抓 · '+capRateTxt(w);startWildAggro93(w); // go93 Ye纠正野宠要主动攻击
- capFetch('peek').then(j=>{if(capWild!==w)return;if(j&&j.error==='wild_gone'){wildMarkGone99(w.id,j.leftSec);document.getElementById('capMsg').textContent=wildGoneTxt99(j.leftSec);setTimeout(()=>{if(capWild===w)closeCap()},1300);return}if(j&&j.error==='wild_busy'){document.getElementById('capMsg').textContent=wildBusyTxt99();return}if(j&&j.ok){capSetHp(j);if(j.penaltyLeftSec>0){setPenalty(j.penaltyLeftSec);document.getElementById('capMsg').textContent=penaltyTxt()}else if(capRings===0)document.getElementById('capMsg').textContent='⭕ 没有灵兽环了，回文字版商会买（100金元一个）';else if(capHpFrac()<1)document.getElementById('capMsg').textContent='它已经受伤了，'+capRateTxt(w)+' · 丢灵兽环或继续削血'}}).catch(()=>{});
+ capFetch('peek').then(j=>{if(capWild!==w||_seq134!==_capSeq)return;if(j&&j.error==='wild_gone'){wildMarkGone99(w.id,j.leftSec);document.getElementById('capMsg').textContent=wildGoneTxt99(j.leftSec);setTimeout(()=>{if(capWild===w&&_seq134===_capSeq)closeCap()},1300);return}if(j&&j.error==='wild_busy'){document.getElementById('capMsg').textContent=wildBusyTxt99();return}if(j&&j.ok){_capRingsConfirmed136=true;capSetHp(j);if(j.penaltyLeftSec>0){setPenalty(j.penaltyLeftSec);document.getElementById('capMsg').textContent=penaltyTxt()}else if(capRings===0)document.getElementById('capMsg').textContent='⭕ 没有灵兽环了，回文字版商会买（100金元一个）';else if(capHpFrac()<1)document.getElementById('capMsg').textContent='它已经受伤了，'+capRateTxt(w)+' · 丢灵兽环或继续削血'}else{document.getElementById('capMsg').textContent='没确认到灵兽环数量：'+({presence_unverified:'真定位核验没通，关定位再开一次',too_far:'离太远了，靠近到80米内再丢',border_limit:'国境到了，进不了那边',afk:'闭关中不能丢环',dead:'已身亡，明日签到复活',too_fast:'操作太快，歇一下再丢',too_fast_req:'操作太快，等几秒',conflict:'存档冲突，稍后再试',acct_switched:'账号已切换',cap_closed:'面板已关'}[(j&&j.error)]||(j&&j.error)||'网络')+'，丢环前先确认背包里有灵兽环'}}).catch(()=>{if(capWild===w&&_seq134===_capSeq)document.getElementById('capMsg').textContent='网络不行，没确认到灵兽环数量，丢环前先确认背包里有灵兽环'});
  capRingHome();
  for(let id of['capAtk','capThrow','capFeed','capRun'])document.getElementById(id).disabled=false;
  document.getElementById('capOv').style.display='block';document.getElementById('msg').style.display='none';goTouchSession();startCapCam();
  if(navigator.vibrate)navigator.vibrate([60,40,60])}
 let _aggroTimer93=null,_aggroBusy93=false;
 function stopWildAggro93(){if(_aggroTimer93){clearInterval(_aggroTimer93);_aggroTimer93=null}}
-function startWildAggro93(w){stopWildAggro93();_aggroTimer93=setInterval(()=>{if(capWild!==w||capBusy||_aggroBusy93||document.hidden)return;_aggroBusy93=true;capFetch('aggro').then(j=>{_aggroBusy93=false;if(capWild!==w)return;if(j&&j.error==='wild_gone'){stopWildAggro93();wildMarkGone99(w.id,j.leftSec);document.getElementById('capMsg').textContent=wildGoneTxt99(j.leftSec);setTimeout(()=>{if(capWild===w)closeCap()},1300);return}if(j&&j.error==='wild_busy'){document.getElementById('capMsg').textContent=wildBusyTxt99();return}if(j&&j.ok&&j.aggro){let nm=PET_NAME[w.k]||'灵宠';capDmgFloat('它打你 -'+j.counter,'#ff5a4a');if(navigator.vibrate)navigator.vibrate(70);if(j.fledByHp){stopWildAggro93();setPenalty(j.penaltyLeftSec||300);wildTaken[w.id]=Date.now();lsSet111('goWildTaken',JSON.stringify(wildTaken));document.getElementById('capMsg').textContent='💨 它主动攻击把你打到1血，跑了！惩罚5分钟无法获得资源'+goRewardTxt127(j);setTimeout(()=>{if(capWild!==w)return;closeCap();msg('💨 你只剩1血，野生'+nm+'跑了')},1500)}else document.getElementById('capMsg').textContent='⚔️ 野生'+nm+'主动攻击你 -'+j.counter+'血（你血 '+Math.round(j.playerHp)+'/'+Math.round(j.playerHpMax)+'）· 快削血丢环或逃跑'}}).catch(()=>{_aggroBusy93=false})},3500)} // go93 每3.5秒主动打一口,服务端限速落账
-function closeCap(){try{if(capWild&&capWild.id){delete _capOp108['throw|'+capWild.id];delete _capOp108['attack|'+capWild.id];delete _capOp108['miss|'+capWild.id];delete _capOp108['peek|'+capWild.id];delete _capOp108['aggro|'+capWild.id]}}catch(e){}stopWildAggro93();capDrag=null;stopCapCam();document.getElementById('capOv').style.display='none';document.getElementById('msg').style.display='';capWild=null;capBusy=false}
+function startWildAggro93(w){stopWildAggro93();_aggroTimer93=setInterval(()=>{if(capWild!==w||capBusy||encOpen||_aggroBusy93||document.hidden||Date.now()<goPenaltyUntil)return;_aggroBusy93=true;let _seq134=_capSeq;capFetch('aggro').then(j=>{_aggroBusy93=false;if(capWild!==w||_seq134!==_capSeq)return;if(j&&j.error==='wild_gone'){stopWildAggro93();wildMarkGone99(w.id,j.leftSec);document.getElementById('capMsg').textContent=wildGoneTxt99(j.leftSec);setTimeout(()=>{if(capWild===w&&_seq134===_capSeq)closeCap()},1300);return}if(j&&j.error==='wild_busy'){document.getElementById('capMsg').textContent=wildBusyTxt99();return}if(j&&j.ok&&j.aggro){let nm=PET_NAME[w.k]||'灵宠';capDmgFloat('它打你 -'+j.counter,'#ff5a4a');if(navigator.vibrate)navigator.vibrate(70);if(j.fledByHp){stopWildAggro93();setPenalty(j.penaltyLeftSec||300);wildTaken[w.id]=Date.now();lsSet111('goWildTaken',JSON.stringify(wildTaken));document.getElementById('capMsg').textContent='💨 它主动攻击把你打到1血，跑了！惩罚5分钟无法获得资源'+goRewardTxt127(j);setTimeout(()=>{if(capWild!==w||_seq134!==_capSeq)return;closeCap();msg('💨 你只剩1血，野生'+nm+'跑了')},1500)}else document.getElementById('capMsg').textContent='⚔️ 野生'+nm+'主动攻击你 -'+j.counter+'血（你血 '+Math.round(j.playerHp)+'/'+Math.round(j.playerHpMax)+'）· 快削血丢环或逃跑'}else if(j&&j.error){if(j.error==='conflict'||j.error==='too_fast_req'||j.error==='too_fast'){_aggroBusy93=true;setTimeout(()=>{_aggroBusy93=false},7000)}else{stopWildAggro93();document.getElementById('capMsg').textContent='它不再攻击了：'+({too_far:'离太远了，靠近到80米内',presence_unverified:'真定位核验没通，关定位再开一次',afk:'闭关中',dead:'已身亡，明日签到复活',border_limit:'国境到了，进不了那边',unauthorized:'登录失效，回文字版重新登录'}[j.error]||j.error)}}}).catch(()=>{_aggroBusy93=false})},3500)} // go93 每3.5秒主动打一口,服务端限速落账
+function closeCap(){_capSeq++;try{if(capWild&&capWild.id){delete _capOp108['peek|'+capWild.id];delete _capOp108['aggro|'+capWild.id]}}catch(e){}stopWildAggro93();capDrag=null;stopCapCam();document.getElementById('capOv').style.display='none';document.getElementById('msg').style.display='';capWild=null;capBusy=false}
 document.getElementById('capRun').onclick=()=>{if(capBusy)return;msg('🏃 你跑开了，野生'+(PET_NAME[capWild&&capWild.k]||'灵宠')+'还在附近');closeCap()};
 document.getElementById('capFeed').onclick=()=>{if(capBusy||!capWild)return;capFeed=!capFeed;
  document.getElementById('capMsg').textContent=capFeed?'🌿 喂一株灵草，下一次套灵兽环更容易抓（耗1株）':capRateTxt(capWild)};
@@ -740,8 +749,8 @@ function capFly(x0,y0,vx,vy,done,tgt){let _w122=capWild;let b=document.getElemen
   else{b.style.left=p.x+'px';b.style.top=p.y+'px';b.style.transform='translate(-50%,-50%) scale(.95)';
    if(navigator.vibrate)navigator.vibrate(50);
    setTimeout(()=>{b.style.transition='transform .16s ease-in';b.style.transform='translate(-50%,-50%) scale(.55)';if(!tgt||tgt.hit)b.className='shake';done&&done()},150)}})}
-function doThrow(x0,y0,vx,vy,auto,_pre122){if((capBusy&&!_pre122)||!capWild)return;
- if(capRings===0){document.getElementById('capMsg').textContent='⭕ 没有灵兽环了，回文字版商会买（100金元一个）';capBusy=false;for(let id of['capAtk','capThrow','capFeed','capRun'])document.getElementById(id).disabled=false;capRingHome();return}
+function doThrow(x0,y0,vx,vy,auto,_pre122){if((capBusy&&!_pre122)||!capWild)return;let _seq134=++_capSeq;
+ if(_capRingsConfirmed136&&capRings===0){document.getElementById('capMsg').textContent='⭕ 没有灵兽环了，回文字版商会买（100金元一个）';capBusy=false;for(let id of['capAtk','capThrow','capFeed','capRun'])document.getElementById(id).disabled=false;capRingHome();return}
  let w=capWild,p=capPetXY();
  let lx=auto?p.x:x0+vx*.2,ly=auto?p.y:y0+vy*.2,hit=auto||Math.hypot(lx-p.x,ly-p.y)<=110;
  capBusy=true;
@@ -749,23 +758,21 @@ function doThrow(x0,y0,vx,vy,auto,_pre122){if((capBusy&&!_pre122)||!capWild)retu
  document.getElementById('capMsg').textContent=hit?'⭕ 丢中了！灵兽环套住它了…':'⭕ 丢出去了…';
  if(navigator.vibrate)navigator.vibrate(30);
  capFly(x0,y0,vx,vy,()=>{if(hit)document.getElementById('capMsg').textContent='灵兽环在收紧…一下、两下、三下…'},hit?{x:p.x,y:p.y,hit:true}:{x:lx,y:ly,hit:false});
- if(!hit){capFetch('miss').then(j=>{if(capWild!==w)return;capSetHp(j);if(j&&j.error==='wild_gone'){w._gone99=1;wildMarkGone99(w.id,j.leftSec);document.getElementById('capMsg').textContent=wildGoneTxt99(j.leftSec);setTimeout(()=>{if(capWild===w)closeCap()},1300)}else if(j&&j.error==='wild_busy'){w._gone99=1;document.getElementById('capMsg').textContent=wildBusyTxt99()}}).catch(()=>{});
-  setTimeout(()=>{if(capWild!==w)return;capBusy=false;capRingHome(); // go119 旧野宠定时器不解新面板忙锁
-  for(let id of['capAtk','capThrow','capFeed','capRun'])document.getElementById(id).disabled=false;
-  if(w._gone99)return;
-  document.getElementById('capMsg').textContent='💨 丢偏了，没套中 · 灵兽环损失1个（剩'+(capRings!=null?capRings:'?')+'），再瞄准它丢一次'},950);return}
+ if(!hit){let _missT139=Date.now(),_missPend139=true;capFetch('miss').then(j=>{if(capWild!==w||_seq134!==_capSeq)return;capSetHp(j);if(j&&j.error==='wild_gone'){w._gone99=1;wildMarkGone99(w.id,j.leftSec);document.getElementById('capMsg').textContent=wildGoneTxt99(j.leftSec);setTimeout(()=>{if(capWild===w&&_seq134===_capSeq)closeCap()},1300)}else if(j&&j.error==='wild_busy'){w._gone99=1;document.getElementById('capMsg').textContent=wildBusyTxt99()}else if(j&&j.ok){document.getElementById('capMsg').textContent='💨 丢偏了，没套中 · 灵兽环损失1个（剩'+(j.rings!=null?j.rings:(capRings!=null?capRings:'?'))+'），再瞄准它丢一次'}else if(j&&j.error==='penalty'){setPenalty(j.leftSec||300);document.getElementById('capMsg').textContent=penaltyTxt()}else if(j&&j.error){document.getElementById('capMsg').textContent='没耗环：'+({presence_unverified:'真定位核验没通，关定位再开一次',too_far:'离太远了，靠近到80米内再丢',border_limit:'国境到了，进不了那边',no_ring:'没有灵兽环了，回文字版商会买',afk:'闭关中不能丢环',dead:'已身亡，明日签到复活',too_fast:'丢太快了，歇一下再丢',too_fast_req:'操作太快，等几秒',conflict:'存档冲突，稍后再试',acct_switched:'账号已切换'}[j.error]||j.error)}}).catch(()=>{if(capWild===w&&_seq134===_capSeq)document.getElementById('capMsg').textContent='网络不行，灵兽环耗没耗以背包为准，再丢一次'}).then(()=>{_missPend139=false;if(capWild!==w||_seq134!==_capSeq)return;let _wait139=Math.max(0,950-(Date.now()-_missT139));setTimeout(()=>{if(capWild!==w||_seq134!==_capSeq)return;capBusy=false;capRingHome();for(let id of['capAtk','capThrow','capFeed','capRun'])document.getElementById(id).disabled=false},_wait139)})
+  return}
  let t0=Date.now();
- capFetch('throw',{feed:capFeed}).then(j=>{if(capWild!==w)return;capSetHp(j);let wait=Math.max(0,2100-(Date.now()-t0));
-  setTimeout(()=>{if(capWild!==w)return;if(!(j&&j.ok&&(j.caught||j.fled)))capBusy=false;let nm=PET_NAME[w.k]||'灵宠'; // go119 终局保持忙锁到closeCap,拖环/主动攻击不对已消失野宠发请求
-   if(j&&j.ok&&j.caught){wildTaken[w.id]=Date.now();lsSet111('goWildTaken',JSON.stringify(wildTaken));
+ capFetch('throw',{feed:capFeed}).then(j=>{if(capWild!==w||_seq134!==_capSeq)return;capSetHp(j);let wait=Math.max(0,2100-(Date.now()-t0));
+  setTimeout(()=>{if(capWild!==w||_seq134!==_capSeq)return;if(!(j&&j.ok&&(j.caught||j.fled)))capBusy=false;let nm=PET_NAME[w.k]||'灵宠'; // go119 终局保持忙锁到closeCap,拖环/主动攻击不对已消失野宠发请求
+   if(j&&j.ok&&j.caught&&!j.pet){capBusy=false;capRingHome();for(let id of['capAtk','capThrow','capFeed','capRun'])document.getElementById(id).disabled=false;document.getElementById('capMsg').textContent='🎉 抓到了，但宠物数据没回来，已同步背包核对，别重复丢环';loadSaveInv()}
+   else if(j&&j.ok&&j.caught){wildTaken[w.id]=Date.now();lsSet111('goWildTaken',JSON.stringify(wildTaken));
     document.getElementById('capMsg').textContent='🎉 抓到了！'+j.pet.qName+' '+nm+' Lv'+j.pet.lv+' · 编号'+(j.pet.no||('#'+j.pet.id))+goRewardTxt127(j)+' · 🌿'+(j.pet.originReal?'真':'')+'野生抓捕 @'+(+j.pet.originLat).toFixed(4)+','+(+j.pet.originLon).toFixed(4)+' 入宠物栏'+(j.autoActive?'，已自动出战':'');
     if(j.mats)showInv(null,j.mats,j.realMats);if(!myPet&&j.pet){myPet={id:j.pet.id,no:j.pet.no,k:j.pet.k,lv:j.pet.lv,hunger:j.pet.hunger,attrs:j.pet.attrs,origin:j.pet.origin||'wild',originReal:j.pet.originReal?1:0,originLat:j.pet.originLat,originLon:j.pet.originLon};petBtnUi()}
     updInv();if(navigator.vibrate)navigator.vibrate([90,60,90,60,160]);
-    setTimeout(()=>{if(capWild!==w)return;closeCap();msg('🎉 '+nm+' Lv'+j.pet.lv+' 已入真存档宠物栏，回文字版看它')},1600)}
+    setTimeout(()=>{if(capWild!==w||_seq134!==_capSeq)return;closeCap();msg('🎉 '+nm+' Lv'+j.pet.lv+' 已入真存档宠物栏，回文字版看它')},1600)}
    else if(j&&j.ok&&j.fled){if(j.fledByHp)setPenalty(j.penaltyLeftSec||300);wildTaken[w.id]=Date.now();lsSet111('goWildTaken',JSON.stringify(wildTaken));
     document.getElementById('capMsg').textContent=(j.fledByHp?'💨 它把你打到1血，跑了！惩罚5分钟无法获得资源':'💨 '+nm+'挣脱灵兽环逃跑了…')+goRewardTxt127(j);
     if(j.mats)showInv(null,j.mats,j.realMats);
-    setTimeout(()=>{if(capWild!==w)return;closeCap();msg(j.fledByHp?'💨 你只剩1血，野生'+nm+'跑了，30分钟后这片再刷':'💨 野生'+nm+'逃跑了，30分钟后这片再刷')},1400)}
+    setTimeout(()=>{if(capWild!==w||_seq134!==_capSeq)return;closeCap();msg(j.fledByHp?'💨 你只剩1血，野生'+nm+'跑了，30分钟后这片再刷':'💨 野生'+nm+'逃跑了，30分钟后这片再刷')},1400)}
    else if(j&&j.ok){capFeed=false;if(j.mats)showInv(null,j.mats,j.realMats);
     document.getElementById('capMsg').textContent='😖 '+nm+'挣脱了！'+(j.counter?'它反击你 -'+j.counter+'血（你血 '+Math.round(j.playerHp)+'/'+Math.round(j.playerHpMax)+'）· ':'')+capRateTxt(w)+'，再丢一次';
     capRingHome();
@@ -773,31 +780,31 @@ function doThrow(x0,y0,vx,vy,auto,_pre122){if((capBusy&&!_pre122)||!capWild)retu
    else{capRingHome();
     for(let id of['capAtk','capThrow','capFeed','capRun'])document.getElementById(id).disabled=false;
     if(j&&j.error==='no_herb'){capFeed=false;document.getElementById('capMsg').textContent='🌿 没有灵草了，先去采灵草再喂'}
-    else if(j&&j.error==='wild_busy')document.getElementById('capMsg').textContent=wildBusyTxt99();else if(j&&j.error==='wild_gone'){wildMarkGone99(w.id,j.leftSec);document.getElementById('capMsg').textContent=wildGoneTxt99(j.leftSec);setTimeout(()=>{if(capWild===w)closeCap()},1300)}
+    else if(j&&j.error==='wild_busy')document.getElementById('capMsg').textContent=wildBusyTxt99();else if(j&&j.error==='wild_gone'){wildMarkGone99(w.id,j.leftSec);document.getElementById('capMsg').textContent=wildGoneTxt99(j.leftSec);setTimeout(()=>{if(capWild===w&&_seq134===_capSeq)closeCap()},1300)}
     else if(j&&j.error==='too_far')document.getElementById('capMsg').textContent='离太远了，靠近到80米内再丢';
     else if(j&&j.error==='border_limit')document.getElementById('capMsg').textContent=borderBlockMsg(null);
     else if(j&&j.error==='too_fast')document.getElementById('capMsg').textContent='丢太快了，歇一下再丢';
     else if(j&&j.error==='penalty'){setPenalty(j.leftSec||300);document.getElementById('capMsg').textContent=penaltyTxt()}
     else if(j&&j.error==='no_ring')document.getElementById('capMsg').textContent='⭕ 没有灵兽环了，回文字版商会买（100金元一个）';
     else document.getElementById('capMsg').textContent='没落账：'+({presence_unverified:'真定位核验没通，关定位再开一次',acct_switched:'账号已切换',too_fast_req:'操作太快，等几秒',conflict:'存档冲突，稍后再试'}[(j&&j.error)]||(j&&j.error)||'网络')+'，再丢一次'}},wait)})
- .catch(()=>{setTimeout(()=>{if(capWild!==w)return;capBusy=false;capRingHome(); // go119 旧野宠定时器不解新面板忙锁
+ .catch(()=>{setTimeout(()=>{if(capWild!==w||_seq134!==_capSeq)return;capBusy=false;capRingHome(); // go119 旧野宠定时器不解新面板忙锁
    for(let id of['capAtk','capThrow','capFeed','capRun'])document.getElementById(id).disabled=false;
    document.getElementById('capMsg').textContent='网络不行，再丢一次'},Math.max(0,2100-(Date.now()-t0)))})}
 function capDmgFloat(txt,color){let p=capPetXY(),d=document.createElement('div');d.className='capDmg';d.textContent=txt;if(color)d.style.color=color;
  d.style.left=p.x+'px';d.style.top=(p.y-70)+'px';document.getElementById('capOv').appendChild(d);setTimeout(()=>d.remove(),1050)}
-document.getElementById('capAtk').onclick=()=>{if(capBusy||!capWild)return;capBusy=true;let w=capWild,nm=PET_NAME[w.k]||'灵宠';
+document.getElementById('capAtk').onclick=()=>{if(capBusy||!capWild)return;capBusy=true;let _seq134=++_capSeq,w=capWild,nm=PET_NAME[w.k]||'灵宠';
  for(let id of['capAtk','capThrow','capFeed','capRun'])document.getElementById(id).disabled=true;
  document.getElementById('capMsg').textContent='⚔️ 你'+(myPet?'带着'+(PET_NAME[myPet.k]||'宠物'):'')+'攻向野生'+nm+'…';
- capFetch('attack').then(j=>{if(capWild!==w)return;if(!(j&&((j.ok&&(j.killed||j.fledByHp))||j.error==='wild_gone')))capBusy=false; // go119 攻击终局保持忙锁到closeCap
+ capFetch('attack').then(j=>{if(capWild!==w||_seq134!==_capSeq)return;if(!(j&&((j.ok&&(j.killed||j.fledByHp))||j.error==='wild_gone')))capBusy=false; // go119 攻击终局保持忙锁到closeCap
   if(j&&j.ok&&j.killed){capSetHp(j);wildTaken[w.id]=Date.now();lsSet111('goWildTaken',JSON.stringify(wildTaken));
    let pet=document.getElementById('capPet');pet.classList.remove('hit');void pet.offsetWidth;pet.classList.add('hit');capDmgFloat('-'+j.dmg+(j.crit?' 暴击!':''));
    if(j.mats)showInv(null,j.mats,j.realMats);
    document.getElementById('capMsg').textContent='💥 打死了…野生'+nm+'倒下了，掉'+(j.dropReal?'真':'')+'灵草×'+(j.dropHerb||0)+'（下次血少就丢环）';
    if(navigator.vibrate)navigator.vibrate([90,60,160]);
-   setTimeout(()=>{if(capWild!==w)return;closeCap();msg('💥 野生'+nm+'被打死，30分钟后这片再刷')},1700);return}
+   setTimeout(()=>{if(capWild!==w||_seq134!==_capSeq)return;closeCap();msg('💥 野生'+nm+'被打死，30分钟后这片再刷')},1700);return}
   if(j&&j.ok&&j.fledByHp){setPenalty(j.penaltyLeftSec||300);wildTaken[w.id]=Date.now();lsSet111('goWildTaken',JSON.stringify(wildTaken));capSetHp(j);
    document.getElementById('capMsg').textContent='💨 它反击 -'+j.counter+'，把你打到1血，跑了！惩罚5分钟无法获得资源'+goRewardTxt127(j);
-   setTimeout(()=>{if(capWild!==w)return;closeCap();msg('💨 你只剩1血，野生'+nm+'跑了，30分钟后这片再刷')},1500);return}
+   setTimeout(()=>{if(capWild!==w||_seq134!==_capSeq)return;closeCap();msg('💨 你只剩1血，野生'+nm+'跑了，30分钟后这片再刷')},1500);return}
   for(let id of['capAtk','capThrow','capFeed','capRun'])document.getElementById(id).disabled=false;
   if(j&&j.ok){capSetHp(j);
    let pet=document.getElementById('capPet');pet.classList.remove('hit');void pet.offsetWidth;pet.classList.add('hit');
@@ -805,17 +812,17 @@ document.getElementById('capAtk').onclick=()=>{if(capBusy||!capWild)return;capBu
    if(navigator.vibrate)navigator.vibrate(j.crit?[70,40,70]:50);
    let f=capHpFrac();
    document.getElementById('capMsg').textContent='⚔️ 打掉 '+j.dmg+' 血'+(j.crit?'（暴击）':'')+' · 它反击你 -'+j.counter+'（你血 '+Math.round(j.playerHp)+'/'+Math.round(j.playerHpMax)+'）· '+capRateTxt(w)+(f<=0.25?' · 血很低了，快丢灵兽环，别打死！':'');
-  }else if(j&&j.error==='wild_busy')document.getElementById('capMsg').textContent=wildBusyTxt99();else if(j&&j.error==='wild_gone'){wildMarkGone99(w.id,j.leftSec);document.getElementById('capMsg').textContent=wildGoneTxt99(j.leftSec);setTimeout(()=>{if(capWild===w)closeCap()},1300)}
+  }else if(j&&j.error==='wild_busy')document.getElementById('capMsg').textContent=wildBusyTxt99();else if(j&&j.error==='wild_gone'){wildMarkGone99(w.id,j.leftSec);document.getElementById('capMsg').textContent=wildGoneTxt99(j.leftSec);setTimeout(()=>{if(capWild===w&&_seq134===_capSeq)closeCap()},1300)}
   else if(j&&j.error==='penalty'){setPenalty(j.leftSec||300);document.getElementById('capMsg').textContent=penaltyTxt()}
   else if(j&&j.error==='too_far')document.getElementById('capMsg').textContent='离太远了，靠近到80米内再打';
   else if(j&&j.error==='border_limit')document.getElementById('capMsg').textContent=borderBlockMsg(null);
   else if(j&&j.error==='too_fast')document.getElementById('capMsg').textContent='打太快了，歇一下';
   else document.getElementById('capMsg').textContent='没打上：'+({presence_unverified:'真定位核验没通，关定位再开一次',acct_switched:'账号已切换',too_fast_req:'操作太快，等几秒',conflict:'存档冲突，稍后再试'}[(j&&j.error)]||(j&&j.error)||'网络');
- }).catch(()=>{if(capWild!==w)return;capBusy=false;for(let id of['capAtk','capThrow','capFeed','capRun'])document.getElementById(id).disabled=false;
+ }).catch(()=>{if(capWild!==w||_seq134!==_capSeq)return;capBusy=false;for(let id of['capAtk','capThrow','capFeed','capRun'])document.getElementById(id).disabled=false;
   document.getElementById('capMsg').textContent='网络不行，再打一次'})};
 document.getElementById('capThrow').onclick=()=>{if(capBusy||!capWild)return;capBusy=true;for(let id of['capAtk','capThrow','capFeed','capRun'])document.getElementById(id).disabled=true;let b=document.getElementById('capRing');
  b.className='drag';b.style.transition='top .16s ease-in,transform .16s ease-in';b.style.left='50%';b.style.top='74%';b.style.transform='translate(-50%,-50%) scale(1.08)';
- let _w123=capWild;setTimeout(()=>{if(capWild!==_w123){if(!capWild){capBusy=false;for(let id of['capAtk','capThrow','capFeed','capRun'])document.getElementById(id).disabled=false}return}doThrow(innerWidth/2,innerHeight*.74,0,-1500,true,true)},175)};
+ let _w123=capWild,_seq134=++_capSeq;setTimeout(()=>{if(capWild!==_w123||_seq134!==_capSeq){if(!capWild){capBusy=false;for(let id of['capAtk','capThrow','capFeed','capRun'])document.getElementById(id).disabled=false}return}doThrow(innerWidth/2,innerHeight*.74,0,-1500,true,true)},175)};
 let _capRingEl=document.getElementById('capRing');
 _capRingEl.addEventListener('pointerdown',e=>{if(capBusy||!capWild||capDrag)return;e.preventDefault();try{_capRingEl.setPointerCapture(e.pointerId)}catch(_e){}
  capDrag={id:e.pointerId,sx:e.clientX,sy:e.clientY,hist:[{x:e.clientX,y:e.clientY,t:performance.now()}]};
@@ -843,25 +850,25 @@ cv.addEventListener('pointerdown',e=>{if(!e.isPrimary)return;let scale=scaleNow(
  if(Math.hypot(e.clientX-sx,e.clientY-sy)<42){collect(n);return}}tapDest(e)});
 document.getElementById('gps').onclick=()=>{if(gpsOn||gpsWatch!=null){_gpsSeq132++;if(gpsWatch!=null&&navigator.geolocation){navigator.geolocation.clearWatch(gpsWatch);gpsWatch=null}gpsOn=false;gpsAnchor=null;document.getElementById('gps').textContent='📍 定位';document.getElementById('sub2').textContent='📍 真定位已关 · 可模拟走路/摇杆/点地图定目标';updInv();msg('📍 真定位已关，其他玩家看不到你位置了');if(token)fetchT108(API+'/api/progress/go_nearby',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({hide:true})}).catch(()=>{});return}
  if(!navigator.geolocation){msg('这台设备不支持定位');return}
- stopDest(false);gpsAnchor=null;_gpsBorderReset119=false;if(gpsWatch!=null&&navigator.geolocation){navigator.geolocation.clearWatch(gpsWatch);gpsWatch=null}let _gpsMy132=++_gpsSeq132;msg('定位中…允许位置权限，其他玩家能看到你大致位置（约50米），真定位米数会累积');gpsWatch=navigator.geolocation.watchPosition(p=>{if(_gpsMy132!==_gpsSeq132)return;let la=p.coords.latitude,lo=p.coords.longitude;
-  if(!gpsSet){let _keep=[[petX,petY],[spiritX,spiritY]].map(a=>a[0]==null?null:[lat0+a[1]/110540,lon0+a[0]/(111320*Math.cos((lat0+a[1]/110540)*Math.PI/180))]);gpsSet=true;lat0=la;lon0=lo;px=0;py=0;if(_keep[0]){petX=(_keep[0][1]-lon0)*111320*Math.cos(_keep[0][0]*Math.PI/180);petY=(_keep[0][0]-lat0)*110540}if(_keep[1]){spiritX=(_keep[1][1]-lon0)*111320*Math.cos(_keep[1][0]*Math.PI/180);spiritY=(_keep[1][0]-lat0)*110540}}
-  let nx=(lo-lon0)*111320*Math.cos(la*Math.PI/180),ny=(la-lat0)*110540;
+ stopDest(false);gpsAnchor=null;_gpsBorderReset119=false;if(gpsWatch!=null&&navigator.geolocation){navigator.geolocation.clearWatch(gpsWatch);gpsWatch=null}let _gpsMy132=++_gpsSeq132,_gpsErrAt136=0;document.getElementById('gps').textContent='📍 定位中…点取消';msg('定位中…允许位置权限，其他玩家能看到你大致位置（约50米），真定位米数会累积');gpsWatch=navigator.geolocation.watchPosition(p=>{if(_gpsMy132!==_gpsSeq132)return;let la=p.coords.latitude,lo=p.coords.longitude;
+  if(!gpsSet){let _keep=[[petX,petY],[spiritX,spiritY]].map(a=>a[0]==null?null:[lat0+a[1]/110540,lon0+a[0]/(111320*Math.cos((lat0+a[1]/110540)*Math.PI/180))]);gpsSet=true;lat0=la;lon0=lo;px=0;py=0;if(_keep[0]){let _q135=llToXY(_keep[0][0],_keep[0][1]);petX=_q135.x;petY=_q135.y}if(_keep[1]){let _q135=llToXY(_keep[1][0],_keep[1][1]);spiritX=_q135.x;spiritY=_q135.y}}
+  let nx=(((lo-lon0+540)%360)-180)*111320*Math.cos(la*Math.PI/180),ny=(la-lat0)*110540;
   let _opx=px,_opy=py;px=nx;py=ny;if(!_gpsBorderReset119){_gpsBorderReset119=true;resetBorderJourney()} // go119 真定位出发重开国境行程,不沿用虚拟出发国(凡人被钉原点)
   if(!checkBorderMove(true)){px=_opx;py=_opy;gpsAnchor=null;gpsOn=true;auto=false;_gpsFixAt117=0;document.getElementById('gps').textContent='📍 关定位';updInv();return}
   let counted=gpsAccumStep(nx,ny,p.coords.accuracy,p.timestamp||Date.now());gpsOn=true;_gpsFixAt117=Date.now();auto=false;document.getElementById('gps').textContent='📍 关定位';
   document.getElementById('sub2').textContent=`📍 真定位 · 精度 ${Math.round(p.coords.accuracy)} 米 · 真定位累积 ${Math.round(gpsDist)} 米${counted?'（+'+Math.round(counted)+'）':''} · 走起来刷矿药`;updInv();pollNearby()},
-  e=>{if(_gpsMy132!==_gpsSeq132)return;let _stale117=e.code!==1&&gpsOn&&_gpsFixAt117&&Date.now()-_gpsFixAt117>30000;if(e.code===1||_stale117){if(gpsWatch!=null&&navigator.geolocation){navigator.geolocation.clearWatch(gpsWatch);gpsWatch=null}_gpsSeq132++;gpsOn=false;gpsAnchor=null;gpsOffHide119();document.getElementById('gps').textContent='📍 定位';updInv();if(_stale117){msg('📍 GPS信号丢失超30秒，真定位已暂停，恢复信号后点定位重开');return}}msg('定位没开成：'+e.message)},{enableHighAccuracy:true,maximumAge:2000,timeout:15000})};
+  e=>{if(_gpsMy132!==_gpsSeq132)return;let _stale117=e.code!==1&&gpsOn&&_gpsFixAt117&&Date.now()-_gpsFixAt117>30000;if(e.code===1||_stale117){if(gpsWatch!=null&&navigator.geolocation){navigator.geolocation.clearWatch(gpsWatch);gpsWatch=null}_gpsSeq132++;gpsOn=false;gpsAnchor=null;gpsOffHide119();document.getElementById('gps').textContent='📍 定位';updInv();if(_stale117){msg('📍 GPS信号丢失超30秒，真定位已暂停，恢复信号后点定位重开');return}}if(Date.now()-_gpsErrAt136>10000){_gpsErrAt136=Date.now();msg('定位没开成：'+e.message+'（还在定位中，点「定位中…点取消」可取消后重试）')}},{enableHighAccuracy:true,maximumAge:2000,timeout:15000})};
 document.getElementById('walk').onclick=e=>{if(destWalk)stopDest(false);if(gpsOn&&!auto){e.target.textContent='🚶 模拟';msg('📍 真定位中：不能模拟走路，真走才动（关定位才可模拟）');return}if(auto){auto=false;stopSim();e.target.textContent='🚶 模拟';msg('停下了')}else{e.target.textContent='⏸ 停下';msg('🚶 模拟沿街道走，正在规划路线…');startSim()}};
 document.getElementById('petBtn').onclick=()=>{if(!token){msg('未登录：先点「文字版」登录，宠物才落真存档');return}
  if(!myPet){msg('🐾 还没有宠物，回文字版孵化灵宠蛋并出战');return}
  petOn=!petOn;petBtnUi();updInv();
  if(petOn){if(petX==null){petX=px+18;petY=py-12}petTargetId=null;msg(`🐾 ${PET_NAME[myPet.k]||'灵宠'}在你神识${Math.round(senseRadius())}米内自己搜集，不能超出神识范围`)}
  else msg('🐾 宠物停在原地，不跟随')};
-let _spiritRecallBusy124=false;document.getElementById('spiritBtn').onclick=()=>{if(fsSuppressClick&&Date.now()-fsSuppressClick<800){fsSuppressClick=false;return}fsSuppressClick=false;if(_spiritRecallBusy124){msg('👥 元神收回落账中，等一下再点');return}if(!token){msg('未登录：先点「文字版」登录，元神才落真存档');return}
+let _spiritRecallBusy124=false;document.getElementById('spiritBtn').onclick=()=>{if(fsSuppressClick&&Date.now()-fsSuppressClick<800){fsSuppressClick=false;return}fsSuppressClick=false;if(_spiritRecallBusy124){msg('👥 元神落账中，等一下再点');return}if(!token){msg('未登录：先点「文字版」登录，元神才落真存档');return}
  if(myRealm!=null&&myRealm<5){msg('👥 化神以上才能元神出窍');return}
  if(!spiritOn&&!spiritCan()){msg('👥 必须先闭关才能元神出窍');return}
- if(spiritOn||spiritOut()){spiritOn=false;spiritTargetId=null;spiritX=px-18;spiritY=py+14;if(myAfk)delete myAfk.fenshen;try{localStorage.removeItem('mhxy_fenshen')}catch(e){}msg('👥 元神已收回本体，不用回文字版灵脉');if(token){let _t=(myAfk&&myAfk.type==='cave')?'cave':'vein';let _gen124=_acctGen118;_spiritRecallBusy124=true;fetchT108(API+'/api/progress/afk_begin',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({type:_t,fenshen:false})}).then(r=>r.json()).then(j=>{if(_gen124!==_acctGen118)return;_spiritRecallBusy124=false;if(!(j&&j.ok)){spiritOn=true;try{localStorage.setItem('mhxy_fenshen','1')}catch(e){}spiritBtnUi();updInv();msg('👥 元神收回没落账，元神还在外面，网络好再点一次收回')}}).catch(()=>{if(_gen124!==_acctGen118)return;_spiritRecallBusy124=false;spiritOn=true;try{localStorage.setItem('mhxy_fenshen','1')}catch(e){}spiritBtnUi();updInv();msg('👥 元神收回没落账，元神还在外面，网络好再点一次收回')})}}
- else{spiritOn=true;if(myAfk&&(myAfk.type==='vein'||myAfk.type==='cave'))myAfk.fenshen=true;try{localStorage.setItem('mhxy_fenshen','1')}catch(e){}if(spiritX==null){spiritX=px-18;spiritY=py+14}clampSpiritToSense();spiritTargetId=null;msg('👥 元神出窍：在本体神识内慢慢搜集，点图标收回')}
+ if(spiritOn||spiritOut()){_localMut113++;let _sv135={x:spiritX,y:spiritY,t:spiritTargetId,f:!!(myAfk&&myAfk.fenshen)};spiritOn=false;spiritTargetId=null;spiritX=px-18;spiritY=py+14;if(myAfk)delete myAfk.fenshen;try{localStorage.removeItem('mhxy_fenshen')}catch(e){}msg('👥 元神已收回本体，不用回文字版灵脉');if(token){let _t=(myAfk&&myAfk.type==='cave')?'cave':'vein';let _gen124=_acctGen118;_spiritRecallBusy124=true;fetchT108(API+'/api/progress/afk_begin',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({type:_t,fenshen:false})}).then(r=>r.json()).then(j=>{if(_gen124!==_acctGen118)return;_spiritRecallBusy124=false;if(!(j&&j.ok)){spiritOn=true;spiritX=_sv135.x;spiritY=_sv135.y;spiritTargetId=_sv135.t;if(myAfk&&_sv135.f)myAfk.fenshen=true;try{localStorage.setItem('mhxy_fenshen','1')}catch(e){}spiritBtnUi();updInv();msg('👥 元神收回没落账，元神还在外面，网络好再点一次收回')}}).catch(()=>{if(_gen124!==_acctGen118)return;_spiritRecallBusy124=false;spiritOn=true;spiritX=_sv135.x;spiritY=_sv135.y;spiritTargetId=_sv135.t;if(myAfk&&_sv135.f)myAfk.fenshen=true;try{localStorage.setItem('mhxy_fenshen','1')}catch(e){}spiritBtnUi();updInv();msg('👥 元神收回没落账，元神还在外面，网络好再点一次收回')})}}
+ else{_localMut113++;spiritOn=true;if(myAfk&&(myAfk.type==='vein'||myAfk.type==='cave'))myAfk.fenshen=true;try{localStorage.setItem('mhxy_fenshen','1')}catch(e){}if(spiritX==null){spiritX=px-18;spiritY=py+14}clampSpiritToSense();spiritTargetId=null;msg('👥 元神出窍：在本体神识内慢慢搜集，点图标收回');let _t134=(myAfk&&myAfk.type==='cave')?'cave':'vein',_gen134=_acctGen118;_spiritRecallBusy124=true;fetchT108(API+'/api/progress/afk_begin',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({type:_t134,fenshen:true})}).then(r=>r.json()).then(j=>{if(_gen134!==_acctGen118)return;_spiritRecallBusy124=false;if(j&&j.ok){spiritOn=true;if(myAfk)myAfk.fenshen=true;spiritBtnUi();updInv()}else{spiritOn=false;if(myAfk)delete myAfk.fenshen;try{localStorage.removeItem('mhxy_fenshen')}catch(e){}spiritBtnUi();updInv();msg('👥 元神出窍没落账，已收回，网络好再点一次出窍')}}).catch(()=>{if(_gen134!==_acctGen118)return;_spiritRecallBusy124=false;spiritOn=false;if(myAfk)delete myAfk.fenshen;try{localStorage.removeItem('mhxy_fenshen')}catch(e){}spiritBtnUi();updInv();msg('👥 元神出窍没落账，已收回，网络好再点一次出窍')})}
  spiritBtnUi();updInv()};
 {let _sb=document.getElementById('spiritBtn'),_lp=null;_sb.addEventListener('pointerdown',()=>{clearTimeout(_lp);_lp=setTimeout(()=>{fsSuppressClick=Date.now();openFsPick();if(navigator.vibrate)navigator.vibrate(40)},550)});['pointerup','pointerleave','pointercancel'].forEach(ev=>_sb.addEventListener(ev,()=>{if(_lp)clearTimeout(_lp)}));_sb.addEventListener('contextmenu',e=>e.preventDefault());document.getElementById('fsPickClose').onclick=closeFsPick;document.getElementById('fsPick').addEventListener('click',e=>{if(e.target.id==='fsPick')closeFsPick()})}
 // joystick
@@ -870,11 +877,11 @@ function joyMove(e){let r=joy.getBoundingClientRect(),dx=e.clientX-(r.left+52),d
  if(m>34){dx*=34/m;dy*=34/m}knob.style.left=(30+dx)+'px';knob.style.top=(30+dy)+'px';joyVec={x:dx/34,y:-dy/34}}
 joy.addEventListener('pointerdown',e=>{if(_joyPid113!=null&&e.pointerId!==_joyPid113)return;if(destWalk){stopDest(false);msg('⏸ 手动走，自动走停下')}if(gpsOn){msg('📍 真定位中：摇杆不能移动人物，真走才动（关定位才可摇杆）');return}if(saveLoaded&&!hasSword()&&!joyHintWarned){joyHintWarned=true;msg('🕹️ 摇杆照常走；有本命法宝才给方向和最近刷新提示')}joy.setPointerCapture(e.pointerId);joyMove(e)});
 joy.addEventListener('pointermove',e=>{if(joyVec&&e.pointerId===_joyPid113)joyMove(e)});
-let _joyPid113=null;joy.addEventListener('pointerdown',e=>{if(_joyPid113==null)_joyPid113=e.pointerId});function _joyEnd113(e){if(_joyPid113!=null&&e.pointerId!==_joyPid113)return;_joyPid113=null;joyVec=null;knob.style.left='30px';knob.style.top='30px'}joy.addEventListener('pointerup',_joyEnd113);joy.addEventListener('pointercancel',_joyEnd113);joy.addEventListener('lostpointercapture',_joyEnd113);
+let _joyPid113=null;joy.addEventListener('pointerdown',e=>{if(!gpsOn&&_joyPid113==null)_joyPid113=e.pointerId});window.addEventListener('pointerup',e=>{if(_joyPid113!=null&&e.pointerId===_joyPid113){_joyPid113=null;joyVec=null;knob.style.left='30px';knob.style.top='30px'}});window.addEventListener('pointercancel',e=>{if(_joyPid113!=null&&e.pointerId===_joyPid113){_joyPid113=null;joyVec=null;knob.style.left='30px';knob.style.top='30px'}});function _joyEnd113(e){if(_joyPid113!=null&&e.pointerId!==_joyPid113)return;_joyPid113=null;joyVec=null;knob.style.left='30px';knob.style.top='30px'}joy.addEventListener('pointerup',_joyEnd113);joy.addEventListener('pointercancel',_joyEnd113);joy.addEventListener('lostpointercapture',_joyEnd113);
 let last=performance.now(),pulse=0;
 function draw(now){requestAnimationFrame(draw);let dt=Math.min(.05,(now-last)/1000);last=now;pulse+=dt;
- if(!gpsOn&&joyVec&&(Math.abs(joyVec.x)>.15||Math.abs(joyVec.y)>.15)){let sp=14;px+=joyVec.x*sp*dt;py+=joyVec.y*sp*dt;if(checkBorderMove())addWalk(sp*dt*Math.hypot(joyVec.x,joyVec.y));heading=Math.atan2(joyVec.y,joyVec.x);updInv()}
- if(destWalk&&dest){
+ if((!capWild||_mapAggro139)&&!gpsOn&&joyVec&&(Math.abs(joyVec.x)>.15||Math.abs(joyVec.y)>.15)){let sp=14;px+=joyVec.x*sp*dt;py+=joyVec.y*sp*dt;if(checkBorderMove())addWalk(sp*dt*Math.hypot(joyVec.x,joyVec.y));heading=Math.atan2(joyVec.y,joyVec.x);updInv()}
+ if(destWalk&&dest&&(!capWild||_mapAggro139)){
   if(routeState===''&&!routePts){routeState='loading';fetchRoute(++routeSeq)} // 刷新续走：重新规划街道
   if(routeState==='street'&&routePts){let budget=11*dt,moved=0;
    while(budget>0&&routeIdx<routePts.length){let q=routePts[routeIdx],dx=q.x-px,dy=q.y-py,dd=Math.hypot(dx,dy);
@@ -885,7 +892,7 @@ function draw(now){requestAnimationFrame(draw);let dt=Math.min(.05,(now-last)/10
    if(routeIdx>=routePts.length){stopDest(true);msg('📍 沿街道到达目标坐标');if(navigator.vibrate)navigator.vibrate([80,60,80])}
    else if(Math.random()<dt*.5)updInv()}}
  if(!auto&&(simPts||simState))stopSim();
- if(auto&&!gpsOn&&simState==='street'&&simPts){let budget=11*dt,moved=0;
+ if(auto&&(!capWild||_mapAggro139)&&!gpsOn&&simState==='street'&&simPts){let budget=11*dt,moved=0;
   while(budget>0&&simIdx<simPts.length){let q=simPts[simIdx],dx=q.x-px,dy=q.y-py,dd=Math.hypot(dx,dy);
    if(dd<1.5){simIdx++;continue}
    heading=Math.atan2(dy,dx);let step=Math.min(dd,budget);px+=dx/dd*step;py+=dy/dd*step;moved+=step;budget-=step;
@@ -898,20 +905,20 @@ function draw(now){requestAnimationFrame(draw);let dt=Math.min(.05,(now-last)/10
  let petNode=null;
  if(myPet&&petX!=null)clampPetToSense();
  if(petOn&&myPet){if(petX==null){petX=px+18;petY=py-12}
-  let cand=nodes(8,petX,petY).filter(n=>n.id!==spiritTargetId&&Math.hypot(n.x-px,n.y-py)<=senseRadius());
+  let cand=(window._petScan139&&now-window._petScan139.at<250&&window._petScan139.id===petTargetId)?window._petScan139.cand:nodes(8,petX,petY).filter(n=>n.id!==spiritTargetId&&Math.hypot(n.x-px,n.y-py)<=senseRadius());window._petScan139={at:now,id:petTargetId,cand:cand};
   petNode=cand.find(n=>n.id===petTargetId)||cand[0]||null;
   if(petNode){petTargetId=petNode.id;let dx=petNode.x-petX,dy=petNode.y-petY,pd=Math.hypot(dx,dy);
-   if(pd<=35){if((!collecting.pet||Date.now()-collecting.pet>40000)&&Date.now()>=petNextTry&&agentLeader())collect(petNode,true)}
+   if(pd<=35){if((!collecting.pet||Date.now()-collecting.pet>40000)&&Date.now()>=petNextTry&&Date.now()>=goPenaltyUntil&&agentLeader())collect(petNode,true)}
    else{let sp=Math.max(0,Math.min(26,14+(+(myPet.attrs&&myPet.attrs.agi)||0)*0.02)),step=Math.min(pd,sp*dt);petX+=dx/pd*step;petY+=dy/pd*step}}
   else{petTargetId=null;let _od=Math.hypot(petX-px,petY-py);if(_od>senseRadius()*.75)petHead=Math.atan2(py-petY,px-petX)+Math.sin(now/3000)*.8;else petHead+=Math.sin(now/3000)*.6*dt;let sp2=Math.max(0,Math.min(26,14+(+(myPet.attrs&&myPet.attrs.agi)||0)*0.02));petX+=Math.cos(petHead)*sp2*dt;petY+=Math.sin(petHead)*sp2*dt}
   clampPetToSense()}
  // spirit independent: searches around itself node to node, never follows body (Ye 2026-12-31)
  let spiritNode=null;
  if(spiritOn){if(spiritX==null){spiritX=px-18;spiritY=py+14}clampSpiritToSense();
-  let scand=nodes(8,spiritX,spiritY).filter(n=>n.id!==petTargetId&&Math.hypot(n.x-px,n.y-py)<=senseRadius());
+  let scand=(window._spiScan139&&now-window._spiScan139.at<250&&window._spiScan139.id===spiritTargetId)?window._spiScan139.cand:nodes(8,spiritX,spiritY).filter(n=>n.id!==petTargetId&&Math.hypot(n.x-px,n.y-py)<=senseRadius());window._spiScan139={at:now,id:spiritTargetId,cand:scand};
   spiritNode=scand.find(n=>n.id===spiritTargetId)||scand[0]||null;
   if(spiritNode){spiritTargetId=spiritNode.id;let dx=spiritNode.x-spiritX,dy=spiritNode.y-spiritY,pd=Math.hypot(dx,dy);
-   if(pd<=35){if((!collecting.spirit||Date.now()-collecting.spirit>40000)&&Date.now()>=spiritNextTry&&agentLeader())collect(spiritNode,false,true)}
+   if(pd<=35){if((!collecting.spirit||Date.now()-collecting.spirit>40000)&&Date.now()>=spiritNextTry&&Date.now()>=goPenaltyUntil&&agentLeader())collect(spiritNode,false,true)}
    else{let step=Math.min(pd,12*dt);spiritX+=dx/pd*step;spiritY+=dy/pd*step}} // go74 元神慢慢移动12米/秒
   else{spiritTargetId=null;let _od2=Math.hypot(spiritX-px,spiritY-py);if(_od2>senseRadius()*.75)spiritHead=Math.atan2(py-spiritY,px-spiritX)+Math.sin(now/2600)*.6;else spiritHead+=Math.sin(now/2600)*.6*dt;spiritX+=Math.cos(spiritHead)*12*dt;spiritY+=Math.sin(spiritHead)*12*dt}clampSpiritToSense()}
  autoCollect126();
@@ -957,8 +964,8 @@ function draw(now){requestAnimationFrame(draw);let dt=Math.min(.05,(now-last)/10
   let label=`${n.t.n} ${Math.round(n.d)}m`;ctx.strokeText(label,sx,sy+36);ctx.fillText(label,sx,sy+36)}
  // wild pets (Pokemon-like discovery + capture, Ye 2026-12-31)
  if(zoom>=14){if(Date.now()-(window._wildsAt122||0)>250){curWilds=wilds();window._wildsAt122=Date.now()}}else curWilds=[];
- if(zoom<14&&token&&token!=='demo'&&!capWild&&!wildAggroBusy93&&!document.hidden&&Date.now()-(window._wzAt102||0)>1000&&!window._realAskPending123){window._wzAt102=Date.now();let _wz=null;try{_wz=wilds(1).find(w=>w.d<=80)}catch(e){}
-  if(_wz&&Date.now()-(wildAggroAt93[_wz.id]||0)>6000){wildAggroAt93[_wz.id]=Date.now();if(Object.keys(wildAggroAt93).length>2000)for(let _k120 in wildAggroAt93)if(Date.now()-wildAggroAt93[_k120]>6000)delete wildAggroAt93[_k120];wildAggroBusy93=true;capWild=_wz;capFetch('aggro').then(j=>{wildAggroBusy93=false;if(capWild===_wz&&document.getElementById('capOv').style.display!=='block')capWild=null;if(j&&j.error==='wild_gone'){wildMarkGone99(_wz.id,j.leftSec);msg(wildGoneTxt99(j.leftSec))}else if(j&&j.error==='wild_busy'){msg(wildBusyTxt99())}else if(j&&j.ok&&j.aggro){msg('⚔️ 野生'+(PET_NAME[_wz.k]||'灵宠')+'主动攻击你 -'+j.counter+'血（你血 '+Math.round(j.playerHp)+'/'+Math.round(j.playerHpMax)+'）地图放大到14级以上点它抓捕或走开');if(navigator.vibrate)navigator.vibrate(70);if(j.fledByHp){setPenalty(j.penaltyLeftSec||300);wildTaken[_wz.id]=Date.now();localStorage.goWildTaken=JSON.stringify(wildTaken)}}}).catch(()=>{wildAggroBusy93=false;if(capWild===_wz&&document.getElementById('capOv').style.display!=='block')capWild=null})}}
+ if(zoom<14&&token&&token!=='demo'&&!capWild&&!encOpen&&!panelKind&&!wildAggroBusy93&&!document.hidden&&Date.now()>=goPenaltyUntil&&Date.now()-(window._wzAt102||0)>1000&&!window._realAskPending123){window._wzAt102=Date.now();let _wz=null;try{_wz=wilds(1).find(w=>w.d<=80)}catch(e){}
+  if(_wz&&Date.now()-(wildAggroAt93[_wz.id]||0)>6000){wildAggroAt93[_wz.id]=Date.now();if(Object.keys(wildAggroAt93).length>2000)for(let _k120 in wildAggroAt93)if(Date.now()-wildAggroAt93[_k120]>6000)delete wildAggroAt93[_k120];wildAggroBusy93=true;_mapAggro139=true;capWild=_wz;capFetch('aggro').then(j=>{wildAggroBusy93=false;_mapAggro139=false;let _panel139=document.getElementById('capOv').style.display==='block';if(capWild===_wz&&!_panel139)capWild=null;if(_panel139)return;if(j&&j.error==='wild_gone'){wildMarkGone99(_wz.id,j.leftSec);msg(wildGoneTxt99(j.leftSec))}else if(j&&j.error==='wild_busy'){msg(wildBusyTxt99())}else if(j&&j.ok&&j.aggro){msg('⚔️ 野生'+(PET_NAME[_wz.k]||'灵宠')+'主动攻击你 -'+j.counter+'血（你血 '+Math.round(j.playerHp)+'/'+Math.round(j.playerHpMax)+'）地图放大到14级以上点它抓捕或走开');if(navigator.vibrate)navigator.vibrate(70);if(j.fledByHp){setPenalty(j.penaltyLeftSec||300);wildTaken[_wz.id]=Date.now();localStorage.goWildTaken=JSON.stringify(wildTaken)}}}).catch(()=>{wildAggroBusy93=false;_mapAggro139=false;if(capWild===_wz&&document.getElementById('capOv').style.display!=='block')capWild=null})}}
  for(let w of curWilds){let sx=W/2+(w.x-px)*scale,sy=H/2-(w.y-py)*scale;if(sx<-60||sx>W+60||sy<-60||sy>H+60)continue;
   let near=w.d<=80,wbob=Math.sin(pulse*5+w.x)*4;
   ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(sx,sy+20,18,6,0,0,7);ctx.fill();
@@ -969,7 +976,7 @@ function draw(now){requestAnimationFrame(draw);let dt=Math.min(.05,(now-last)/10
   if(!drawPetImg(w.k,sx,sy+wbob,near?32:28)){ctx.beginPath();ctx.arc(sx,sy+wbob,near?32:28,0,7);ctx.fillStyle='#3a2a12';ctx.fill();ctx.strokeStyle='#d4a24a';ctx.lineWidth=2;ctx.stroke();ctx.font='bold 13px sans-serif';ctx.fillStyle='#ffe9a8';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText((PET_NAME[w.k]||'灵宠').slice(0,2),sx,sy+wbob+1)}
   ctx.font='bold 12px sans-serif';ctx.fillStyle='#fff';ctx.strokeStyle='rgba(0,0,0,.75)';ctx.lineWidth=3;
   let wl='野生'+(PET_NAME[w.k]||'灵宠')+' Lv'+w.lv+' '+Math.round(w.d)+'m · '+(w.popName||'');ctx.strokeText(wl,sx,sy+40);ctx.fillText(wl,sx,sy+40);
-  if(w.d<=80&&token&&token!=='demo'&&!capWild&&!wildAggroBusy93&&Date.now()-(wildAggroAt93[w.id]||0)>6000&&!window._realAskPending123){wildAggroAt93[w.id]=Date.now();if(Object.keys(wildAggroAt93).length>2000)for(let _k120 in wildAggroAt93)if(Date.now()-wildAggroAt93[_k120]>6000)delete wildAggroAt93[_k120];wildAggroBusy93=true;let _w93=w;capWild=_w93;capFetch('aggro').then(j=>{wildAggroBusy93=false;if(capWild===_w93&&document.getElementById('capOv').style.display!=='block')capWild=null;if(j&&j.error==='wild_gone'){wildMarkGone99(_w93.id,j.leftSec);msg(wildGoneTxt99(j.leftSec))}else if(j&&j.error==='wild_busy'){msg(wildBusyTxt99())}else if(j&&j.ok&&j.aggro){msg('⚔️ 野生'+(PET_NAME[_w93.k]||'灵宠')+'主动攻击你 -'+j.counter+'血（你血 '+Math.round(j.playerHp)+'/'+Math.round(j.playerHpMax)+'）点它抓捕或走开');if(navigator.vibrate)navigator.vibrate(70);if(j.fledByHp){setPenalty(j.penaltyLeftSec||300);wildTaken[_w93.id]=Date.now();localStorage.goWildTaken=JSON.stringify(wildTaken)}}}).catch(()=>{wildAggroBusy93=false;if(capWild===_w93&&document.getElementById('capOv').style.display!=='block')capWild=null})} // go93 地图靠近野宠它主动打,不点它也打
+  if(w.d<=80&&token&&token!=='demo'&&!capWild&&!encOpen&&!panelKind&&!wildAggroBusy93&&Date.now()>=goPenaltyUntil&&Date.now()-(wildAggroAt93[w.id]||0)>6000&&!window._realAskPending123){wildAggroAt93[w.id]=Date.now();if(Object.keys(wildAggroAt93).length>2000)for(let _k120 in wildAggroAt93)if(Date.now()-wildAggroAt93[_k120]>6000)delete wildAggroAt93[_k120];wildAggroBusy93=true;_mapAggro139=true;let _w93=w;capWild=_w93;capFetch('aggro').then(j=>{wildAggroBusy93=false;_mapAggro139=false;let _panel139=document.getElementById('capOv').style.display==='block';if(capWild===_w93&&!_panel139)capWild=null;if(_panel139)return;if(j&&j.error==='wild_gone'){wildMarkGone99(_w93.id,j.leftSec);msg(wildGoneTxt99(j.leftSec))}else if(j&&j.error==='wild_busy'){msg(wildBusyTxt99())}else if(j&&j.ok&&j.aggro){msg('⚔️ 野生'+(PET_NAME[_w93.k]||'灵宠')+'主动攻击你 -'+j.counter+'血（你血 '+Math.round(j.playerHp)+'/'+Math.round(j.playerHpMax)+'）点它抓捕或走开');if(navigator.vibrate)navigator.vibrate(70);if(j.fledByHp){setPenalty(j.penaltyLeftSec||300);wildTaken[_w93.id]=Date.now();localStorage.goWildTaken=JSON.stringify(wildTaken)}}}).catch(()=>{wildAggroBusy93=false;_mapAggro139=false;if(capWild===_w93&&document.getElementById('capOv').style.display!=='block')capWild=null})} // go93 地图靠近野宠它主动打,不点它也打
   if(w.d<=120&&hasSword()&&!wildSeen.has(w.id)){if(wildSeen.size>2000)wildSeen.clear();wildSeen.add(w.id);msg('🗡️ 本命法宝提示：🐾 发现野生'+(PET_NAME[w.k]||'灵宠')+' Lv'+w.lv+'（'+WILD_QNAME[w.q]+' · '+(w.popName||'')+'）！靠近80米内点它抓捕');if(navigator.vibrate)navigator.vibrate([60,40,60])}}
  // global players (real GPS presence, ~50m snapped, worldwide / 2min); offscreen shown at screen edge pointing their way
  let edgeN=0;
@@ -1066,6 +1073,7 @@ function pSec(title,html){return html?'<h4>'+title+'</h4><div class="pgrid">'+ht
 function bagHtml(sv){
  let h='<div class="pgrid"><div class="prow"><span>金元</span><b>'+pFmt(sv.gold)+'</b></div><div class="prow"><span>仙玉</span><b>'+pFmt(sv.xianyu)+'</b></div>'
   +(sv.usd?'<div class="prow"><span>游戏美元</span><b>'+pFmt(sv.usd)+'</b></div>':'')
+  +(+sv.pouch>0?'<div class="prow"><span>小型储物袋</span><b>'+pFmt(sv.pouch)+'</b></div>':'')
   +'<div class="prow"><span>储物戒</span><b>'+pFmt(sv.rings)+'</b></div><div class="prow"><span>灵宠蛋</span><b>'+pFmt(sv.petEggs)+'</b></div><div class="prow"><span>脉络残页</span><b>'+pFmt(sv.maiPages)+'</b></div></div>';
  h+=pSec('⛏️ 矿石灵石',pRows(sv.ores,P_ORE,{iron:'iron',copper:'copper',sp1:'sp1'}));
  h+=pSec('🌿 药草材料',pRows(sv.mats,P_MAT,{h_agi:'h_agi',h_str:'h_str',h_def:'h_def',h_vit:'h_vit',h_int:'h_int'}));
@@ -1075,7 +1083,7 @@ function bagHtml(sv){
  h+=pSec('💊 疗伤药',pRows(sv.meds,P_MED));
  // 丹药 inv 键形 attr_grade
  let dan={};if(sv.inv)for(let k of Object.keys(sv.inv)){let m=/^([a-z]+)_(\d)$/.exec(k);let nm=m?(['','下品','中品','上品','丹纹','完美'][+m[2]]||'')+(P_ATTR[m[1]]||m[1])+'丹':k;if(+sv.inv[k]>0)dan[nm]=(dan[nm]||0)+(+sv.inv[k])}
- h+=pSec('🧪 丹药',pRows(dan,null));
+ h+=pSec('🧪 丹药',pRows(dan,null)+pRows(sv.dan,{bigu:'辟谷丸',qili:'气力丸'}));
  h+=pSec('⚗️ 药水菜肴',pRows(sv.elixirs,null)+pRows(sv.dishes,null));
  h+=pSec('📜 残页书册',pRows(sv.pages,null)+pRows(sv.expBooks,null)+pRows(sv.skillPages,null)+pRows(sv.skillBooks,null));
  h+=pSec('🌀 气息',pRows(sv.qiItems,{ning:'凝气',fa:'法则之力'}));
@@ -1097,7 +1105,7 @@ function taskHtml(sv){
  rows.push([encN>=3?'✅':'⬜','奇遇（跑图移动触发）','今日 '+encN+'/3'+(sv.encPending?' · 有奇遇待处理，移动/回文字版处理':' · 在地图移动触发')]);
  let dreamDone=sv.dreamDay===today;
  rows.push([dreamDone?'✅':'⬜','入梦（一天一次）',dreamDone?'今日已入梦':sv.dreamPending?'有梦待入，回文字版入梦':'今日还没触发，离线/出关后触发一次']);
- let mail=Array.isArray(sv.mail)?sv.mail:[];let un=mail.filter(m=>m&&!m.claimed&&(m.items||m.reward||m.gold||m.xianyu)).length;let unread=mail.filter(m=>m&&!m.read&&!m.claimed).length;
+ let mail=Array.isArray(sv.mail)?sv.mail:[];let _has135=o=>o&&typeof o==='object'&&Object.values(o).some(v=>+v>0);let un=mail.filter(m=>m&&!m.claimed&&(_has135(m.items)||_has135(m.reward)||_has135(m.gains)||_has135(m.lifeTools)||+m.gold>0||+m.xianyu>0||+m.stamina>0||+m.xp>0||+m.pouch>0)).length;let unread=mail.filter(m=>m&&!m.read&&!m.claimed).length;
  rows.push([un?'🎁':'✅','邮箱',un?'有 '+un+' 封领奖邮件未领，回文字版邮箱领':'无待领奖邮件'+(unread?'（未读 '+unread+' 封）':'')]);
  if(sv.afk)rows.push(['🧘','闭关中',(sv.afk.fenshen||sv.afk.type==='fenshen')?'元神出窍中，本体闭关；收回须回灵脉重合':'闭关中，出关回文字版结算']);
  else rows.push(['⬜','闭关','未闭关']);
@@ -1143,7 +1151,7 @@ const PET_Q90=['普通','优秀','稀有','卓越','史诗','传说','仙','神'
 function goPetBig92(src,name){let d=document.getElementById('goPetBig92');if(!d){d=document.createElement('div');d.id='goPetBig92';d.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;box-sizing:border-box';d.onclick=()=>d.style.display='none';document.body.appendChild(d)}d.innerHTML='<img src="'+pEsc(src)+'" style="max-width:94vw;max-height:78dvh;border-radius:16px;border:3px solid #d4a24a;object-fit:contain;box-shadow:0 8px 40px #000"><div style="color:#ffe9a8;font-size:20px;font-weight:800">'+pEsc(name)+'</div><div style="color:#ccc;font-size:13px">点任意处关闭</div>';d.style.display='flex'}
 function petHtml90(sv){
  let pets=Array.isArray(sv.pets)?sv.pets.filter(x=>x&&typeof x==='object'):[];
- let out=(Array.isArray(sv.pet)?sv.pet:(sv.pet!=null?[sv.pet]:[])).map(x=>+x);
+ let out=[...new Set((Array.isArray(sv.pet)?sv.pet:(sv.pet!=null?[sv.pet]:[])).map(x=>+x).filter(x=>isFinite(x)))];
  let h='<div class="phint">点「出战/撤下」切换上场，最多 4 只；出战宠可在地图点「🐾 宠物跑图」自己搜集。当前出战 '+out.length+'/4</div>';
  if(!pets.length)return h+'<div class="prow"><span>暂无宠物</span><b>地图上抓野宠</b></div>';
  h+=pets.map(p=>{
@@ -1162,18 +1170,18 @@ function bindPet90(){
  document.querySelectorAll('[data-pet90]').forEach(btn=>{btn.onclick=()=>{
   if(_petToggleBusy115)return;
   if(!token||token==='demo'){msg('🐾 先登录再切换出战宠物');return}
-  _petToggleBusy115=true;let _gen119=_acctGen118;document.querySelectorAll('[data-pet90]').forEach(b=>{b.disabled=true});btn.textContent='…';
+  _petToggleBusy115=true;_localMut113++;let _gen119=_acctGen118;document.querySelectorAll('[data-pet90]').forEach(b=>{b.disabled=true});btn.textContent='…';
   fetchT108(API+'/api/progress/go_pet_toggle',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({id:+btn.dataset.pet90})})
    .then(r=>r.json()).then(j=>{if(_gen119!==_acctGen118)return;_petToggleBusy115=false;
     if(j&&j.ok){if(mySaveFull)mySaveFull.pet=j.pet;msg('🐾 '+(j.out?'已出战':'已撤下')+'，当前出战 '+(j.pet||[]).length+'/4');renderPanel();loadSaveInv()}
     else{msg('🐾 '+(j&&j.error==='pet_full'?'出战已满 4 只，先撤下一只':j&&j.error==='need_tame'?'先学驯兽才能出战普通灵宠':'切换失败，稍后再试'));renderPanel()}
-   }).catch(()=>{if(_gen119!==_acctGen118)return;msg('🐾 网络慢，正在核对出战状态，别急着再点（可能已切换）');let _at128=mySaveAt,_t128=Date.now();loadSaveInv();renderPanel();document.querySelectorAll('[data-pet90]').forEach(b=>{b.disabled=true});let _iv128=setInterval(()=>{if(_gen119!==_acctGen118||mySaveAt>_at128||Date.now()-_t128>6000){clearInterval(_iv128);if(_gen119===_acctGen118){_petToggleBusy115=false;renderPanel()}}},500)});
+   }).catch(()=>{if(_gen119!==_acctGen118)return;msg('🐾 网络慢，正在核对出战状态，别急着再点（可能已切换）');let _okSeq136=_loadSaveOkSeq136,_t128=Date.now();loadSaveInv();renderPanel();document.querySelectorAll('[data-pet90]').forEach(b=>{b.disabled=true});let _retryAt138=0;let _iv128=setInterval(()=>{if(_gen119!==_acctGen118){clearInterval(_iv128);return}if(_loadSaveOkSeq136>_okSeq136){clearInterval(_iv128);_petToggleBusy115=false;renderPanel();return}let _el138=Date.now()-_t128;if(_el138>30000){clearInterval(_iv128);_petToggleBusy115=false;msg('🐾 出战状态还没核对上，先看宠物页当前状态再决定点不点，别连点');renderPanel();return}if(_el138>6000&&Date.now()-_retryAt138>6000){_retryAt138=Date.now();loadSaveInv()}},500)});
  }});
 }
 let textFrame=null,textFrameKind=null,textFrameTimer=null,textFrameWatch=null,textPanelFallback=false,textFrameSaveAt=0,textFrameReady118=false;
 function panelLoadingHtml(kind,note){return '<div class="panelLoading"><div>'+(kind==='bag'?'🎒 打开背包中…':'🧍 打开属性面板中…')+'</div><div class="sub">'+(note||'正在打开和文字版一样的面板')+'</div><button id="panelLoadClose" type="button">关闭</button></div>'}
 function bindPanelLoadingClose(){let c=document.getElementById('panelLoadClose');if(c)c.onclick=closePanel}
-function fallbackNativePanel(kind,why){
+function fallbackNativePanel(kind,why){clearInterval(textFrameWatch);textFrameWatch=null;
  if(panelKind!==kind||textPanelFallback)return;textPanelFallback=true;
  let panel=document.getElementById('goPanel'),b=document.getElementById('goPanelBody');
  panel.classList.remove('textPanel');b.classList.remove('textBody');
@@ -1183,29 +1191,29 @@ function fallbackNativePanel(kind,why){
  else{b.innerHTML=panelLoadingHtml(kind,'正在读真存档…');bindPanelLoadingClose();if(token&&token!=='demo')loadSaveInv()}
  if(_f){_f.style.display='none';b.appendChild(_f)}
 }
-function showTextPanel(kind){
+function showTextPanel(kind){clearInterval(textFrameWatch);textFrameWatch=null;
  let b=document.getElementById('goPanelBody');
  document.getElementById('goPanel').classList.add('textPanel');b.classList.add('textBody');
  // go101 iframe常驻复用: 上次回退不删iframe(可能已加载好),重开直接复用免整页重载panel.html
  let _wasFb118=textPanelFallback;textPanelFallback=false;
- if(textFrame){for(let _ch127 of Array.from(b.childNodes))if(_ch127!==textFrame)_ch127.remove()}
+ if(textFrame){if(textFrame.parentNode!==b)b.appendChild(textFrame);for(let _ch127 of Array.from(b.childNodes))if(_ch127!==textFrame)_ch127.remove()}
  if(!textFrame){
   b.innerHTML=panelLoadingHtml(kind);bindPanelLoadingClose();
   textFrame=document.createElement('iframe');textFrame.title=kind==='bag'?'背包':'属性面板';
-  textFrame.src='/panel.html?goPanel=1&v=go92panel&_r='+Date.now();textFrame.style.display='none';b.appendChild(textFrame);
- }else if(_wasFb118&&!textFrameReady118){textFrame.src='/panel.html?goPanel=1&v=go92panel&_r='+Date.now();let d=document.createElement('div');d.innerHTML=panelLoadingHtml(kind);b.insertBefore(d.firstChild,textFrame);bindPanelLoadingClose(); // go118 iframe首次加载失败后重开重设src,不再每开等7秒回退到刷新
+  window._frameNav137=true;textFrame.onload=()=>{window._frameNav137=false};textFrame.src='/panel.html?goPanel=1&v=go92panel&_r='+Date.now();textFrame.style.display='none';b.appendChild(textFrame);
+ }else if(_wasFb118&&!textFrameReady118){window._frameNav137=true;if(textFrame)textFrame.onload=()=>{window._frameNav137=false};textFrame.src='/panel.html?goPanel=1&v=go92panel&_r='+Date.now();let d=document.createElement('div');d.innerHTML=panelLoadingHtml(kind);b.insertBefore(d.firstChild,textFrame);bindPanelLoadingClose(); // go118 iframe首次加载失败后重开重设src,不再每开等7秒回退到刷新
  }else if(textFrame.style.display==='none'&&!b.querySelector('.panelLoading')){
   let d=document.createElement('div');d.innerHTML=panelLoadingHtml(kind);b.insertBefore(d.firstChild,textFrame);bindPanelLoadingClose();
  }
  let tries=0;clearInterval(textFrameTimer);
  textFrameTimer=setInterval(()=>{
   tries++;let w=null;try{w=textFrame&&textFrame.contentWindow}catch(e){}
-  let hasFns=false,sName='';try{hasFns=!!(w&&w.sheetBag&&w.sheetChar);sName=(w&&w.S&&w.S.name)||''}catch(e){}
-  if(hasFns&&mySaveFull&&mySaveFull.name&&mySaveAt>textFrameSaveAt){
+  let hasFns=false;try{hasFns=!!(w&&w.sheetBag&&w.sheetChar)&&!window._frameNav137}catch(e){}
+  if(hasFns&&mySaveFull&&mySaveAt>textFrameSaveAt){
    try{if(w.__mhxyApplyServerSave1973&&Date.now()-(window._applyFail122||0)>5000){if(w.__mhxyApplyServerSave1973(JSON.stringify(mySaveFull)))textFrameSaveAt=mySaveAt;else window._applyFail122=Date.now()}}catch(e){window._applyFail122=Date.now()}
-   try{sName=(w.S&&w.S.name)||''}catch(e){}
   }
-  let ready=!!(hasFns&&sName&&mySaveFull&&mySaveFull.name&&sName===mySaveFull.name); // go119 iframe里旧号存档不算就绪,等新号存档应用进去
+  // go136 就绪只认存档应用成功且时间戳对上:空名可就绪,同名旧号不误判
+  let ready=!!(hasFns&&mySaveFull&&mySaveAt>0&&textFrameSaveAt===mySaveAt);
   if(ready){textFrameReady118=true;
    clearInterval(textFrameTimer);
    try{
@@ -1218,7 +1226,7 @@ function showTextPanel(kind){
     if(!m0||!m0.classList.contains('on'))throw new Error('sheet not opened');
     textFrameKind=kind;
     clearInterval(textFrameWatch);let seenOn=true;
-    textFrameWatch=setInterval(()=>{try{let m=textFrame.contentWindow.document.getElementById('mask');let on=!!(m&&m.classList.contains('on'));if(on)seenOn=true;else if(seenOn){clearInterval(textFrameWatch);closePanel()}}catch(e){}},400);
+    textFrameWatch=setInterval(()=>{try{let _w134=textFrame.contentWindow,m=_w134.document.getElementById('mask');let on=!!(m&&m.classList.contains('on'));if(on){seenOn=true;if(mySaveFull&&mySaveAt>textFrameSaveAt&&_w134.__mhxyApplyServerSave1973&&Date.now()-(window._applyFail122||0)>5000){if(_w134.__mhxyApplyServerSave1973(JSON.stringify(mySaveFull))){textFrameSaveAt=mySaveAt}else window._applyFail122=Date.now()}}else if(seenOn){clearInterval(textFrameWatch);textFrameWatch=null;closePanel()}}catch(e){window._applyFail122=Date.now()}},400);
    }catch(e){fallbackNativePanel(kind,'文字版面板打开失败，先显示真存档背包')}
   }else if(tries===28){
    fallbackNativePanel(kind,'文字版面板加载慢，先显示真存档；文字版好了会自动换回原面板');
@@ -1238,8 +1246,8 @@ function renderPanel(){if(!panelKind)return;let t={bag:'🎒 背包',task:'📋 
  clearInterval(textFrameWatch); // go94 切任务/宠物先清文字版mask监视，防旧watch误关新面板
  clearInterval(textFrameTimer); // go101 切任务/宠物不删iframe,下面innerHTML后隐藏挂回,切回背包/属性免重载
  if(!mySaveFull){textFrameReady118=false;textFrameSaveAt=0;b.innerHTML='<div class="phint">'+(token?'读真存档中…':'未登录：先回文字版登录，进号后这里读真存档')+'</div>';if(textFrame){textFrame.style.display='none';b.appendChild(textFrame)}return}
- textFrameReady118=false;textFrameSaveAt=0;b.innerHTML=panelKind==='pet'?petHtml90(mySaveFull):taskHtml(mySaveFull);if(textFrame){textFrame.style.display='none';b.appendChild(textFrame)}if(panelKind==='pet')bindPet90()}
-function updTopBar(){let sv=mySaveFull||{};let a=sv.attrs||{};let peak=Math.max(Math.floor(+sv.vitPeak||0),(a.str|0)+(a.def|0)+(a.vit|0));let hpMax=Math.max(1,peak*5);let hp=sv.hpCur!=null?Math.max(0,Math.min(hpMax,Math.floor(sv.hpCur))):hpMax;let mana=Math.max(0,Math.floor(+sv.mana||0));let manaMax=(sv.realm|0)>=10?Math.max(1,Math.floor(+sv.xianCap||mana||1)):Math.max(1,Math.floor(((a.int|0)*3+(a.vit|0)*5+(a.str|0)+(a.def|0)*2+(a.agi|0)*4)*(sv.manaMult||1)));let fmt=n=>n>=10000?(Math.floor(n/100)/10)+'k':''+n;document.getElementById('topName').textContent='逍遥修仙 · '+(sv.name||myName||'我')+' Lv.'+(myTotalLv||'');let hb=document.querySelector('#topHp i'),ht=document.querySelector('#topHp span'),mb=document.querySelector('#topMp i'),mt=document.querySelector('#topMp span');if(hb)hb.style.width=Math.max(0,Math.min(100,hp/hpMax*100))+'%';if(ht)ht.textContent='生命 '+fmt(hp)+'/'+fmt(hpMax);if(mb)mb.style.width=Math.max(0,Math.min(100,mana/manaMax*100))+'%';if(mt)mt.textContent=((sv.realm|0)>=10?'仙力 ':'法力 ')+fmt(mana)+'/'+fmt(manaMax)}
+ textFrameReady118=false;textFrameSaveAt=0;let _st135=(b.dataset.kind135===panelKind)?b.scrollTop:0;b.innerHTML=panelKind==='pet'?petHtml90(mySaveFull):taskHtml(mySaveFull);b.dataset.kind135=panelKind;if(_st135)b.scrollTop=_st135;if(textFrame){textFrame.style.display='none';b.appendChild(textFrame)}if(panelKind==='pet')bindPet90()}
+function updTopBar(){let sv=mySaveFull||{};let a=sv.attrs||{};let _fin137=(v,d)=>{let n=+v;return isFinite(n)?n:d};let peak=Math.max(Math.floor(Math.max(0,_fin137(sv.vitPeak,0))),(a.str|0)+(a.def|0)+(a.vit|0));let hpMax=Math.max(1,peak*5);let hp=sv.hpCur!=null?Math.max(0,Math.min(hpMax,Math.floor(_fin137(sv.hpCur,hpMax)))):hpMax;let mana=Math.max(0,Math.floor(_fin137(sv.mana,0)));let _mm137=_fin137(sv.manaMult,1);if(!(_mm137>0))_mm137=1;let manaMax=(sv.realm|0)>=10?Math.max(1,Math.floor(Math.max(0,_fin137(sv.xianCap,0))||mana||1)):Math.max(1,Math.floor(((a.int|0)*3+(a.vit|0)*5+(a.str|0)+(a.def|0)*2+(a.agi|0)*4)*_mm137));let fmt=n=>n>=10000?(Math.floor(n/100)/10)+'k':''+n;document.getElementById('topName').textContent='逍遥修仙 · '+(sv.name||myName||'我')+' Lv.'+(myTotalLv||'');let hb=document.querySelector('#topHp i'),ht=document.querySelector('#topHp span'),mb=document.querySelector('#topMp i'),mt=document.querySelector('#topMp span');if(hb)hb.style.width=Math.max(0,Math.min(100,hp/hpMax*100))+'%';if(ht)ht.textContent='生命 '+fmt(hp)+'/'+fmt(hpMax);if(mb)mb.style.width=Math.max(0,Math.min(100,mana/manaMax*100))+'%';if(mt)mt.textContent=((sv.realm|0)>=10?'仙力 ':'法力 ')+fmt(mana)+'/'+fmt(manaMax)}
 function openPanel(kind){updTopBar();if(panelKind===kind){closePanel();return}panelKind=kind;
  document.getElementById('goPanel').classList.add('on');document.body.classList.add('panelOpen');
  ['bag','task','attr'].forEach(k=>document.getElementById(k+'Btn').classList.toggle('on',k===kind));document.getElementById('petPageBtn').classList.toggle('on',kind==='pet');
