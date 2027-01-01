@@ -13,20 +13,20 @@
 <link rel="preload" as="script" fetchpriority="high" href="i18n.js?h=3be1c37d61">
 <link rel="preload" as="script" fetchpriority="high" href="core.js?h=6232e68d9f">
 <link rel="preload" as="script" fetchpriority="high" href="main.js?h=0292d0a5ec">
-<link rel="preload" as="script" fetchpriority="high" href="tail.js?h=19710a4591">
+<link rel="preload" as="script" fetchpriority="high" href="tail.js?h=fbf0c1db9d">
 <script>(function(){try{var nl=(navigator.language||'zh').toLowerCase();var auto=nl.indexOf('zh')===0?'zh':(nl.indexOf('ja')===0?'ja':(nl.indexOf('ko')===0?'ko':(nl.indexOf('es')===0?'es':'en')));var host=String(window.__MHXY_ENTRY_HOST__||location.hostname||'').toLowerCase();var entry=(new URLSearchParams(location.search).get('portal')==='y8')?'en':((host==='xyxx.feyelo.com'||host==='129.203.162.50'||/^xy[2-5]\.feyelo\.com$/.test(host))?'zh':null);var lang=localStorage.getItem('mhxy_lang')||entry||auto;if(['zh','en','ja','jaw','ko','kow','es'].indexOf(lang)<0)lang=entry||auto;var file={en:'i18n-dict.js?h=338e90087c',ja:'i18n-dict-ja.js?h=5adedd8598',jaw:'i18n-dict-jaw.js?h=0c8cdb7f45',ko:'i18n-dict-ko.js?h=1159e75e7e',kow:'i18n-dict-kow.js?h=1f34cb7315',es:'i18n-dict-es.js?h=d02c02d119'}[lang];if(file){var l=document.createElement('link');l.rel='preload';l.as='script';l.fetchPriority='high';l.href=file;document.head.appendChild(l);}}catch(e){}})();</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?h=8419b156c2">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?h=b241fcde35">
 <link rel="manifest" href="manifest.webmanifest?h=efb6df8c16">
 <script>
-window.__APP_VER = 2099;
+window.__APP_VER = 2100;
 window.__bootT0 = Date.now(); window.__bootLast = Date.now(); window.__bootStepTxt = ''; window.__bootErrs = [];
 try { window.addEventListener('error', function(e){ try { if (window.__bootErrs.length < 5) window.__bootErrs.push(e && e.message ? String(e.message).slice(0,160) + ' @' + String(e.filename || '').split('/').pop() + ':' + (e.lineno || 0) : 'res:' + String((e && e.target && (e.target.tagName + ':' + String(e.target.src || e.target.href || '').split('/').pop())) || 'unknown')); } catch(_){} }, true); } catch(_){}
-try{ if('serviceWorker' in navigator && /(^|\.)feyelo\.com$/.test(location.hostname)) navigator.serviceWorker.register('sw.js?v=2099',{updateViaCache:'none'}).catch(function(){}); }catch(_){} // v1990 刷新快: 不再每次强制update拉sw.js抢带宽
+try{ if('serviceWorker' in navigator && /(^|\.)feyelo\.com$/.test(location.hostname)) navigator.serviceWorker.register('sw.js?v=2100',{updateViaCache:'none'}).catch(function(){}); }catch(_){} // v1990 刷新快: 不再每次强制update拉sw.js抢带宽
 /* v2004 Ye令: 网页不许自己刷新。删版本自检自动整页重载(原: 加载8秒后发现新版就清缓存location.replace, 做数量时被打断)。新版下次手动刷新/重开时由SW后台更新带入。 */
 </script>
 <title>逍遥修仙 · 文字修仙</title>
-<meta name="description" content="《逍遥修仙》魔法与剑的奇幻养成文字游戏：放置穿越修仙、自创功法、规则自由交易，玩家参与打造自己的刀剑魔法世界与修仙世界。免费畅玩，浏览器打开就能玩。">
+<meta name="description" content="《逍遥修仙》魔法与剑的奇幻养成文字游戏：放置穿越修仙、自创功法、规则自由交易，玩家参与打造自己的刀剑魔法世界与修仙世界大乱斗！免费畅玩，浏览器打开就能玩。">
 <link rel="canonical" href="https://game.feyelo.com/">
 <style>
 :root{
@@ -350,7 +350,7 @@ body.combating nav#actions:not(.main) .act .s{font-size:10px}
 
   <!-- aired OG tags -->
   <meta property="og:title" content="逍遥修仙 · 文字修仙" />
-  <meta property="og:description" content="放置穿越修仙、自创功法、规则自由交易，玩家参与打造自己的刀剑魔法世界与修仙世界。免费畅玩。" />
+  <meta property="og:description" content="放置穿越修仙、自创功法、规则自由交易，玩家参与打造自己的刀剑魔法世界与修仙世界大乱斗！免费畅玩。" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://game.feyelo.com/icon-512.png" />
   <meta property="og:image:width" content="1200" />
@@ -382,7 +382,7 @@ body.combating nav#actions:not(.main) .act .s{font-size:10px}
   lh+='</div>';
   var g=document.createElement('div');g.id='loginGate';g.setAttribute('data-boot','1');
   g.style.cssText='position:fixed;inset:0;z-index:100001;background:#0f0f1a;display:flex;align-items:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:20px;box-sizing:border-box';
-  var gt=y8?['Xiaoyao Immortal','A fantasy text game of magic and swords, grown over a lifetime','Idle. Reborn into a world of swords and sorcery. Forge your own spells. Trade freely by your own rules. Build a realm of your own','Players can help build their own world of swords, magic and cultivation']:['逍遥修仙','魔法与剑的奇幻养成文字游戏','放置.穿越修仙 自创功法.规则自由交易.打造你自己的修仙世界','玩家可以参与打造自己的刀剑魔法世界与修仙世界'];
+  var gt=y8?['Xiaoyao Immortal','A fantasy text game of magic and swords, grown over a lifetime','Idle. Reborn into a world of swords and sorcery. Forge your own spells. Trade freely by your own rules. Build a realm of your own','Players can help build their own world of swords, magic and cultivation — a grand melee!']:['逍遥修仙','魔法与剑的奇幻养成文字游戏','放置.穿越修仙 自创功法.规则自由交易.打造你自己的修仙世界','玩家可以参与打造自己的刀剑魔法世界与修仙世界大乱斗！'];
   g.innerHTML='<div style="width:100%;max-width:340px;text-align:center;margin:auto;flex-shrink:0">'
    +'<div style="font-size:42px;margin-bottom:8px">🌙</div>'
    +'<h2 style="color:#e8c468;margin:0 0 6px;font-size:22px">'+gt[0]+'</h2>'
@@ -412,7 +412,7 @@ body.combating nav#actions:not(.main) .act .s{font-size:10px}
 <div id="meritLine" style="display:none;margin:2px 10px 4px;padding:5px 10px;border-radius:6px;background:rgba(200,80,80,.13);color:#ffb3b3;font-size:12px;text-align:center"></div>
 <header>
   <div class="top">
-    <h1 id="title">逍遥修仙 <a href="novel.html" style="text-decoration:none"><small style="font-size:10px;color:#666">v2099</small></a><span id="skyTitle" style="display:none;font-size:11px;font-weight:normal;color:#a9c3ff;margin-left:6px"></span><span id="qiTitle" style="font-size:11px;font-weight:normal;color:#9fd8a9;margin-left:6px"><span style="position:relative;display:inline-block"><span id="qiNum" style="position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-size:9px;line-height:1;font-weight:bold;color:#dfffe3"></span>🌫️ 灵气</span></span></h1>
+    <h1 id="title">逍遥修仙 <a href="novel.html" style="text-decoration:none"><small style="font-size:10px;color:#666">v2100</small></a><span id="skyTitle" style="display:none;font-size:11px;font-weight:normal;color:#a9c3ff;margin-left:6px"></span><span id="qiTitle" style="font-size:11px;font-weight:normal;color:#9fd8a9;margin-left:6px"><span style="position:relative;display:inline-block"><span id="qiNum" style="position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-size:9px;line-height:1;font-weight:bold;color:#dfffe3"></span>🌫️ 灵气</span></span></h1>
     <span class="lvl"><span id="lv">凡人 Lv.1</span></span>
     <button class="icon-btn" id="menuBtn">☰</button>
   </div>
@@ -475,7 +475,7 @@ if(file)document.write('<script src="'+file+'" charset="utf-8"><\/script>');})()
 <!-- ===================== 界面 ===================== -->
 <script src="main.js?h=0292d0a5ec" defer charset="utf-8" onload="window.__bootStep&&window.__bootStep('界面加载中…')" onerror="window.__loadErr=1"></script>
 
-<script src="tail.js?h=19710a4591" defer charset="utf-8" onload="window.__bootStep&&window.__bootStep('正在进入…')" onerror="window.__loadErr=1"></script>
+<script src="tail.js?h=fbf0c1db9d" defer charset="utf-8" onload="window.__bootStep&&window.__bootStep('正在进入…')" onerror="window.__loadErr=1"></script>
 <div id="loadRetry" style="display:none;position:fixed;inset:0;background:rgba(10,10,20,.93);z-index:99998;align-items:center;justify-content:center;flex-direction:column;color:#eee;font-size:16px;padding:24px;text-align:center">
 <div>游戏加载不完整，可能网络波动截断了文件。</div>
 <div id="loadRetryInfo" style="font-size:12px;color:#999;margin-top:8px;max-width:90%;word-break:break-all"></div>
