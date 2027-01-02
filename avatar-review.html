@@ -7,7 +7,7 @@
 var API='https://mhxy-game-api.yexiong262310.workers.dev';
 function tok(){try{return localStorage.getItem('mhxy_token')||''}catch(e){return ''}}
 function fetchT109(u,opt){var c=('AbortController' in window)?new AbortController():null;var t=c?setTimeout(function(){try{c.abort()}catch(e){}},15000):null;var o=Object.assign({},opt||{});if(c)o.signal=c.signal;try{return fetch(u,o).then(function(r){try{var _j138=r.json.bind(r);r.json=function(){return _j138().then(function(v){clearTimeout(t);return v},function(e){clearTimeout(t);throw e})}}catch(e){}return r},function(e){clearTimeout(t);throw e})}catch(e){clearTimeout(t);return Promise.reject(e)}}
-var _loadSeq109=0;var _reviewing121=false;var _tok123=tok();var _tokDirty124=false;
+var _loadSeq109=0;var _reviewing121=false;var _revOp181={};var _tok123=tok();var _tokDirty124=false;
 function _onTok124(){if(tok()!==_tok123){_tok123=tok();document.getElementById('list').innerHTML='';document.getElementById('msg').textContent='正在确认资格…';if(_reviewing121)_tokDirty124=true;else load()}}
 window.addEventListener('storage',_onTok124);
 window.addEventListener('pageshow',function(e){_onTok124();if(e&&e.persisted&&!_reviewing121)load()});document.addEventListener('visibilitychange',function(){if(!document.hidden&&!_reviewing121)load()});
@@ -41,9 +41,9 @@ function review(id,approve,b1,b2){
   if(!confirm(approve?'确认通过这张头像？通过后进全服图库。':'确认驳回这张头像？驳回后不可翻案。'))return;
   if(tok()!==_rt124){document.getElementById('list').innerHTML='';load();return}
   _reviewing121=true;b1.disabled=b2.disabled=true;
-  fetchT109(API+'/api/avatar/review',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+_rt124},body:JSON.stringify({id:id,approve:approve})})
+  fetchT109(API+'/api/avatar/review',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+_rt124},body:JSON.stringify({id:id,approve:approve,opId:(_revOp181[id+':'+approve]||(_revOp181[id+':'+approve]='av'+Date.now().toString(36)+Math.random().toString(36).slice(2,10)))})})
   .then(function(r){return r.json()}).then(function(j){_reviewing121=false;if(_tokDirty124){_tokDirty124=false;load();return}
-    if(j&&j.ok){load()}else if(j&&j.error==='already_reviewed'||j&&j.error==='conflict'){document.getElementById('msg').textContent='这张可能已审过，正在刷新列表以列表为准…';load()}else{document.querySelectorAll('#list button').forEach(function(b){b.disabled=false});document.getElementById('msg').textContent='审核失败：'+((j&&j.error)||'未知错误')}
+    if(j&&j.ok){delete _revOp181[id+':'+approve];load()}else if(j&&j.error==='already_reviewed'||j&&j.error==='conflict'){document.getElementById('msg').textContent='这张可能已审过，正在刷新列表以列表为准…';load()}else{document.querySelectorAll('#list button').forEach(function(b){b.disabled=false});document.getElementById('msg').textContent='审核失败：'+((j&&j.error)||'未知错误')}
   }).catch(function(){_reviewing121=false;_tokDirty124=false;document.getElementById('msg').textContent='网络错误，可能已审核，正在刷新列表以列表为准…';load();});
 }
 load();
