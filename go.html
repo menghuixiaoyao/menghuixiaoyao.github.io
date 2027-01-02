@@ -577,11 +577,11 @@ function pollClaims(){if(!token||claimsBusy||document.hidden)return;if(Date.now(
   if(ch||wch)updInv()}).catch(()=>{if(_gen120!==_acctGen118)return;claimsBusy=false})} // go99 wildIds=视野野宠+本地已隐藏(问服务端是否已释放)上限2000;按wildTaken剩余秒对齐本地30分钟隐藏到期,服务端没报=已释放删本地(20秒内新标记/抓捕中不删防竞态误清),curWilds立即过滤不等下一帧;go95 taken口径不变
 setInterval(pollClaims,5000);setTimeout(pollClaims,800);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollClaims()});window.addEventListener('focus',pollClaims);
 function goRewardTxt127(j){if(!j)return '';let t=j.xpGain>0?'经验+'+j.xpGain:(j.manaGain>0?(j.realm>=10?'仙力':'法力')+'+'+j.manaGain:'');if(t&&mySaveFull){if(j.xp!=null)mySaveFull.xp=j.xp;if(j.mana!=null)mySaveFull.mana=j.mana;updTopBar()}return t?' · '+t:''} // go127
-async function collect(n,byPet,bySpirit,_retry,_snap117){let _gen119=_acctGen118;let _actor=byPet?'pet':bySpirit?'spirit':'user';if(countries&&n.lat!=null&&!countryAt(n.lat,n.lon)){if(byPet)petTargetId=null;if(bySpirit)spiritTargetId=null;msg('🌊 海上不刷矿和草，这个点在海里采不了');return}
- if(!byPet&&!bySpirit&&n.d>grabRange()){msg(`✋ 还差 ${Math.ceil(n.d-grabRange())} 米，你${myTotalLv||1}级只能抓取身边${grabRange()}米内的物资，靠近再采`);return}
- if(byPet&&Math.hypot(n.x-petX,n.y-petY)>80){petTargetId=null;return}
- if(byPet&&(Math.hypot(petX-px,petY-py)>senseRadius()+1||Math.hypot(n.x-px,n.y-py)>senseRadius())){clampPetToSense();petTargetId=null;msg('🐾 宠物不能超出主人神识范围，已拉回神识圈内');return}
- if(bySpirit&&Math.hypot(n.x-spiritX,n.y-spiritY)>80){spiritTargetId=null;return}
+async function collect(n,byPet,bySpirit,_retry,_snap117){let _gen119=_acctGen118;let _actor=byPet?'pet':bySpirit?'spirit':'user';let _pendSnap169=_collectRetry117[_actor];let _isRetry169=!!_snap117||!!(_pendSnap169&&_pendSnap169.nodeId===n.id&&(_pendSnap169.ep==null||_pendSnap169.ep===n.ep));if(!_isRetry169&&countries&&n.lat!=null&&!countryAt(n.lat,n.lon)){if(byPet)petTargetId=null;if(bySpirit)spiritTargetId=null;msg('🌊 海上不刷矿和草，这个点在海里采不了');return}
+ if(!_isRetry169&&!byPet&&!bySpirit&&n.d>grabRange()){msg(`✋ 还差 ${Math.ceil(n.d-grabRange())} 米，你${myTotalLv||1}级只能抓取身边${grabRange()}米内的物资，靠近再采`);return}
+ if(!_isRetry169&&byPet&&Math.hypot(n.x-petX,n.y-petY)>80){petTargetId=null;return}
+ if(!_isRetry169&&byPet&&(Math.hypot(petX-px,petY-py)>senseRadius()+1||Math.hypot(n.x-px,n.y-py)>senseRadius())){clampPetToSense();petTargetId=null;msg('🐾 宠物不能超出主人神识范围，已拉回神识圈内');return}
+ if(!_isRetry169&&bySpirit&&Math.hypot(n.x-spiritX,n.y-spiritY)>80){spiritTargetId=null;return}
  if(!_snap117&&collecting[_actor]&&Date.now()-collecting[_actor]<40000){if(_actor==='user')msg('采集落账中，等一下再点');return} // go118 conflict重试带快照绕守卫,原先被下一次采集占位吞掉丢米数
  let _pend137=_collectRetry117[_actor];if(!_snap117&&_pend137&&_pend137.ep!=null&&_pend137.ep<goEpoch()){pendingRealM+=_pend137.rm||0;pendingVirtM+=_pend137.vm||0;savePending();delete _collectRetry117[_actor];_collectRetrySave132();_pend137=null}if(!_snap117&&_pend137&&(!_pend137.at||Date.now()-_pend137.at<=540000)&&(_pend137.nodeId!==n.id||(_pend137.ep!=null&&_pend137.ep!==n.ep))){if(_actor==='user')msg('上一采集还没定案，等它落账或过9分钟再采别的点');return}
  if(!token){msg('未登录：先点「文字版」登录，再回来采');return}
