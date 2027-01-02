@@ -18,8 +18,8 @@ function load(){
   var _seq109=++_loadSeq109;
   var _lt123=tok();_tok123=_lt123;document.querySelectorAll('#list button').forEach(function(b){b.disabled=true});fetchT109(API+'/api/avatar/pending',{headers:{Authorization:'Bearer '+_lt123}}).then(function(r){return r.json()}).then(function(j){if(_seq109!==_loadSeq109||tok()!==_lt123||_reviewing121)return;
     var box=document.getElementById('list');
-    if(!j||!j.ok){document.querySelectorAll('#list button').forEach(function(b){b.disabled=false});document.getElementById('msg').textContent='拉不到待审列表：'+((j&&j.error)||'未知错误')+'（非 GM 账号会报 gm_denied）';return}
-    if(!Array.isArray(j.list)){document.querySelectorAll('#list button').forEach(function(b){b.disabled=false});document.getElementById('msg').textContent='待审列表数据异常（list 缺失），稍后刷新';return}
+    if(!j||!j.ok){document.getElementById('msg').textContent='拉不到待审列表（旧列表已冻结，点重新加载）：'+((j&&j.error)||'未知错误')+'（非 GM 账号会报 gm_denied）';return}
+    if(!Array.isArray(j.list)){document.getElementById('msg').textContent='待审列表数据异常（list 缺失，旧列表已冻结），稍后点重新加载';return}
     j.list=j.list.filter(function(it){return it&&typeof it==='object'&&it.id!=null});box.innerHTML='';
     document.getElementById('msg').textContent=j.list.length?('待审 '+(j.total||j.list.length)+' 张'+((j.total||0)>j.list.length?'（先显示 '+j.list.length+' 张，审完刷新）':'')):'暂无待审头像 ✅';
     j.list.forEach(function(it){
@@ -33,7 +33,7 @@ function load(){
       b1.onclick=function(){review(it.id,true,b1,b2)};b2.onclick=function(){review(it.id,false,b1,b2)};
       d.appendChild(b1);d.appendChild(b2);box.appendChild(d);
     });
-  }).catch(function(){if(_seq109===_loadSeq109&&tok()===_lt123){document.getElementById('msg').textContent='网络错误，点重新加载重试。';if(!_reviewing121)document.querySelectorAll('#list button').forEach(function(b){b.disabled=false})}}); // go118 load失败恢复按钮,不再永久disabled只能刷整页
+  }).catch(function(){if(_seq109===_loadSeq109&&tok()===_lt123){document.getElementById('msg').textContent='网络错误（旧列表已冻结），点重新加载重试。'}}); // go176 旧列表按钮保持禁用防凭过期列表误审,重新加载成功后重渲染恢复
 }
 function review(id,approve,b1,b2){
   if(_reviewing121)return;
