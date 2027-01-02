@@ -141,10 +141,11 @@ function addFriend(id){api('/api/uchat/friend/request',{method:'POST',body:JSON.
 function respond(id,ok){api('/api/uchat/friend/respond',{method:'POST',body:JSON.stringify({from:id,accept:ok})})
  .then(function(){toast(ok?'已通过，可以私聊了':'已拒绝');loadState()}).catch(function(e){toast(e.message)})}
 function removeFriend(id){api('/api/uchat/friend/remove',{method:'POST',body:JSON.stringify({peer:id})}).then(loadState)}
+var _sendOp182=null;function _opFor182(key){if(!_sendOp182||_sendOp182.key!==key)_sendOp182={key:key,opId:'uc'+Date.now().toString(36)+Math.random().toString(36).slice(2,10)};return _sendOp182.opId}function _opDone182(key){if(_sendOp182&&_sendOp182.key===key)_sendOp182=null}
 function send(){var inp=document.getElementById('txt'),text=inp.value.trim();if(!text)return;
  var p;
- if(view==='world')p=api('/api/uchat/world/send',{method:'POST',body:JSON.stringify({text:text,source:source})}).then(loadWorld);
- else if(view==='dm'&&dmPeer)p=api('/api/uchat/dm/send',{method:'POST',body:JSON.stringify({to:dmPeer.id,text:text})}).then(function(){loadDm();loadThreads()});
+ if(view==='world'){var _k182='w|'+source+'|'+text;p=api('/api/uchat/world/send',{method:'POST',body:JSON.stringify({text:text,source:source,opId:_opFor182(_k182)})}).then(function(j){_opDone182(_k182);return j}).then(loadWorld)}
+ else if(view==='dm'&&dmPeer){var _k182b='d|'+dmPeer.id+'|'+text;p=api('/api/uchat/dm/send',{method:'POST',body:JSON.stringify({to:dmPeer.id,text:text,opId:_opFor182(_k182b)})}).then(function(j){_opDone182(_k182b);return j}).then(function(){loadDm();loadThreads()})}
  else{toast('先选好友私聊，或切到世界频道');return}
  p.then(function(){inp.value=''}).catch(function(e){toast(e.message==='rate_limited'?'太快了，等几秒':e.message)})}
 renderSrc();
