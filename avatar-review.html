@@ -33,7 +33,7 @@ function load(){
       b1.onclick=function(){review(it.id,true,b1,b2)};b2.onclick=function(){review(it.id,false,b1,b2)};
       d.appendChild(b1);d.appendChild(b2);box.appendChild(d);
     });
-  }).catch(function(){if(_seq109===_loadSeq109&&tok()===_lt123){document.getElementById('msg').textContent='网络错误（旧列表已冻结），点重新加载重试。'}}); // go177 旧列表按钮保持禁用防凭过期列表误审,重新加载成功后重渲染恢复
+  }).catch(function(){if(_seq109===_loadSeq109&&tok()===_lt123){document.getElementById('msg').textContent='网络错误（旧列表已冻结），点重新加载重试。'}}); // go178 旧列表按钮保持禁用防凭过期列表误审,重新加载成功后重渲染恢复
 }
 function review(id,approve,b1,b2){
   if(_reviewing121)return;
