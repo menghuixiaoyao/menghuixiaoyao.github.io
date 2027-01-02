@@ -21,6 +21,7 @@ function load(){
     if(!j||!j.ok){document.querySelectorAll('#list button').forEach(function(b){b.disabled=false});document.getElementById('msg').textContent='拉不到待审列表：'+((j&&j.error)||'未知错误')+'（非 GM 账号会报 gm_denied）';return}
     if(!Array.isArray(j.list)){document.querySelectorAll('#list button').forEach(function(b){b.disabled=false});document.getElementById('msg').textContent='待审列表数据异常（list 缺失），稍后刷新';return}
     document.getElementById('msg').textContent=j.list.length?('待审 '+(j.total||j.list.length)+' 张'+((j.total||0)>j.list.length?'（先显示 '+j.list.length+' 张，审完刷新）':'')):'暂无待审头像 ✅';
+    j.list=j.list.filter(function(it){return it&&typeof it==='object'&&it.id!=null});
     j.list.forEach(function(it){
       var d=document.createElement('div');d.className='card';
       d.innerHTML='<img alt=""><div style="flex:1"><b></b><br><small></small></div>';
