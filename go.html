@@ -292,23 +292,26 @@ function destXY(){if(!dest)return null;return llToXY(dest.lat,dest.lon)}
 function destDist(){let d=destXY();return d?Math.hypot(d.x-px,d.y-py):null}
 function routeRemain(){if(!routePts||routeState!=='street')return destDist();
  let sum=0,cx=px,cy=py;for(let i=routeIdx;i<routePts.length;i++){sum+=Math.hypot(routePts[i].x-cx,routePts[i].y-cy);cx=routePts[i].x;cy=routePts[i].y}return sum}
+let _routeTry174=0,_routeTimer174=null;
+async function _routeFrom174(u,seq){try{let ctl=new AbortController();let tm=setTimeout(()=>ctl.abort(),10000);
+ let r=await fetch(u,{signal:ctl.signal});clearTimeout(tm);if(seq!==routeSeq||!destWalk)return null;
+ let j=await r.json();if(seq!==routeSeq||!destWalk)return null;
+ let cs=j&&j.routes&&j.routes[0]&&j.routes[0].geometry&&j.routes[0].geometry.coordinates;
+ if(!cs||cs.length<2)return null;
+ let pts=[];for(let c of cs){if(!c||!isFinite(+c[0])||!isFinite(+c[1]))continue;let q=llToXY(+c[1],+c[0]);if(!isFinite(q.x)||!isFinite(q.y))continue;if(!pts.length||Math.hypot(q.x-pts[pts.length-1].x,q.y-pts[pts.length-1].y)>2)pts.push(q)}
+ if(pts.length<1)return null;let d=destXY();if(Math.hypot(d.x-pts[pts.length-1].x,d.y-pts[pts.length-1].y)>5)pts.push(d);
+ return pts}catch(e){return null}}
 async function fetchRoute(seq){if(!dest)return;
- if(destDist()<=35){routePts=[destXY()];routeIdx=0;routeState='street';updInv();return}
+ if(destDist()<=35){routePts=[destXY()];routeIdx=0;routeState='street';_routeTry174=0;updInv();return}
  let ov=destDist()>30000?'simplified':'full';
  let coord=curLon().toFixed(6)+','+curLat().toFixed(6)+';'+dest.lon.toFixed(6)+','+dest.lat.toFixed(6);
  let urls=['https://router.project-osrm.org/route/v1/foot/'+coord+'?overview='+ov+'&geometries=geojson',
   'https://routing.openstreetmap.de/routed-foot/route/v1/driving/'+coord+'?overview='+ov+'&geometries=geojson'];
- for(let u of urls){try{let ctl=new AbortController();let tm=setTimeout(()=>ctl.abort(),15000);
-   let r=await fetch(u,{signal:ctl.signal});if(seq!==routeSeq||!destWalk){clearTimeout(tm);return}
-   let j=await r.json();clearTimeout(tm);if(seq!==routeSeq||!destWalk)return;
-   let cs=j&&j.routes&&j.routes[0]&&j.routes[0].geometry&&j.routes[0].geometry.coordinates;
-   if(!cs||cs.length<2)continue;
-   let pts=[];for(let c of cs){if(!c||!isFinite(+c[0])||!isFinite(+c[1]))continue;let q=llToXY(+c[1],+c[0]);if(!isFinite(q.x)||!isFinite(q.y))continue;if(!pts.length||Math.hypot(q.x-pts[pts.length-1].x,q.y-pts[pts.length-1].y)>2)pts.push(q)}
-   if(pts.length<1)continue;let d=destXY();if(Math.hypot(d.x-pts[pts.length-1].x,d.y-pts[pts.length-1].y)>5)pts.push(d);
-   routePts=pts;routeIdx=0;routeState='street';updInv();
-   msg('🛣️ 街道路线规划好了，沿街道走，路线 '+distFmt(routeRemain())+'（直距 '+distFmt(destDist())+'）');return;
-  }catch(e){if(seq!==routeSeq||!destWalk)return}}
+ let pts=null;await new Promise(res=>{let pend=urls.length;urls.forEach(u=>{_routeFrom174(u,seq).then(p=>{if(p&&!pts)pts=p;if(p||--pend===0)res()}).catch(()=>{if(--pend===0)res()})})});
  if(seq!==routeSeq||!destWalk)return;
+ if(pts){routePts=pts;routeIdx=0;routeState='street';_routeTry174=0;updInv();
+  msg('🛣️ 街道路线规划好了，沿街道走，路线 '+distFmt(routeRemain())+'（直距 '+distFmt(destDist())+'）');return}
+ if(_routeTry174<5){_routeTry174++;routePts=null;routeState='loading';updInv();let _bd174=[3000,6000,12000,24000,48000][_routeTry174-1]||48000;let _did174=dest.lat+','+dest.lon;msg('🛣️ 路线还没规划成，'+Math.round(_bd174/1000)+' 秒后自动重试（第'+_routeTry174+'/5次，不用再点）');clearTimeout(_routeTimer174);_routeTimer174=setTimeout(()=>{if(destWalk&&dest&&(dest.lat+','+dest.lon)===_did174)fetchRoute(++routeSeq)},_bd174);return}
  routePts=null;routeState='fail';destWalk=false;updInv();
  msg('🛣️ 规划不到街道路线（海上/无路/太远），不穿墙直走，换个目标点试试')}
 function bearingTxt(){let d=destXY();if(!d)return '';let deg=(Math.atan2(d.x-px,d.y-py)*180/Math.PI+360)%360;
@@ -321,10 +324,10 @@ function setDest(lat,lon){lat=Math.max(-85,Math.min(85,+lat||0));lon=(( (+lon||0
  _gpsSeq132++;if(gpsWatch!=null&&navigator.geolocation){navigator.geolocation.clearWatch(gpsWatch);gpsWatch=null}
  if(gpsOn){gpsOn=false;gpsOffHide119();document.getElementById('gps').textContent='📍 定位';document.getElementById('sub2').textContent='📍 已切模拟自动走（真定位暂停，点定位恢复）'}
  auto=false;document.getElementById('walk').textContent='🚶 模拟';destWalk=true;
- routePts=null;routeIdx=0;routeState='loading';let _seq=++routeSeq;updInv();
+ routePts=null;routeIdx=0;routeState='loading';_routeTry174=0;clearTimeout(_routeTimer174);let _seq=++routeSeq;updInv();
  msg(`📍 定好了，🛣️ 正在规划街道路线，沿街道走（直距 ${distFmt(destDist())}）${_bw}`);fetchRoute(_seq)}
 function gpsOffHide119(){if(token)fetchT108(API+'/api/progress/go_nearby',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({hide:true})}).catch(()=>{})} // go119 非按钮关定位也发hide,不等2分钟过期
-function stopDest(clear){destWalk=false;pinMode=false;routeSeq++;routePts=null;routeIdx=0;routeState='';if(clear){dest=null;try{localStorage.removeItem('goDest')}catch(e){}}updInv()}
+function stopDest(clear){destWalk=false;pinMode=false;routeSeq++;_routeTry174=0;clearTimeout(_routeTimer174);routePts=null;routeIdx=0;routeState='';if(clear){dest=null;try{localStorage.removeItem('goDest')}catch(e){}}updInv()}
 
 // 模拟走路沿街道（Ye 2026-12-31报「模拟走路怎么在横穿没有走路」）：模拟不再直线乱走穿楼横穿——
 // 随机挑一个350-900米外的点，用OSRM步行路由沿街道走过去，到了一段再随机下一段接着走；
@@ -650,7 +653,7 @@ function autoCollect126(){let now=Date.now();if(now-_autoCollectAt126<500)return
  if(!agentLeader())return;
  let _retry126=_collectRetry117.user;if(_retry126&&_retry126.ep!=null&&_retry126.ep<goEpoch()){pendingRealM+=_retry126.rm||0;pendingVirtM+=_retry126.vm||0;savePending();delete _collectRetry117.user;_collectRetrySave132();_retry126=null}
  let n=null;
- if(_retry126&&(!_retry126.at||Date.now()-_retry126.at<=540000)){n=cand.find(x=>x.id===_retry126.nodeId&&(_retry126.ep==null||x.ep===_retry126.ep));if(!n){try{n=nodes(Math.ceil(gr/120/Math.max(.087,mercAt(px,py).cos))+1,px,py,true,gr).find(x=>x.id===_retry126.nodeId&&(_retry126.ep==null||x.ep===_retry126.ep)&&x.d<=gr&&x.id!==petTargetId&&x.id!==spiritTargetId&&!(countries&&x.lat!=null&&!countryAt(x.lat,x.lon)))}catch(e){n=null}if(!n)return}}
+ if(_retry126&&(!_retry126.at||Date.now()-_retry126.at<=540000)){n=cand.find(x=>x.id===_retry126.nodeId&&(_retry126.ep==null||x.ep===_retry126.ep));if(!n){try{n=nodes(Math.ceil(gr/120/Math.max(.087,mercAt(px,py).cos))+1,px,py,true,gr).find(x=>x.id===_retry126.nodeId&&(_retry126.ep==null||x.ep===_retry126.ep)&&x.d<=gr&&x.id!==petTargetId&&x.id!==spiritTargetId&&!(countries&&x.lat!=null&&!countryAt(x.lat,x.lon)))}catch(e){n=null}if(!n){if(Date.now()-(_retry126.at||0)>60000){pendingRealM+=_retry126.rm||0;pendingVirtM+=_retry126.vm||0;savePending();delete _collectRetry117.user;_collectRetrySave132();_retry126=null}else return}}}
  if(!n){if(!cand.length)return;n=cand[0]}
  _autoTryAt126=now;collect(n)}
 // 野生灵宠抓捕（Ye 2026-12-31 令发现宠物打开抓捕像宝可梦）：400米格约20%刷野宠，公式与服务端同一份
