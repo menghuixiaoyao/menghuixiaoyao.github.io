@@ -893,8 +893,10 @@ joy.addEventListener('pointerdown',e=>{if(_joyPid113!=null&&e.pointerId!==_joyPi
 joy.addEventListener('pointermove',e=>{if(joyVec&&e.pointerId===_joyPid113)joyMove(e)});
 let _joyPid113=null;joy.addEventListener('pointerdown',e=>{if(!gpsOn&&_joyPid113==null)_joyPid113=e.pointerId});window.addEventListener('pointerup',e=>{if(_joyPid113!=null&&e.pointerId===_joyPid113){_joyPid113=null;joyVec=null;knob.style.left='30px';knob.style.top='30px'}});window.addEventListener('pointercancel',e=>{if(_joyPid113!=null&&e.pointerId===_joyPid113){_joyPid113=null;joyVec=null;knob.style.left='30px';knob.style.top='30px'}});function _joyEnd113(e){if(_joyPid113!=null&&e.pointerId!==_joyPid113)return;_joyPid113=null;joyVec=null;knob.style.left='30px';knob.style.top='30px'}joy.addEventListener('pointerup',_joyEnd113);joy.addEventListener('pointercancel',_joyEnd113);joy.addEventListener('lostpointercapture',_joyEnd113);
 let last=performance.now(),pulse=0;
-function draw(now){requestAnimationFrame(draw);let dt=Math.min(.05,(now-last)/1000);last=now;pulse+=dt;
- if((!capWild||_mapAggro139)&&!gpsOn&&joyVec&&(Math.abs(joyVec.x)>.15||Math.abs(joyVec.y)>.15)){let sp=14;px+=joyVec.x*sp*dt;py+=joyVec.y*sp*dt;if(checkBorderMove())addWalk(sp*dt*Math.hypot(joyVec.x,joyVec.y));heading=Math.atan2(joyVec.y,joyVec.x);updInv()}
+let _joyInvAt173=0,_joyInvDirty173=false;
+function _updInvJoy173(now){_joyInvDirty173=true;if(now-_joyInvAt173>=250){_joyInvAt173=now;_joyInvDirty173=false;updInv()}}
+function draw(now){requestAnimationFrame(draw);let dt=Math.min(.05,(now-last)/1000);last=now;pulse+=dt;let _jm173=false;
+ if((!capWild||_mapAggro139)&&!gpsOn&&joyVec&&(Math.abs(joyVec.x)>.15||Math.abs(joyVec.y)>.15)){let sp=14;px+=joyVec.x*sp*dt;py+=joyVec.y*sp*dt;if(checkBorderMove())addWalk(sp*dt*Math.hypot(joyVec.x,joyVec.y));heading=Math.atan2(joyVec.y,joyVec.x);_jm173=true;_updInvJoy173(now)}
  if(destWalk&&dest&&(!capWild||_mapAggro139)){
   if(routeState===''&&!routePts){routeState='loading';fetchRoute(++routeSeq)} // 刷新续走：重新规划街道
   if(routeState==='street'&&routePts){let budget=11*dt,moved=0;
@@ -914,6 +916,7 @@ function draw(now){requestAnimationFrame(draw);let dt=Math.min(.05,(now-last)/10
   if(moved>0)addWalk(moved);
   if(simIdx>=simPts.length)simPlan();
   else if(Math.random()<dt*.5)updInv()}
+ if(_joyInvDirty173&&!_jm173){_joyInvDirty173=false;_joyInvAt173=now;updInv()}
  checkBorderMove();
  // pet searches by itself but never beyond owner sense radius (Ye 2026-12-31: 宠物会自己移动找东西，但是不能超出主人神识范围)
  let petNode=null;
