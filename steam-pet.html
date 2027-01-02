@@ -40,14 +40,14 @@ function render(){const r=curR();renderTabs();
 function syncConfirm(){const r=curR(),c=document.getElementById('confirm');c.disabled=busy||demo||!token||!!r.claimed||!r.eligible||!pick;
  c.textContent=busy?'领取中…':demo?'预览模式':r.claimed?'已领取 '+r.claimed.name:!r.eligible?'暂无领取资格':!pick?'先选一只':'确认领取 '+pickName+'（绑定不可换）'}
 function msgFor(){const r=curR(),m=document.getElementById('msg');
- if(r.claimed)m.innerHTML='已领取 '+esc(r.claimed.name)+' · 编号 '+esc(r.claimed.petNo||'')+(r.claimed.steamNo?' · '+esc(r.claimed.steamNo):'')+(r.claimed.speciesLabel?' · '+esc(r.claimed.speciesLabel):'')+' <a style="color:#ffd75e" href="/go.html?v=go159">去宠物页 →</a>';
+ if(r.claimed)m.innerHTML='已领取 '+esc(r.claimed.name)+' · 编号 '+esc(r.claimed.petNo||'')+(r.claimed.steamNo?' · '+esc(r.claimed.steamNo):'')+(r.claimed.speciesLabel?' · '+esc(r.claimed.speciesLabel):'')+' <a style="color:#ffd75e" href="/go.html?v=go160">去宠物页 →</a>';
  else if(r.eligible)m.textContent='你是 Steam '+r.label+'第'+r.rank+'位，选一只绝版宠';
  else m.textContent='暂无领取资格（Steam购买验证后开放）'}
 window.selRegion=code=>{if(busy)return;window._userTouchedRegion129=true;cur=code;pick=null;pickName='';render();msgFor()};
 window.choose=(k,n)=>{if(busy||curR().claimed)return;window._userTouchedRegion129=true;pick=k;pickName=n;render()};
 document.getElementById('confirm').onclick=async()=>{const r=curR();if(busy||demo||!token||r.claimed||!r.eligible||!pick)return;busy=true;syncConfirm();document.getElementById('msg').textContent='领取中…';
  try{const j=await api('/api/progress/steam_region_pet',{action:'claim',region:cur,choice:pick});
-  if(j.ok&&j.pet){r.claimed=(j.claimed&&typeof j.claimed==='object')?Object.assign({},j.claimed,{name:typeof j.claimed.name==='string'?j.claimed.name:''}):{name:typeof j.pet.name==='string'?j.pet.name:'',no:j.pet.no,steamNo:j.pet.steamNo,steamSpeciesLabel:j.pet.steamSpeciesLabel};r.eligible=false;document.getElementById('msg').innerHTML='✅ 已绑定 '+esc(j.pet.name||'')+' · 编号 '+esc(j.pet.no||'')+' · '+esc(j.pet.steamNo||'')+' · '+esc(j.pet.steamSpeciesLabel||'')+(j.autoActive?' · 已自动出战':'')+'<br><a style="color:#ffd75e" href="/go.html?v=go159">去宠物页出战 →</a>'}
+  if(j.ok&&j.pet){r.claimed=(j.claimed&&typeof j.claimed==='object')?Object.assign({},j.claimed,{name:typeof j.claimed.name==='string'?j.claimed.name:''}):{name:typeof j.pet.name==='string'?j.pet.name:'',no:j.pet.no,steamNo:j.pet.steamNo,steamSpeciesLabel:j.pet.steamSpeciesLabel};r.eligible=false;document.getElementById('msg').innerHTML='✅ 已绑定 '+esc(j.pet.name||'')+' · 编号 '+esc(j.pet.no||'')+' · '+esc(j.pet.steamNo||'')+' · '+esc(j.pet.steamSpeciesLabel||'')+(j.autoActive?' · 已自动出战':'')+'<br><a style="color:#ffd75e" href="/go.html?v=go160">去宠物页出战 →</a>'}
   else if(j.ok&&j.claimed){r.claimed=Object.assign({},j.claimed,{name:typeof j.claimed.name==='string'?j.claimed.name:''});r.eligible=false;msgFor()}
   else{if(j.error==='already_claimed'||j.error==='not_eligible'||j.error==='unauthorized'){r.eligible=false;pick=null;pickName='';_peekDirty120=true}document.getElementById('msg').textContent='领取失败：'+({rank_taken:'这个名次刚被占了，刷新再看',too_fast_req:'操作太快，等几秒',unauthorized:'登录失效，回游戏重新登录再来',already_claimed:'这个区已经领取过了，正在刷新状态',not_eligible:'暂无领取资格，正在刷新状态'}[j.error]||j.error||'未知')}}
  catch(e){document.getElementById('msg').textContent='领取失败：网络异常，请重试'}
