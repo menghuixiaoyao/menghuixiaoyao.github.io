@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>统一聊天 · 测试版</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#10141c;color:#e8ecf3}
+header{position:sticky;top:0;background:#171d29;padding:10px 12px;z-index:5;border-bottom:1px solid #2a3347}
+h1{font-size:17px;margin:0;display:inline}.tag{background:#c0392b;color:#fff;font-size:11px;padding:2px 7px;border-radius:9px;margin-left:6px}
+#me{float:right;font-size:13px;color:#9fb0c9}
+nav{display:flex;gap:6px;margin-top:9px}nav button{flex:1;padding:9px;border:0;border-radius:9px;background:#232c3f;color:#cdd8ea;font-size:15px}
+nav button.on{background:#2f6fed;color:#fff}.badge{background:#e5484d;color:#fff;border-radius:9px;padding:0 6px;font-size:12px;margin-left:4px}
+main{padding:10px 12px 86px;max-width:760px;margin:auto}
+.msg{margin:10px 0}.who{font-size:13px;color:#9fb0c9}.who b{color:#fff;font-size:14px}
+.src{background:#31405e;color:#bcd2ff;border-radius:7px;padding:1px 6px;font-size:11px;margin-left:5px}
+.bubble{background:#1d2638;border-radius:12px;padding:9px 11px;margin-top:3px;white-space:pre-wrap;word-break:break-word;line-height:1.45}
+.mine .bubble{background:#2456b8}.mine{text-align:right}.mine .who{text-align:right}
+.time{font-size:11px;color:#71829c;margin-left:6px}
+.ava{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#31405e;color:#fff;font-weight:bold;font-size:15px;vertical-align:middle;margin-right:7px;overflow:hidden;flex:none}
+.ava img{width:100%;height:100%;object-fit:cover;display:block}
+.ava.tap{cursor:pointer;border:2px solid #d4a24a}
+.msg .ava{width:30px;height:30px;font-size:13px}
+.mine .ava{margin-right:0;margin-left:7px}
+footer{position:fixed;left:0;right:0;bottom:0;background:#171d29;padding:8px;border-top:1px solid #2a3347}
+#srcRow{display:flex;gap:5px;overflow-x:auto;padding:0 2px 7px}#srcRow button{white-space:nowrap;border:1px solid #34425f;background:#1d2638;color:#cdd8ea;border-radius:14px;padding:4px 10px}
+#srcRow button.on{background:#2f6fed;color:#fff;border-color:#2f6fed}
+.sendRow{display:flex;gap:7px;max-width:760px;margin:auto}
+input{flex:1;min-width:0;padding:12px;border-radius:10px;border:1px solid #34425f;background:#0f141f;color:#fff;font-size:16px}
+.send{padding:0 20px;border:0;border-radius:10px;background:#2f6fed;color:#fff;font-size:16px}
+.card{background:#1a2233;border:1px solid #2a3347;border-radius:12px;padding:12px;margin:9px 0;display:flex;align-items:center;gap:9px}
+.card .grow{flex:1;min-width:0}.sub{font-size:12px;color:#8fa1bc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn{border:0;border-radius:8px;padding:8px 13px;background:#2f6fed;color:#fff}.btn.gray{background:#33415c}.btn.red{background:#8c2f39}
+h3{margin:16px 0 6px;font-size:15px;color:#bcd2ff}.empty{color:#71829c;padding:18px;text-align:center}
+#login{max-width:380px;margin:50px auto;padding:20px;background:#1a2233;border-radius:14px}#login input{width:100%;margin:7px 0}
+#toast{position:fixed;top:64px;left:50%;transform:translateX(-50%);background:#000c;padding:9px 15px;border-radius:9px;display:none;z-index:9}
+</style></head><body>
+<header><h1>统一聊天</h1><span class="tag">测试版</span><span id="me"></span>
+<nav>
+<button id="tab-world" class="on" onclick="show('world')">🌍 世界<span id="b-world"></span></button>
+<button id="tab-friends" onclick="show('friends')">👥 好友<span id="b-req"></span></button>
+<button id="tab-dm" onclick="show('dm')">💬 私聊<span id="b-dm"></span></button>
+</nav></header>
+<div id="toast"></div>
+<div id="login" style="display:none"><h3>用统一账号登录</h3>
+<input id="u" placeholder="账号"><input id="pw" type="password" placeholder="密码">
+<button class="btn" style="width:100%;padding:12px" onclick="login()">登录</button>
+<p class="sub">和游戏同一个号。在游戏里已登录的话，打开本页直接进。</p></div>
+<main id="main"></main>
+<footer id="foot"><div id="srcRow"></div><div class="sendRow">
+<input id="txt" maxlength="200" placeholder="在世界频道说点什么…" onkeydown="if(event.key==='Enter')send()">
+<button class="send" onclick="send()">发送</button></div></footer>
+<script>
+var API='https://mhxy-game-api.yexiong262310.workers.dev';
+var token='';try{token=localStorage.getItem('mhxy_token')||''}catch(e){}
+var SRC={game:'游戏',job:'job',massage:'按摩',note:'note',flight:'flight',recycle:'recycle',museum:'museum',feel:'feel',boring:'boring',wait:'wait',chat:'聊天'};
+var source=new URLSearchParams(location.search).get('from')||'chat'; if(!SRC[source])source='chat';
+var view='world', me=null, friends=[], incoming=[], outgoing=[], worldMsgs=[], lastWorldId=0, worldUnread=0, dmPeer=null, dmMsgs=[], threads=[];
+var _avSeq=function(runs){var a=[];runs.forEach(function(r){for(var i=r[1];i<=r[2];i++)a.push(r[0]+String(i).padStart(3,'0')+'.jpg')});return a};
+var AVATARS={m:_avSeq([['av/r/m_',1,3],['av/s/m_',1,3],['av/g/m_xianxia_',1,100],['av/g/m_game_',1,100],['av/g/m_anime_',1,100],['av/n/m_chuan',1,51],['av/n/m_mo',1,115],['av/n/m_yao',1,143],['av/n/m_ling',1,142],['av/n/m_yi',1,140],['av/n/m_shen',1,148],['av/n/m_ming',1,147],['av/n/m_xie',1,148]]),
+f:_avSeq([['av/r/f_',1,3],['av/s/f_',1,3],['av/g/f_xianxia_',1,100],['av/g/f_game_',1,100],['av/g/f_anime_',1,5],['av/g/f_anime_',7,16],['av/g/f_anime_',18,28],['av/g/f_anime_',30,55],['av/g/f_anime_',57,61],['av/g/f_anime_',63,77],['av/g/f_anime_',79,100],['av/n/f_chuan',1,55],['av/n/f_mo',1,146],['av/n/f_yao',1,136],['av/n/f_ling',1,143],['av/n/f_yi',1,145],['av/n/f_shen',1,145],['av/n/f_ming',1,147],['av/n/f_xie',1,149]])};
+var AVSETS={r:AVATARS,g:{m:_avSeq([['av/g/m_anime_',1,100],['av/g/m_game_',1,100],['av/g/m_xianxia_',1,100]]),f:_avSeq([['av/g/f_anime_',1,100],['av/g/f_game_',1,100],['av/g/f_xianxia_',1,100]])},
+a:{m:_avSeq(['mo','yao','ling','yi','shen','ming','xie','chuan'].map(function(c){return['av/a/m_'+c,1,50]})),f:_avSeq(['mo','yao','ling','yi','shen','ming','xie','chuan'].map(function(c){return['av/a/f_'+c,1,50]}))}};
+function avaHtml(p,tap){
+ var name=(p&&(p.name||p.username))||'?';var av=p&&p.avatar;var src='';
+ if(av&&AVSETS[av.set]&&AVSETS[av.set][av.g])src=AVSETS[av.set][av.g][av.idx]||'';
+ var inner=src?'<img src="/'+esc(src)+'" alt="" onerror="this.remove()">':esc(String(name).slice(0,1));
+ return '<span class="ava'+(tap?' tap':'')+'"'+(tap?' title="'+esc(tap.title)+'" onclick="'+tap.fn+'"':'')+'>'+inner+'</span>';
+}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function toast(t){var e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(function(){e.style.display='none'},2600)}
+function api(path,opt){opt=opt||{};opt.headers=Object.assign({'Content-Type':'application/json','Authorization':'Bearer '+token},opt.headers||{});
+ return fetch(API+path,opt).then(function(r){return r.json().then(function(j){if(r.status===401){needLogin()} if(!r.ok)throw new Error(j.hint||j.error||('HTTP '+r.status));return j})})}
+function needLogin(){document.getElementById('login').style.display='block';document.getElementById('main').style.display='none';document.getElementById('foot').style.display='none'}
+function login(){fetch(API+'/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:document.getElementById('u').value.trim(),password:document.getElementById('pw').value})})
+ .then(function(r){return r.json()}).then(function(j){if(!j.ok){toast('登录失败');return}token=j.token;try{localStorage.setItem('mhxy_token',token)}catch(e){}location.reload()}).catch(function(){toast('网络错误')})}
+function badge(id,n){document.getElementById(id).innerHTML=n>0?'<span class="badge">'+n+'</span>':''}
+function fmt(ts){var d=new Date(ts);return d.toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}
+function renderSrc(){document.getElementById('srcRow').innerHTML=Object.keys(SRC).map(function(k){
+ return '<button class="'+(k===source?'on':'')+'" onclick="source=\''+k+'\';renderSrc()">来自 '+SRC[k]+'</button>'}).join('')}
+function show(v){view=v;['world','friends','dm'].forEach(function(k){document.getElementById('tab-'+k).className=k===v?'on':''});
+ if(v==='world'){worldUnread=0;badge('b-world',0)}
+ document.getElementById('srcRow').style.display=v==='world'?'flex':'none';
+ document.getElementById('txt').placeholder=v==='world'?'在世界频道说点什么…':(dmPeer?('私聊 '+dmPeer.name+'…'):'先在好友里点一个人私聊');
+ render(); if(v==='dm'&&dmPeer)loadDm(); if(v==='dm')loadThreads();}
+function render(){
+ var m=document.getElementById('main');
+ if(view==='world'){
+  m.innerHTML='<div class="sub" style="text-align:center">全世界一个聊天框 · 名字旁是来源板块 · 点对方头像加好友私下聊，不建小群</div>'+
+   (worldMsgs.length?worldMsgs.map(function(x){
+    var mine=me&&x.accountId===me.id;
+    var isFriend=friends.some(function(f){return f.id===x.accountId});
+    var pend=incoming.some(function(f){return f.id===x.accountId})||outgoing.some(function(f){return f.id===x.accountId});
+    var tap=mine?null:isFriend?{title:'私聊',fn:"openDm('"+esc(x.accountId)+"','"+esc(x.username)+"')"}
+     :pend?{title:'好友申请待处理',fn:"show('friends')"}
+     :{title:'点头像加好友',fn:"addFriend('"+esc(x.accountId)+"')"};
+    return '<div class="msg'+(mine?' mine':'')+'"><div class="who">'+avaHtml({name:x.username,avatar:x.avatar},tap)+'<b>'+esc(x.username)+'</b>'+
+     (x.source&&SRC[x.source]?'<span class="src">'+esc(SRC[x.source])+'</span>':'')+
+     '<span class="time">'+fmt(x.ts)+'</span>'+
+     '</div><div class="bubble">'+esc(x.text)+'</div></div>'}).join(''):'<div class="empty">世界频道还没有消息，你来第一条</div>');
+  window.scrollTo(0,document.body.scrollHeight);
+ } else if(view==='friends'){
+  var h='<div class="sub" style="text-align:center">加好友只能在世界频道点对方头像，不能搜编号/账号</div>';
+  if(incoming.length)h+='<h3>好友申请（'+incoming.length+'）</h3>'+incoming.map(function(p){
+   return '<div class="card">'+avaHtml(p)+'<div class="grow"><b>'+esc(p.name)+'</b></div>'+
+   '<button class="btn" onclick="respond(\''+p.id+'\',true)">通过</button><button class="btn gray" onclick="respond(\''+p.id+'\',false)">拒绝</button></div>'}).join('');
+  h+='<h3>我的好友（'+friends.length+'）</h3>'+(friends.length?friends.map(function(p){
+   return '<div class="card">'+avaHtml(p,{title:'私聊',fn:"openDm('"+p.id+"','"+esc(p.name)+"')"})+'<div class="grow"><b>'+esc(p.name)+'</b></div>'+
+   '<button class="btn" onclick="openDm(\''+p.id+'\',\''+esc(p.name)+'\')">私聊</button>'+
+   '<button class="btn red" onclick="removeFriend(\''+p.id+'\')">删除</button></div>'}).join(''):'<div class="empty">还没有好友，去世界频道点对方头像加</div>');
+  if(outgoing.length)h+='<h3>已发出待通过</h3>'+outgoing.map(function(p){
+   return '<div class="card">'+avaHtml(p)+'<div class="grow"><b>'+esc(p.name)+'</b><div class="sub">等对方通过</div></div></div>'}).join('');
+  m.innerHTML=h;
+ } else {
+  var h='';
+  if(threads.length)h+='<h3>留言会话</h3>'+threads.map(function(t){
+   return '<div class="card" onclick="openDm(\''+t.peer_id+'\',\''+esc(t.peer_name)+'\')"><div class="grow"><b>'+esc(t.peer_name)+'</b>'+
+   (t.unread?'<span class="badge">'+t.unread+'</span>':'')+'<div class="sub">'+esc(t.last_text)+'</div></div><span class="time">'+fmt(t.last_ts)+'</span></div>'}).join('');
+  if(dmPeer){h+='<h3>与 '+esc(dmPeer.name)+' 私聊</h3>'+(dmMsgs.length?dmMsgs.map(function(x){
+   return '<div class="msg'+(x.mine?' mine':'')+'"><div class="who"><b>'+esc(x.mine?(me?me.name:'我'):dmPeer.name)+'</b><span class="time">'+fmt(x.ts)+'</span></div><div class="bubble">'+esc(x.text)+'</div></div>'}).join(''):'<div class="empty">还没有留言，说第一句吧</div>')}
+  else if(!threads.length)h+='<div class="empty">没有私聊留言。好友通过后点「私聊」</div>';
+  m.innerHTML=h; window.scrollTo(0,document.body.scrollHeight);
+ }
+}
+function loadState(){return api('/api/uchat/state').then(function(j){me=j.me;friends=j.friends;incoming=j.incoming;outgoing=j.outgoing;
+ document.getElementById('me').textContent=me?me.name:'';
+ if(dmPeer){var _fp=friends.filter(function(f){return f.id===dmPeer.id})[0];if(_fp)dmPeer.name=_fp.name;}
+ badge('b-req',incoming.length);badge('b-dm',j.dm_unread);render()}).catch(function(e){})}
+function loadWorld(){return api('/api/uchat/world/history').then(function(j){
+ var msgs=j.messages||[];var fresh=msgs.filter(function(x){return x.id>lastWorldId&&(!me||x.accountId!==me.id)});
+ if(lastWorldId&&view!=='world'&&fresh.length){worldUnread+=fresh.length;badge('b-world',worldUnread)}
+ if(msgs.length)lastWorldId=Math.max(lastWorldId,msgs[msgs.length-1].id);
+ worldMsgs=msgs.slice(-100);if(view==='world')render()}).catch(function(){})}
+function loadThreads(){return api('/api/dm/threads').then(function(j){threads=j.threads||[];
+ if(dmPeer){var _tp=threads.filter(function(t){return t.peer_id===dmPeer.id})[0];if(_tp)dmPeer.name=_tp.peer_name;}
+ badge('b-dm',threads.reduce(function(a,t){return a+(t.unread||0)},0));if(view==='dm')render()}).catch(function(){})}
+function loadDm(){if(!dmPeer)return;return api('/api/dm/history?with='+encodeURIComponent(dmPeer.id)+'&limit=50').then(function(j){
+ dmMsgs=j.messages||[];if(view==='dm')render();
+ return api('/api/dm/read',{method:'POST',body:JSON.stringify({with:dmPeer.id})}).then(loadThreads)}).catch(function(){})}
+function openDm(id,name){dmPeer={id:id,name:name};show('dm')}
+function addFriend(id){api('/api/uchat/friend/request',{method:'POST',body:JSON.stringify({to:id})})
+ .then(function(j){toast(j.relation==='friend'?'已是好友':'好友申请已发出');loadState()}).catch(function(e){toast(e.message)})}
+function respond(id,ok){api('/api/uchat/friend/respond',{method:'POST',body:JSON.stringify({from:id,accept:ok})})
+ .then(function(){toast(ok?'已通过，可以私聊了':'已拒绝');loadState()}).catch(function(e){toast(e.message)})}
+function removeFriend(id){api('/api/uchat/friend/remove',{method:'POST',body:JSON.stringify({peer:id})}).then(loadState)}
+function send(){var inp=document.getElementById('txt'),text=inp.value.trim();if(!text)return;
+ var p;
+ if(view==='world')p=api('/api/uchat/world/send',{method:'POST',body:JSON.stringify({text:text,source:source})}).then(loadWorld);
+ else if(view==='dm'&&dmPeer)p=api('/api/uchat/dm/send',{method:'POST',body:JSON.stringify({to:dmPeer.id,text:text})}).then(function(){loadDm();loadThreads()});
+ else{toast('先选好友私聊，或切到世界频道');return}
+ p.then(function(){inp.value=''}).catch(function(e){toast(e.message==='rate_limited'?'太快了，等几秒':e.message)})}
+renderSrc();
+if(!token)needLogin();else{loadState().then(loadWorld);loadThreads();
+ setInterval(loadWorld,5000);setInterval(loadState,12000);
+ setInterval(function(){if(view==='dm'){loadThreads();loadDm()}},6000);}
+</script></body></html>

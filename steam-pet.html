@@ -1,0 +1,65 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Steam绝版宠 · 选宠</title>
+<style>body{margin:0;background:#101820;color:#f3e9d2;font-family:system-ui}header{padding:18px;text-align:center}h1{margin:0;font-size:24px}.sub{opacity:.85;margin-top:6px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;padding:0 12px}.tab{flex:1 1 28%;padding:10px 4px;border:2px solid #6b5a2e;border-radius:12px;background:#1b2836;color:#f3e9d2;font-size:15px;font-weight:700}
+.tab.sel{border-color:#ffd75e;box-shadow:0 0 0 2px #ffd75e}.tab small{display:block;font-size:12px;font-weight:400;opacity:.85;margin-top:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}.card{background:#1b2836;border:2px solid #6b5a2e;border-radius:16px;overflow:hidden}
+.card.sel{border-color:#ffd75e;box-shadow:0 0 0 2px #ffd75e}.card img{width:100%;height:180px;object-fit:cover;object-position:center 30%;display:block}
+.info{padding:10px}.name{font-size:20px;font-weight:700}.meta{font-size:13px;opacity:.9;line-height:1.6}
+.card button{width:100%;padding:12px;border:0;background:#8a5a12;color:#fff;font-size:16px;font-weight:700}
+#bar{position:sticky;bottom:0;background:#0b1118;padding:12px}#confirm{width:100%;padding:12px;border:0;color:#fff;font-size:16px;font-weight:700;background:#1d7a43;border-radius:12px}
+#confirm:disabled{background:#445}#msg{text-align:center;padding:10px;min-height:24px}</style></head><body>
+<header><h1>🎁 Steam 首发绝版宠</h1><div class="sub" id="sub">日本区、英语区十选一 · 其余各区五选一 · 选定绑定不可换 · 普通品质低起步，可升级成长</div></header>
+<div id="msg">正在确认资格…</div><div class="tabs" id="tabs"></div><div class="grid" id="grid"></div>
+<div id="bar"><button id="confirm" disabled>先选一只</button></div>
+<script>
+// go100 六区选区页：日本区前10、韩国/西班牙/墨西哥/澳洲/英语区各前5；资格由服务端 peek 回（_steamRegionRank），
+// 资格写入仍待 Steam 购买验证接入，未验证前除预置测试号外恒显示暂无资格。双编号=Steam<区>第N位·第M只<物种>。
+const API='https://mhxy-game-api.yexiong262310.workers.dev';
+let token='';try{token=localStorage.getItem('mhxy_token')||''}catch(e){}
+const q=new URLSearchParams(location.search); // go103: 不再收 ?token= 登录令牌(进浏览器历史/日志即泄漏,且无调用方传它),只认 localStorage
+const FALLBACK=[
+ {code:'JP',label:'日本区',cap:10,choices:[['amaterasu','天照','火'],['tengu','天狗','风'],['gama','蛤蟆仙人','水'],['orochi','八岐大蛇','毒'],['kyubi','九尾狐','幻'],['tsukuyomi','月读','月'],['susanoo','须佐之男','海'],['tamamo','玉藻前','魅'],['shutendoji','酒吞童子','鬼'],['nekomata','猫又','幽']]},
+ {code:'KR',label:'韩国区',cap:5,choices:[['dangunbear','檀君熊'],['samjok','三足乌'],['haetae','獬豸'],['krkyubi','韩国九尾'],['yonggung','龙宫龟']]},
+ {code:'ES',label:'西班牙区',cap:5,choices:[['toro','公牛'],['griffin','狮鹫'],['salamandra','火蜥蜴'],['seadragon','海龙'],['olivetree','橄榄树精']]},
+ {code:'MX',label:'墨西哥区',cap:5,choices:[['quetzal','羽蛇神'],['jaguar','美洲豹'],['azteceagle','阿兹特克鹰'],['rainbeast','雨神水兽'],['cactus','仙人掌精']]},
+ {code:'AU',label:'澳洲区',cap:5,choices:[['kangaroo','袋鼠'],['koala','考拉'],['platypus','鸭嘴兽'],['tasdevil','塔斯马尼亚恶魔'],['emu','鸸鹋']]},
+ {code:'EN',label:'英语区',cap:5,choices:[['baldeagle','白头鹰'],['bison','野牛'],['cougar','美洲狮'],['beaver','海狸'],['redwood','红杉精'],['slime','史莱姆','水'],['unicorn','独角兽','光'],['westerndragon','巨龙','火'],['royalgriffin','皇家狮鹫','风'],['gargoyle','石像鬼','土']]}];
+const ATTRS=Object.create(null);FALLBACK.forEach(r=>r.choices.forEach(c=>{if(c[2])ATTRS[c[0]]=c[2]}));
+let regions=FALLBACK.map(r=>({code:r.code,label:r.label,cap:r.cap,rank:null,eligible:false,claimed:null,choices:r.choices.map(c=>({k:c[0],name:c[1]}))}));
+let cur=(q.get('region')||'JP').toUpperCase();let _regionValid130=!!q.get('region')&&regions.some(r=>r.code===cur);if(!regions.some(r=>r.code===cur))cur='JP';
+let pick=null,pickName='',busy=false,demo=false;let _peekSeq118=0,_tokDirty118=false,_peekDirty120=false;
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const curR=()=>regions.find(r=>r.code===cur);
+async function api(p,b){const c=('AbortController' in window)?new AbortController():null;const t=c?setTimeout(()=>{try{c.abort()}catch(e){}},15000):null;try{const r=await fetch(API+p,{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify(b),signal:c?c.signal:undefined});return await r.json()}finally{clearTimeout(t)}}
+function renderTabs(){document.getElementById('tabs').innerHTML=regions.map(r=>'<button class="tab'+(r.code===cur?' sel':'')+'" onclick="selRegion(decodeURIComponent(\''+encodeURIComponent(r.code).replace(/'/g,'%27')+'\'))">'+esc(r.label)+'<small>前'+(Math.floor(+r.cap)||0)+'位'+(r.claimed?' · 已领取':r.rank?' · 你是第'+(Math.floor(+r.rank)||0)+'位':'')+'</small></button>').join('')}
+function render(){const r=curR();renderTabs();
+ document.getElementById('sub').textContent=r.label+' · 前'+r.cap+'位'+r.choices.length+'选一 · 选定绑定不可换 · 普通品质低起步，可升级成长';
+ document.getElementById('grid').innerHTML=r.choices.map(p=>'<div class="card'+(pick===p.k?' sel':'')+'" onclick="choose(decodeURIComponent(\''+encodeURIComponent(p.k).replace(/'/g,'%27')+'\'),decodeURIComponent(\''+encodeURIComponent(p.name).replace(/'/g,'%27')+'\'))"><img src="/fanren2d-assets/pet-'+encodeURIComponent(p.k).replace(/'/g,'%27')+'.webp" alt="'+esc(p.name)+'"><div class="info"><div class="name">'+esc(p.name)+'</div><div class="meta">'+(ATTRS[p.k]?'属性 '+ATTRS[p.k]+' · ':'')+'普通品质 · Lv1<br>力量1 敏捷1 防御1 体质1 智力1<br>编号 Steam'+esc(r.label)+'第'+(Math.floor(+r.rank)||'?')+'位 · 第?只'+esc(p.name)+'（领取时定）<br>绝版绑定 · 不学驯兽也能出战</div></div><button>'+(r.claimed?'已领取':pick===p.k?'✓ 已选':'选它')+'</button></div>').join('');
+ syncConfirm()}
+function syncConfirm(){const r=curR(),c=document.getElementById('confirm');c.disabled=busy||demo||!token||!!r.claimed||!r.eligible||!pick;
+ c.textContent=busy?'领取中…':demo?'预览模式':r.claimed?'已领取 '+r.claimed.name:!r.eligible?'暂无领取资格':!pick?'先选一只':'确认领取 '+pickName+'（绑定不可换）'}
+function msgFor(){const r=curR(),m=document.getElementById('msg');
+ if(r.claimed)m.innerHTML='已领取 '+esc(r.claimed.name)+' · 编号 '+esc(r.claimed.petNo||'')+(r.claimed.steamNo?' · '+esc(r.claimed.steamNo):'')+(r.claimed.speciesLabel?' · '+esc(r.claimed.speciesLabel):'')+' <a style="color:#ffd75e" href="/go.html?v=go140">去宠物页 →</a>';
+ else if(r.eligible)m.textContent='你是 Steam '+r.label+'第'+r.rank+'位，选一只绝版宠';
+ else m.textContent='暂无领取资格（Steam购买验证后开放）'}
+window.selRegion=code=>{if(busy)return;window._userTouchedRegion129=true;cur=code;pick=null;pickName='';render();msgFor()};
+window.choose=(k,n)=>{if(busy||curR().claimed)return;window._userTouchedRegion129=true;pick=k;pickName=n;render()};
+document.getElementById('confirm').onclick=async()=>{const r=curR();if(busy||demo||!token||r.claimed||!r.eligible||!pick)return;busy=true;syncConfirm();document.getElementById('msg').textContent='领取中…';
+ try{const j=await api('/api/progress/steam_region_pet',{action:'claim',region:cur,choice:pick});
+  if(j.ok&&j.pet){r.claimed=j.claimed;r.eligible=false;document.getElementById('msg').innerHTML='✅ 已绑定 '+esc(j.pet.name)+' · 编号 '+esc(j.pet.no)+' · '+esc(j.pet.steamNo)+' · '+esc(j.pet.steamSpeciesLabel)+(j.autoActive?' · 已自动出战':'')+'<br><a style="color:#ffd75e" href="/go.html?v=go140">去宠物页出战 →</a>'}
+  else if(j.ok&&j.claimed){r.claimed=j.claimed;r.eligible=false;msgFor()}
+  else{if(j.error==='already_claimed'||j.error==='not_eligible'||j.error==='unauthorized'){r.eligible=false;pick=null;pickName='';_peekDirty120=true}document.getElementById('msg').textContent='领取失败：'+({rank_taken:'这个名次刚被占了，刷新再看',too_fast_req:'操作太快，等几秒',unauthorized:'登录失效，回游戏重新登录再来',already_claimed:'这个区已经领取过了，正在刷新状态',not_eligible:'暂无领取资格，正在刷新状态'}[j.error]||j.error||'未知')}}
+ catch(e){document.getElementById('msg').textContent='领取失败：网络异常，请重试'}
+ finally{busy=false;render();if(_tokDirty118){_tokDirty118=false;_tokReread117()}else if(_peekDirty120){_peekDirty120=false;peek117()}}}; // go118 claim期间换号结束后补读token
+function _normRegions136(list){if(!Array.isArray(list)||!list.length)return null;let out=[],seen=Object.create(null);for(let r of list){if(!r||typeof r!=='object'||typeof r.code!=='string'||!r.code||seen[r.code])return null;seen[r.code]=1;let fb=FALLBACK.find(x=>x.code===r.code);let label=(typeof r.label==='string'&&r.label)?r.label:(fb?fb.label:null);let cap=(r.cap!=null&&isFinite(+r.cap)&&+r.cap>0)?Math.floor(+r.cap):(fb?fb.cap:null);let raw=(Array.isArray(r.choices)&&r.choices.length)?r.choices:null;if(!raw&&fb)raw=fb.choices.map(c=>({k:c[0],name:c[1]}));if(!label||!cap||!raw)return null;let choices=[];for(let i=0;i<raw.length;i++){let c=raw[i];if(!c||typeof c!=='object')return null;let fbc=fb?(fb.choices.find(x=>x[0]===c.k)||fb.choices[i]):null;let k=(typeof c.k==='string'&&c.k)?c.k:(fbc?fbc[0]:null);let name=(typeof c.name==='string'&&c.name)?c.name:((fbc&&fbc[0]===k)?fbc[1]:null);if(!k||!name)return null;choices.push({k:k,name:name})}if(!choices.length)return null;out.push({code:r.code,label:label,cap:cap,rank:(r.rank!=null&&isFinite(+r.rank))?Math.floor(+r.rank):null,eligible:!!r.eligible,claimed:(r.claimed&&typeof r.claimed==='object')?Object.assign({},r.claimed,{name:typeof r.claimed.name==='string'?r.claimed.name:''}):null,choices:choices})}return out}
+async function peek117(){if(!token){render();document.getElementById('msg').textContent='请先登录游戏再来选宠';return}const _seq118=++_peekSeq118,_tok118=token;try{const j=await api('/api/progress/steam_region_pet',{action:'peek',region:cur});if(_seq118!==_peekSeq118||_tok118!==token)return;if(busy){_peekDirty120=true;return} // go120 领取中peek回包整表替换会覆盖领取结果致确认钮复活可重点,记dirty领取后重读
+ let _nr136=(j&&j.ok)?_normRegions136(j.regions):null;if(_nr136){regions=_nr136;if(!regions.some(r=>r.code===cur)){const e=regions.find(r=>r.eligible)||regions.find(r=>r.claimed)||regions[0];cur=e.code}else if(!_regionValid130&&!window._userTouchedRegion129){const e=regions.find(r=>r.eligible)||regions.find(r=>r.claimed);if(e)cur=e.code}if(pick&&!curR().choices.some(c=>c.k===pick)){pick=null;pickName=''}}else if(j&&j.ok){render();document.getElementById('msg').textContent='确认资格失败，刷新重试';return}else if(j&&j.error){regions.forEach(r=>r.eligible=false);render();document.getElementById('msg').textContent=j.error==='unauthorized'?'登录失效：回游戏重新登录再来选宠':'确认资格失败：'+({too_fast_req:'操作太快，等几秒'}[j.error]||j.error)+'，稍后刷新重试';return}else{render();document.getElementById('msg').textContent='确认资格失败，刷新重试';return}render();msgFor()}catch(e){if(_seq118!==_peekSeq118||_tok118!==token)return;render();document.getElementById('msg').textContent='确认资格失败：网络异常，请刷新重试'}} // go118 peek序号+token守卫,旧号资格不覆盖新号
+function _tokReread117(){let t='';try{t=localStorage.getItem('mhxy_token')||''}catch(e){}if(t!==token&&!demo){if(busy){_tokDirty118=true;return}token=t;window._userTouchedRegion129=false;pick=null;pickName='';regions=FALLBACK.map(r=>({code:r.code,label:r.label,cap:r.cap,rank:null,eligible:false,claimed:null,choices:r.choices.map(c=>({k:c[0],name:c[1]}))}));document.getElementById('msg').textContent='正在确认资格…';render();peek117()}} // go117+go118 busy时记dirty,claim完补读不再永久旧号
+window.addEventListener('storage',e=>{if(!e||e.key==='mhxy_token'||e.key===null)_tokReread117()});window.addEventListener('pageshow',e=>{_tokReread117();if(e&&e.persisted&&!busy&&!demo)peek117()});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!busy&&!demo)peek117()});
+(async()=>{const d=q.get('demo');
+ if(d){demo=true;const parts=String(d).split(':');const code=parts.length>1?parts[0].toUpperCase():'JP';const rank=parts.length>1?parts[1]:parts[0];
+  const r=regions.find(x=>x.code===code)||regions[0];cur=r.code;r.rank=Math.min(9999,Math.max(1,parseInt(rank,10)||1));r.eligible=true; // go103 demo rank强制整数,防?demo=JP:<svg onload>注入盗令牌
+  render();document.getElementById('msg').textContent='你是 Steam '+r.label+'第'+r.rank+'位，选一只绝版宠（预览）';return}
+ peek117()})();
+</script></body></html>

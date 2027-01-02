@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>头像审核 · 测试服GM</title>
+<style>body{margin:0;background:#101820;color:#f3e9d2;font-family:system-ui;padding:16px}h1{font-size:20px}.card{display:flex;gap:12px;align-items:center;background:#1b2836;border-radius:12px;padding:12px;margin:10px 0}.card img{width:72px;height:72px;border-radius:50%;object-fit:cover}button{padding:10px 16px;border-radius:10px;border:0;font-size:15px;margin-left:8px}.ok{background:#2e7d4f;color:#fff}.no{background:#8a2f2f;color:#fff}#msg{opacity:.9;margin:10px 0}</style></head>
+<body><h1>🖼️ 头像审核（测试服 GM）</h1>
+<div id="msg">加载中…（须先在文字版用 GM 账号登录，本页共用登录令牌）</div><button onclick="load()">重新加载</button><div id="list"></div>
+<script>
+var API='https://mhxy-game-api.yexiong262310.workers.dev';
+function tok(){try{return localStorage.getItem('mhxy_token')||''}catch(e){return ''}}
+function fetchT109(u,opt){var c=('AbortController' in window)?new AbortController():null;var t=c?setTimeout(function(){try{c.abort()}catch(e){}},15000):null;var o=Object.assign({},opt||{});if(c)o.signal=c.signal;try{return fetch(u,o).then(function(r){try{var _j138=r.json.bind(r);r.json=function(){return _j138().then(function(v){clearTimeout(t);return v},function(e){clearTimeout(t);throw e})}}catch(e){}return r},function(e){clearTimeout(t);throw e})}catch(e){clearTimeout(t);return Promise.reject(e)}}
+var _loadSeq109=0;var _reviewing121=false;var _tok123=tok();var _tokDirty124=false;
+function _onTok124(){if(tok()!==_tok123){_tok123=tok();document.getElementById('list').innerHTML='';document.getElementById('msg').textContent='正在确认资格…';if(_reviewing121)_tokDirty124=true;else load()}}
+window.addEventListener('storage',_onTok124);
+window.addEventListener('pageshow',function(e){_onTok124();if(e&&e.persisted&&!_reviewing121)load()});document.addEventListener('visibilitychange',function(){if(!document.hidden&&!_reviewing121)load()});
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function load(){
+  if(_reviewing121){document.getElementById('msg').textContent='审核提交中，等结果回来再刷新…';return}
+  if(!tok()){++_loadSeq109;document.getElementById('list').innerHTML='';document.getElementById('msg').textContent='未登录：先打开文字版用 GM 账号登录，再回本页刷新。';return}
+  var _seq109=++_loadSeq109;
+  var _lt123=tok();_tok123=_lt123;document.querySelectorAll('#list button').forEach(function(b){b.disabled=true});fetchT109(API+'/api/avatar/pending',{headers:{Authorization:'Bearer '+_lt123}}).then(function(r){return r.json()}).then(function(j){if(_seq109!==_loadSeq109||tok()!==_lt123||_reviewing121)return;
+    var box=document.getElementById('list');box.innerHTML='';
+    if(!j||!j.ok){document.querySelectorAll('#list button').forEach(function(b){b.disabled=false});document.getElementById('msg').textContent='拉不到待审列表：'+((j&&j.error)||'未知错误')+'（非 GM 账号会报 gm_denied）';return}
+    if(!Array.isArray(j.list)){document.querySelectorAll('#list button').forEach(function(b){b.disabled=false});document.getElementById('msg').textContent='待审列表数据异常（list 缺失），稍后刷新';return}
+    document.getElementById('msg').textContent=j.list.length?('待审 '+(j.total||j.list.length)+' 张'+((j.total||0)>j.list.length?'（先显示 '+j.list.length+' 张，审完刷新）':'')):'暂无待审头像 ✅';
+    j.list.forEach(function(it){
+      var d=document.createElement('div');d.className='card';
+      d.innerHTML='<img alt=""><div style="flex:1"><b></b><br><small></small></div>';
+      var _d115=String(it.data||'');d.querySelector('img').src=/^data:image\/(png|jpeg|webp|gif);base64,/.test(_d115)?_d115:'';if(!/^data:image\/(png|jpeg|webp|gif);base64,/.test(_d115))d.querySelector('img').alt='异常数据已拦截';
+      d.querySelector('b').textContent=it.name||'(未取名)';
+      d.querySelector('small').textContent='作者 '+(it.by||'')+' · '+new Date(it.created_at||0).toLocaleString();
+      var b1=document.createElement('button');b1.className='ok';b1.textContent='通过';
+      var b2=document.createElement('button');b2.className='no';b2.textContent='驳回';
+      b1.onclick=function(){review(it.id,true,b1,b2)};b2.onclick=function(){review(it.id,false,b1,b2)};
+      d.appendChild(b1);d.appendChild(b2);box.appendChild(d);
+    });
+  }).catch(function(){if(_seq109===_loadSeq109&&tok()===_lt123){document.getElementById('msg').textContent='网络错误，点重新加载重试。';if(!_reviewing121)document.querySelectorAll('#list button').forEach(function(b){b.disabled=false})}}); // go118 load失败恢复按钮,不再永久disabled只能刷整页
+}
+function review(id,approve,b1,b2){
+  if(_reviewing121)return;
+  var _rt124=tok();
+  if(!confirm(approve?'确认通过这张头像？通过后进全服图库。':'确认驳回这张头像？驳回后不可翻案。'))return;
+  if(tok()!==_rt124){document.getElementById('list').innerHTML='';load();return}
+  _reviewing121=true;b1.disabled=b2.disabled=true;
+  fetchT109(API+'/api/avatar/review',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+_rt124},body:JSON.stringify({id:id,approve:approve})})
+  .then(function(r){return r.json()}).then(function(j){_reviewing121=false;if(_tokDirty124){_tokDirty124=false;load();return}
+    if(j&&j.ok){load()}else if(j&&j.error==='already_reviewed'||j&&j.error==='conflict'){document.getElementById('msg').textContent='这张可能已审过，正在刷新列表以列表为准…';load()}else{document.querySelectorAll('#list button').forEach(function(b){b.disabled=false});document.getElementById('msg').textContent='审核失败：'+((j&&j.error)||'未知错误')}
+  }).catch(function(){_reviewing121=false;_tokDirty124=false;document.getElementById('msg').textContent='网络错误，可能已审核，正在刷新列表以列表为准…';load();});
+}
+load();
+</script></body></html>
