@@ -304,8 +304,8 @@ function routeRemain(){if(!routePts||routeState!=='street')return destDist();
  let sum=0,cx=px,cy=py;for(let i=routeIdx;i<routePts.length;i++){sum+=Math.hypot(routePts[i].x-cx,routePts[i].y-cy);cx=routePts[i].x;cy=routePts[i].y}return sum}
 let _routeTry174=0,_routeTimer174=null;
 async function _routeFrom174(u,seq){try{let ctl=new AbortController();let tm=setTimeout(()=>ctl.abort(),10000);
- let r=await fetch(u,{signal:ctl.signal});clearTimeout(tm);if(seq!==routeSeq||!destWalk)return null;
- let j=await r.json();if(seq!==routeSeq||!destWalk)return null;
+ let r=await fetch(u,{signal:ctl.signal});if(seq!==routeSeq||!destWalk){clearTimeout(tm);return null}
+ let j=await r.json();clearTimeout(tm);if(seq!==routeSeq||!destWalk)return null; // go207 timer must cover body read (was cleared at headers: stalled body hung route planning forever, go174 retry never armed)
  let cs=j&&j.routes&&j.routes[0]&&j.routes[0].geometry&&j.routes[0].geometry.coordinates;
  if(!cs||cs.length<2)return null;
  let pts=[];for(let c of cs){if(!c||!isFinite(+c[0])||!isFinite(+c[1]))continue;let q=llToXY(+c[1],+c[0]);if(!isFinite(q.x)||!isFinite(q.y))continue;if(!pts.length||Math.hypot(q.x-pts[pts.length-1].x,q.y-pts[pts.length-1].y)>2)pts.push(q)}
