@@ -265,6 +265,16 @@ function petBtnUi(){let b=document.getElementById('petBtn');b.textContent=petOn?
 // 元神自己搜集（Ye 2026-12-31 令不用跟随人物）：化神(realm>=5)闭关中元神离体，以自己位置为中心找矿药点独立飞采，不跟随本体
 let _goTabId=Math.random().toString(36).slice(2),_leaderMem134={fp:null,leader:false,until:0};function agentLeader(){let now=Date.now(),_fp134=_acctFp118(token||'');try{let l=null;try{l=JSON.parse(localStorage.getItem('mhxy_go_agent_lock')||'null')}catch(_e134){l=null}if(l&&l.fp===_fp134&&l.id===_goTabId&&now-(l.at||0)<2000){_leaderMem134={fp:_fp134,leader:true,until:now+8000};return true}if(!l||l.fp!==_fp134||l.id===_goTabId||(l.at||0)>now+60000||now-(l.at||0)>8000){localStorage.setItem('mhxy_go_agent_lock',JSON.stringify({id:_goTabId,fp:_fp134,at:now}));let _rb139=null;try{_rb139=JSON.parse(localStorage.getItem('mhxy_go_agent_lock')||'null')}catch(_e139){}if(!_rb139||_rb139.id!==_goTabId){_leaderMem134={fp:_fp134,leader:false,until:now+8000};return false}_leaderMem134={fp:_fp134,leader:true,until:now+8000};return true}_leaderMem134={fp:_fp134,leader:false,until:(l.at||0)+8000};return false}catch(e){if(_leaderMem134.fp===_fp134&&_leaderMem134.until>now)return _leaderMem134.leader;_leaderMem134={fp:_fp134,leader:true,until:now+8000};return true}} // go87 多标签只许一个跑宠物/元神采集, 防两处位置交替agent_too_fast
 setInterval(()=>{try{if(!document.hidden&&token&&saveLoaded)agentLeader()}catch(e){}},2000); // go112 锁8秒过期只在采集尝试时续,赶路超8秒领导权两标签来回易主交替上报;跑图期间每2秒心跳续锁
+let _wasLeader201=false;
+function _resyncPending201(){try{
+let _r201=+(lsGet112('goPendingReal')||0);let _v201=lsGet112('goPendingVirt')!=null?+(lsGet112('goPendingVirt')||0):+(lsGet112('goPendingWalk')||0);
+pendingRealM=isFinite(_r201)&&_r201>0?Math.min(_r201,1e9):0;
+pendingVirtM=isFinite(_v201)&&_v201>0?Math.min(_v201,1e9):0;
+let _wr201=null;try{_wr201=JSON.parse(lsGet112('goWalkRetry113')||'null')}catch(_e201){}
+_walkRetry108=(_wr201&&isFinite(_wr201.rm)&&isFinite(_wr201.vm)&&_wr201.rm>=0&&_wr201.vm>=0&&typeof _wr201.op==='string'&&_wr201.op)?{rm:Math.min(_wr201.rm,1e9),vm:Math.min(_wr201.vm,1e9),op:_wr201.op}:null;
+}catch(e){}}
+const _agentLeaderOrig201=agentLeader;
+agentLeader=function(){let _l201=_agentLeaderOrig201();if(_l201&&!_wasLeader201)_resyncPending201();_wasLeader201=!!_l201;return _l201}; // go201 接管边沿重读基数,防陈旧基数换新opId重复上报
 let spiritOn=false,fsAvatar='body',myGender='m',myRev=null,fsSuppressClick=false,spiritX=null,spiritY=null,spiritSx=null,spiritSy=null,spiritTargetId=null,spiritNextTry=0,spiritCollected=0,myAfk=null,fsEmoji='👥',spiritHead=Math.random()*6.283;
 function spiritOut(){return !!(myAfk&&(myAfk.fenshen||myAfk.type==='fenshen'))}
 function spiritCan(){return myRealm!=null&&myRealm>=5&&!!(myAfk&&(myAfk.fenshen||myAfk.type==='fenshen'||myAfk.type==='vein'||myAfk.type==='cave'))}
